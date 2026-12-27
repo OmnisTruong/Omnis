@@ -1,0 +1,23 @@
+{
+    "name": "@omnis/web",
+    "private": true,
+    "scripts": {
+        "build": "next build",
+        "dev": "next dev",
+        "lint": "eslint .",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@omnis/api-contracts": "workspace:*",
+        "@supabase/ssr": "^0.12.7",
+        "@supabase/supabase-js": "^2.121.0",
+        "next": "^16.1.0",
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0",
+        "zod": "^4.6.7"
+    },
+    "devDependencies": {
+        "@types/react": "^19.2.5",
+        "@types/react-dom": "^19.2.3"
+    }
+}

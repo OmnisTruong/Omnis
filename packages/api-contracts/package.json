@@ -1,0 +1,19 @@
+{
+    "name": "@omnis/api-contracts",
+    "private": true,
+    "version": "0.1.0",
+    "scripts": {
+        "typecheck": "tsc --noEmit"
+    },
+    "exports": {
+        ".": "./src/index.ts",
+        "./task": "./src/task.ts",
+        "./capture": "./src/capture.ts",
+        "./project": "./src/project.ts"
+    },
+    "types": "./src/index.ts",
+    "main": "./src/index.ts",
+    "dependencies": {
+        "zod": "^4.6.7"
+    }
+}
