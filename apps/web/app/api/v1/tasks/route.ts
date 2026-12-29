@@ -31,10 +31,16 @@ export async function GET(request: Request) {
         });
     } catch (error) {
         const code = error instanceof Error ? error.message : "INTERNAL_ERROR";
+        const notConfigured = code === "SUPABASE_NOT_CONFIGURED";
+        const unauthenticated = code === "UNAUTHENTICATED";
         return errorResponse(
-            code === "UNAUTHENTICATED" ? "UNAUTHENTICATED" : "INTERNAL_ERROR",
-            code === "UNAUTHENTICATED" ? "Authentication is required." : "Could not load tasks.",
-            code === "UNAUTHENTICATED" ? 401 : 500
+            notConfigured ? "SERVICE_UNAVAILABLE" : unauthenticated ? "UNAUTHENTICATED" : "INTERNAL_ERROR",
+            notConfigured
+                ? "Data services are not configured."
+                : unauthenticated
+                  ? "Authentication is required."
+                  : "Could not load tasks.",
+            notConfigured ? 503 : unauthenticated ? 401 : 500
         );
     }
 }

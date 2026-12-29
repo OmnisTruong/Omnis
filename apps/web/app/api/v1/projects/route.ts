@@ -30,15 +30,25 @@ export async function GET(request: Request) {
             }
         });
     } catch (error) {
-        const unauthenticated = error instanceof Error && error.message === "UNAUTHENTICATED";
+        const code = error instanceof Error ? error.message : "INTERNAL_ERROR";
+        const notConfigured = code === "SUPABASE_NOT_CONFIGURED";
+        const unauthenticated = code === "UNAUTHENTICATED";
         return NextResponse.json(
             {
                 error: {
-                    code: unauthenticated ? "UNAUTHENTICATED" : "INTERNAL_ERROR",
-                    message: unauthenticated ? "Authentication is required." : "Could not load projects."
+                    code: notConfigured
+                        ? "SERVICE_UNAVAILABLE"
+                        : unauthenticated
+                          ? "UNAUTHENTICATED"
+                          : "INTERNAL_ERROR",
+                    message: notConfigured
+                        ? "Data services are not configured."
+                        : unauthenticated
+                          ? "Authentication is required."
+                          : "Could not load projects."
                 }
             },
-            { status: unauthenticated ? 401 : 500 }
+            { status: notConfigured ? 503 : unauthenticated ? 401 : 500 }
         );
     }
 }

@@ -28,13 +28,13 @@ describe("Web application shell", () => {
     it("keeps Today as the default landing page", () => {
         const homePage = readFileSync(join(webAppPath, "page.tsx"), "utf8");
 
-        expect(homePage).toContain('title="Today"');
+        expect(homePage).toContain("<h1>Today</h1>");
     });
 
     it("keeps Quick Add and search in the shared shell", () => {
         const shell = readFileSync(join(process.cwd(), "apps", "web", "components", "shell", "app-shell.tsx"), "utf8");
 
-        expect(shell).toContain("Quick Add");
+        expect(shell).toContain("Thêm nhanh");
         expect(shell).toContain('role="search"');
         expect(shell).toContain('action="/search"');
         expect(shell).toContain('href="/settings"');
@@ -45,9 +45,12 @@ describe("Web application shell", () => {
         expect(existsSync(join(webAppPath, "error.tsx"))).toBe(true);
     });
 
-    it("does not add specialist dashboards to the Areas placeholder", () => {
+    it("keeps Areas as a shared context with links to core records", () => {
         const areasPage = readFileSync(join(webAppPath, "areas", "page.tsx"), "utf8");
 
-        expect(areasPage).toContain("Specialist dashboards are not configured in P0");
+        expect(areasPage).toContain("Gom Việc, Dự án, Ghi chú và Sự kiện");
+        expect(areasPage).toContain('href="/projects"');
+        expect(areasPage).toContain('href="/calendar"');
+        expect(areasPage).not.toContain("Specialist dashboards");
     });
 });

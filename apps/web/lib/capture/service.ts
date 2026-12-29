@@ -1,6 +1,7 @@
 import type { CaptureInput } from "@omnis/api-contracts/capture";
 
 import { createSupabaseServerClient } from "../supabase/server";
+import { insertReminder } from "../reminders/repository";
 import { decideIdempotency, hashRequest } from "../tasks/idempotency";
 import { insertTask } from "../tasks/repository";
 
@@ -95,13 +96,18 @@ async function insertNonTaskRecord(
     }
 
     if (input.type === "event") {
+        const startAt = Date.parse(input.startAt);
+        const endAt = input.endAt ? Date.parse(input.endAt) : startAt + 60 * 60 * 1000;
+        if (endAt <= startAt) throw new Error("EVENT_INVALID_WINDOW");
         const { data, error } = await supabase
             .from("events")
             .insert({
                 owner_id: ownerId,
                 title: input.title,
                 start_at: input.startAt,
-                end_at: input.endAt,
+                end_at: new Date(endAt).toISOString(),
+                location: input.location,
+                description: input.description,
                 life_area_id: input.lifeAreaId,
                 source_context: input.sourceContext
             })
@@ -113,20 +119,5 @@ async function insertNonTaskRecord(
         return data;
     }
 
-    const { data, error } = await supabase
-        .from("reminders")
-        .insert({
-            owner_id: ownerId,
-            message: input.message,
-            remind_at: input.remindAt,
-            task_id: input.taskId,
-            event_id: input.eventId,
-            source_context: input.sourceContext
-        })
-        .select("*")
-        .single();
-    if (error) {
-        throw new Error("REMINDER_CREATE_FAILED");
-    }
-    return data;
+    return insertReminder(ownerId, input);
 }

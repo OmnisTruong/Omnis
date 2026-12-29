@@ -39,5 +39,30 @@ begin
     ) then
         raise exception 'Profile owner update policy is missing';
     end if;
+
+    if not exists (
+        select 1 from pg_proc
+        where pronamespace = 'public'::regnamespace
+            and proname = 'replace_note_links'
+    ) then
+        raise exception 'Note link replacement function is missing';
+    end if;
+
+    if not exists (
+        select 1 from pg_constraint
+        where conname = 'note_task_links_task_owner_fk'
+    ) then
+        raise exception 'Note/Task owner-aware FK is missing';
+    end if;
+
+    if not exists (
+        select 1
+        from pg_policies
+        where schemaname = 'public'
+            and tablename = 'note_project_links'
+            and policyname = 'note_project_links_owner_all'
+    ) then
+        raise exception 'Note/Project owner link policy is missing';
+    end if;
 end;
 $$;

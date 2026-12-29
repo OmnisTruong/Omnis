@@ -79,8 +79,13 @@ export default function TasksPage() {
 
     return (
         <>
-            <p className="eyebrow">Omnis</p>
-            <h1>Tasks</h1>
+            <header className="page-header">
+                <div>
+                    <p className="eyebrow">Act</p>
+                    <h1>Việc</h1>
+                    <p>Quản lý mọi Việc trong một danh sách rõ ràng.</p>
+                </div>
+            </header>
             <div className="task-filters" aria-label="Task filters">
                 <label>Search<input onChange={(event) => { setPage(1); setSearch(event.target.value); }} placeholder="Search tasks" value={search} /></label>
                 <label>Status<select onChange={(event) => { setPage(1); setStatus(event.target.value); }} value={status}><option value="">All</option><option value="inbox">Inbox</option><option value="todo">To do</option><option value="in_progress">In progress</option><option value="done">Done</option><option value="cancelled">Cancelled</option></select></label>
