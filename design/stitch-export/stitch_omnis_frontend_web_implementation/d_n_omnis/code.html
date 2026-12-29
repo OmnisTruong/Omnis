@@ -1,0 +1,537 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dự án — Omnis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage': '#27272A',
+        'sage-soft': '#F4F4F5',
+        'amber-soft': '#FFFBEB',
+        'on-amber-soft': '#92400E',
+        'omnis-canvas': '#F8FAFC',
+        'omnis-surface': '#FFFFFF',
+        'omnis-ink': '#0F172A',
+        'omnis-muted': '#475569',
+        'omnis-line': '#E2E8F0',
+        'omnis-danger': '#DC2626',
+        'area-work': '#EFF6FF',
+        'on-area-work': '#1D4ED8',
+        'area-finance': '#ECFDF5',
+        'on-area-finance': '#047857',
+        'area-health': '#FEF2F2',
+        'on-area-health': '#B91C1C',
+        'area-learning': '#F5F3FF',
+        'on-area-learning': '#6D28D9',
+        'area-family': '#FDF2F8',
+        'on-area-family': '#BE185D',
+        'area-home': '#FFFBEB',
+        'on-area-home': '#B45309',
+        'area-personal': '#F0FDFA',
+        'on-area-personal': '#0F766E',
+        'light-primary': '#18181B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4F4F5',
+        'light-on-primary-container': '#18181B',
+        'light-secondary': '#52525B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4F4F5',
+        'light-on-secondary-container': '#27272A',
+        'light-success': '#059669',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#ECFDF5',
+        'light-on-success-container': '#065F46',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+        'light-warning-container': '#FFFBEB',
+        'light-on-warning-container': '#92400E',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#E2E8F0',
+        'light-outline-variant': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      boxShadow: {
+        'elevated': '0 12px 32px -4px rgba(15, 23, 42, 0.10), 0 4px 12px -2px rgba(15, 23, 42, 0.05)',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '200ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    dialog::backdrop { background-color: rgba(15, 23, 42, 0.28); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../overview/Overview.html" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-md">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary text-light-on-primary">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" stroke-opacity="0.35"></circle>
+            <path d="M12 3.5A8.5 8.5 0 0 1 20.5 12"></path>
+            <path d="M12 20.5A8.5 8.5 0 0 1 3.5 12"></path>
+            <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
+        <div class="flex items-center gap-2">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Omnis</span>
+          <span data-design-text-token="mono-sm" class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-light-surface-container border border-light-outline font-mono text-mono-sm text-light-on-surface-variant">v3.0</span>
+        </div>
+      </a>
+
+      <form action="../search/Search.html" method="get" class="hidden md:flex flex-1 max-w-md">
+        <label class="w-full relative flex items-center">
+          <span class="sr-only">Tìm kiếm nhanh</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+          <input type="search" name="q" placeholder="Tìm việc hoặc dự án…" class="w-full min-h-10 pl-9 pr-14 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <kbd class="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded bg-light-surface border border-light-outline font-mono text-mono-sm text-light-on-surface-variant absolute right-2.5 pointer-events-none">⌘K</kbd>
+        </label>
+      </form>
+
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-sage focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Thêm nhanh</span>
+      </button>
+    </header>
+
+    <div class="flex-1 flex">
+      <!-- Desktop Sidebar -->
+      <aside class="hidden md:flex flex-col justify-between w-60 shrink-0 bg-light-surface border-r border-light-outline p-gutter-md">
+        <nav aria-label="Điều hướng chính">
+          <p class="px-3 pb-2 text-label-md font-medium text-light-on-surface-variant">Điều hướng</p>
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-1">
+            <li><a href="../overview/Overview.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">today</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Tổng quan</span></a></li>
+            <li><a href="../inbox/Inbox.html" class="flex items-center justify-between gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Inbox</span></span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">28</span></a></li>
+            <li><a href="../tasks/Tasks.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Việc</span></a></li>
+            <li><a href="../projects/Projects.html" aria-current="page" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md rounded-md bg-light-primary-container text-light-on-primary-container font-medium border border-light-outline"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">folder_open</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Dự án</span></a></li>
+            <li><a href="../calendar/Calendar.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Lịch</span></a></li>
+            <li><a href="../knowledge/Knowledge.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Ghi chú</span></a></li>
+            <li><a href="../areas/Areas.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Khu vực</span></a></li>
+            <li><a href="../settings/Settings.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Cài đặt</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="pt-gutter-md border-t border-light-outline flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="images/image_1.png" alt="Minh Anh" class="w-9 h-9 rounded-full object-cover border border-light-outline shrink-0">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Minh Anh</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Chủ sở hữu</span>
+            </div>
+          </div>
+          <a href="../login/Login.html" aria-label="Đăng xuất" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 px-gutter-md md:px-gutter-lg py-gutter-lg pb-24 md:pb-gutter-xl">
+        <div class="max-w-[1180px] mx-auto flex flex-col gap-gutter-md">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Dự án</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Nhóm các việc có mục tiêu rõ ràng và thời hạn hoàn thành cụ thể.</p>
+            </div>
+            <button id="new-project-btn" type="button" class="inline-flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-lg shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">create_new_folder</span>
+              <span data-design-text-token="label-lg">Tạo dự án</span>
+            </button>
+          </header>
+
+          <!-- Filter Tabs & View Switcher -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-2">
+              <button type="button" aria-pressed="true" class="min-h-10 px-3 py-1.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+                <span data-design-text-token="label-md">Đang làm (2)</span>
+              </button>
+              <button type="button" aria-pressed="false" class="min-h-10 px-3 py-1.5 rounded-md bg-light-surface border border-light-outline text-light-on-surface-variant font-label text-label-md">
+                <span data-design-text-token="label-md">Đã hoàn thành (4)</span>
+              </button>
+            </div>
+
+            <div role="tablist" aria-label="Chế độ xem dự án" class="inline-flex items-center p-1 rounded-md bg-light-surface border border-light-outline gap-1">
+              <button type="button" role="tab" aria-selected="true" data-view="grid" class="proj-view-tab inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+                <span>Lưới thẻ</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-view="table" class="proj-view-tab inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-md text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_rows</span>
+                <span>Bảng</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-view="board" class="proj-view-tab inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-md text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_kanban</span>
+                <span>Theo trạng thái</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Project Grid View -->
+          <div id="proj-view-grid" role="tabpanel" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-work text-on-area-work">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Công việc</span>
+                  </span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">4/7 việc xong</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Q1 Roadmap — Chuẩn bị kế hoạch quý I</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">Hạn chót dự kiến: 31/12 · Việc tiếp theo: Chuẩn bị tài liệu họp sáng thứ Năm.</p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline flex items-center justify-between gap-2">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cập nhật hôm nay</span>
+                <a href="../project-detail/ProjectDetail.html" class="font-label text-label-md text-light-primary hover:underline">
+                  <span data-design-text-token="label-md">Mở chi tiết dự án</span>
+                </a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-finance text-on-area-finance">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Tài chính</span>
+                  </span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2/5 việc xong</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Quyết toán thuế 2026</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">Hạn chót dự kiến: 15/01 · Việc tiếp theo: Gửi báo cáo thuế quý IV cho kế toán.</p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline flex items-center justify-between gap-2">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cập nhật hôm qua</span>
+                <a href="../project-detail/ProjectDetail.html" class="font-label text-label-md text-light-primary hover:underline">
+                  <span data-design-text-token="label-md">Mở chi tiết dự án</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Project Table View -->
+          <div id="proj-view-table" role="tabpanel" class="hidden overflow-x-auto bg-light-surface border border-light-outline rounded-lg">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low">
+                <tr class="border-b border-light-outline hover:bg-light-surface-container-low transition-colors duration-state-change bg-light-surface-container-low">
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Dự án</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Khu vực</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Trạng thái</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Tiến độ</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Hạn chót</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline">
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-4 py-3 font-label text-label-lg text-light-on-surface">Q1 Roadmap — Chuẩn bị kế hoạch quý I</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded bg-area-work text-on-area-work font-label text-label-md">Công việc</span></td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md">Đang làm</span></td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">4/7 việc</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">31/12/2026</td>
+                  <td class="px-4 py-3 text-right"><a href="../project-detail/ProjectDetail.html" class="font-label text-label-md text-light-primary hover:underline">Mở chi tiết</a></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-4 py-3 font-label text-label-lg text-light-on-surface">Quyết toán thuế 2026</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded bg-area-finance text-on-area-finance font-label text-label-md">Tài chính</span></td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md">Đang làm</span></td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2/5 việc</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">15/01/2027</td>
+                  <td class="px-4 py-3 text-right"><a href="../project-detail/ProjectDetail.html" class="font-label text-label-md text-light-primary hover:underline">Mở chi tiết</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Project Board View -->
+          <div id="proj-view-board" role="tabpanel" class="hidden grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-start">
+            <section class="bg-light-surface-container border border-light-outline rounded-lg-md p-3 flex flex-col gap-3">
+              <header class="flex items-center justify-between px-1">
+                <span class="font-label text-label-md text-light-on-surface">Kế hoạch (1)</span>
+              </header>
+              <article class="bg-light-surface border border-light-outline rounded-lg p-3 flex flex-col gap-2">
+                <span class="self-start inline-flex items-center px-2 py-0.5 rounded bg-area-learning text-on-area-learning font-label text-label-md">Học tập</span>
+                <h3 class="font-headline text-title-md text-light-on-surface">Hệ thống hóa kiến trúc Backend</h3>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">0/4 việc · Dự kiến 02/2027</span>
+              </article>
+            </section>
+            <section class="bg-light-surface-container border border-light-outline rounded-lg-md p-3 flex flex-col gap-3">
+              <header class="flex items-center justify-between px-1">
+                <span class="font-label text-label-md text-light-on-surface">Đang làm (2)</span>
+              </header>
+              <article class="bg-light-surface border border-light-outline rounded-lg p-3 flex flex-col gap-2">
+                <span class="self-start inline-flex items-center px-2 py-0.5 rounded bg-area-work text-on-area-work font-label text-label-md">Công việc</span>
+                <h3 class="font-headline text-title-md text-light-on-surface">Q1 Roadmap — Chuẩn bị kế hoạch quý I</h3>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">4/7 việc · Hạn 31/12</span>
+              </article>
+              <article class="bg-light-surface border border-light-outline rounded-lg p-3 flex flex-col gap-2">
+                <span class="self-start inline-flex items-center px-2 py-0.5 rounded bg-area-finance text-on-area-finance font-label text-label-md">Tài chính</span>
+                <h3 class="font-headline text-title-md text-light-on-surface">Quyết toán thuế 2026</h3>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2/5 việc · Hạn 15/01</span>
+              </article>
+            </section>
+            <section class="bg-light-surface-container border border-light-outline rounded-lg-md p-3 flex flex-col gap-3">
+              <header class="flex items-center justify-between px-1">
+                <span class="font-label text-label-md text-light-on-surface">Hoàn thành (1)</span>
+              </header>
+              <article class="bg-light-surface border border-light-outline rounded-lg p-3 flex flex-col gap-2">
+                <span class="self-start inline-flex items-center px-2 py-0.5 rounded bg-area-home text-on-area-home font-label text-label-md">Nhà cửa</span>
+                <h3 class="font-headline text-title-md text-light-on-surface">Bảo trì điều hòa &amp; lọc nước định kỳ</h3>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3/3 việc · Xong 18/12</span>
+              </article>
+            </section>
+          </div>
+
+          <!-- Pagination Footer -->
+          <footer id="proj-pagination" aria-label="Phân trang danh sách dự án" class="bg-light-surface border border-light-outline rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <span id="proj-page-info" class="font-body text-body-sm text-light-on-surface-variant">Hiển thị <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">1–8</span> trong <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">14</span> dự án</span>
+            <div class="flex items-center gap-1.5">
+              <button id="proj-prev-btn" type="button" disabled class="min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md opacity-50">Trước</button>
+              <button type="button" data-page="1" aria-current="page" class="proj-page-btn min-h-9 min-w-[36px] px-2.5 py-1 rounded-md bg-light-primary text-light-on-primary font-mono text-mono-sm">1</button>
+              <button type="button" data-page="2" class="proj-page-btn min-h-9 min-w-[36px] px-2.5 py-1 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-mono text-mono-sm">2</button>
+              <button id="proj-next-btn" type="button" class="min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-md">Sau</button>
+            </div>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Điều hướng di động" class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-light-surface border-t border-light-outline px-2 py-1.5 flex items-center justify-around">
+      <a href="../overview/Overview.html" class="flex flex-col items-center justify-center min-w-[64px] min-h-11 rounded text-light-on-surface-variant"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">today</span><span data-design-text-token="label-md" class="font-label text-label-md">Tổng quan</span></a>
+      <a href="../inbox/Inbox.html" class="flex flex-col items-center justify-center min-w-[64px] min-h-11 rounded text-light-on-surface-variant"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">inbox</span><span data-design-text-token="label-md" class="font-label text-label-md">Inbox</span></a>
+      <a href="../tasks/Tasks.html" class="flex flex-col items-center justify-center min-w-[64px] min-h-11 rounded text-light-on-surface-variant"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_box</span><span data-design-text-token="label-md" class="font-label text-label-md">Việc</span></a>
+      <a href="../projects/Projects.html" aria-current="page" class="flex flex-col items-center justify-center min-w-[64px] min-h-11 rounded text-light-primary"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">folder_open</span><span data-design-text-token="label-md" class="font-label text-label-md">Dự án</span></a>
+    </nav>
+  </div>
+  <script data-stitch-original-script="14efb252e0d31d22===../../images/project_workspace.jpg|||0745ff3e2ddaa82c===../../images/knowledge_notes.jpg|||9b88bf06352de98c===../../images/course_postgres.jpg|||7a116a9ce0750578===../../images/home_living.jpg|||8b7c346ce88c533f===../../images/trip_bavi.jpg|||3ffb551c5a73cb3c===../../images/course_ts.jpg|||80a7eb211e083a88===../../images/trip_tet.jpg|||539f098b4747c4f2===../../images/trip_dalat.jpg">
+    (function () {
+      const AREAS = {
+        work: { label: 'Công việc', cls: 'bg-area-work text-on-area-work' },
+        learning: { label: 'Học tập', cls: 'bg-area-learning text-on-area-learning' },
+        health: { label: 'Sức khỏe', cls: 'bg-area-health text-on-area-health' },
+        finance: { label: 'Tài chính', cls: 'bg-area-finance text-on-area-finance' },
+        family: { label: 'Mối quan hệ', cls: 'bg-area-family text-on-area-family' },
+        home: { label: 'Nhà cửa', cls: 'bg-area-home text-on-area-home' },
+        personal: { label: 'Giải trí & trải nghiệm', cls: 'bg-area-personal text-on-area-personal' }
+      };
+
+      const PROJECTS = [
+        { title: 'Q1 Roadmap — Chuẩn bị kế hoạch quý I', area: 'work', status: 'Đang làm', progress: '4/7 việc xong', due: '31/12/2026', next: 'Chuẩn bị tài liệu họp sáng thứ Năm.', updated: 'Cập nhật hôm nay', image: 'https://lh3.googleusercontent.com/aida/ALJJyrCjwIKXkRk2IT0CYbncmneZXoNQnCq90RcoW3JSdKCzrQb0BkcBybYUu37cciEGQ_lOMosf1Tkl_-B1tdSw-aat4zjcHBBLC4UKJtw2yuj6hoUQOQIK0jAGvgNOO3ie3nExKwyVnz315t7veNBrPNi38dGBJ4xdhKOFCQg7u8i95AAWpObqTijmKmpgn0cZ4HwJ1sqlU3gFBW4-FBRwMKftmUL1XTiV8CUxFImUgKxszlyOklETYHkYsOth', alt: 'Bàn làm việc lập kế hoạch Q1' },
+        { title: 'Quyết toán thuế 2026', area: 'finance', status: 'Đang làm', progress: '2/5 việc xong', due: '15/01/2027', next: 'Gửi báo cáo thuế quý IV cho kế toán.', updated: 'Cập nhật hôm qua', image: 'https://lh3.googleusercontent.com/aida/ALJJyrCgVqju_gAQXJLD_MtZtfOrH4hHhBW5SPKyoPveWaZRnnjinM4Sr-0C2OQ8WMtraD5PyZeiRMxz3W8u5FXkiYQbtTas5WEzC4VZCx0c03Pzob099CV0b5WDsb51tytXnGK1lp-KFpproivBgGjoai2OS7Fu5mo08fDg2EItQgjH-cRuP8baP-xDNUJcshnHbBqK9bgo65VqALBGuhuGrkwy5sA5e5JqRXI1o6Gne628E9cgSCQcifc6', alt: 'Sổ tay và chứng từ tài chính' },
+        { title: 'Hệ thống hóa kiến trúc Backend', area: 'learning', status: 'Kế hoạch', progress: '0/4 việc xong', due: '02/02/2027', next: 'Đọc chương 5 sách Designing Data-Intensive Applications.', updated: 'Cập nhật 20/12', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBm4BJsEl9d-WnGDDFhCgcPzN2nP-1Jul35S0YkDReqL6VALABkcvssiw-MB3zK4nGlTVmYL7wxHGX5yVFQjWwPWFTbHkJvRHWx8Vq1c6Q_Z0LkB9SXEPCbZ7UZJ8zAwhUIrMpdLnnZmAMzwg-OLfVw1jMg_EjD-Jst62kfNEfyCF-ZIwUBYpxdv2emZAETtIefVcPm3dgOsPI51zV4qJoWMo8X2nFrW52p9xVQXJGkOWgwVDohlIK03Q', alt: 'Mô hình kiến trúc dữ liệu' },
+        { title: 'Nâng cấp không gian làm việc tại nhà', area: 'home', status: 'Đang làm', progress: '3/6 việc xong', due: '10/01/2027', next: 'Thay lõi lọc nước và sắp xếp lại hệ thống dây.', updated: 'Cập nhật 21/12', image: 'https://lh3.googleusercontent.com/aida/ALJJyrDF1sashyoUpPL9boAUyr3G5I5I82K8xYkxxff-Dn6Tsb51RdobssyD87Zty7BPWfl9H3YY4X8i5CeKemwCtQqrYC5aw2jLW4OGs98AB_0ZtxQfFz2HvXG7Fu0-VzwQ8C54bo4pNidDcoX75_MPkd1nUbW4oiWQZvERSqNgf69YWm_qlk8e3NbCrIx6x_cEtL3Klgy-zXAeEUqlUfqxhvTg3Ze6a4IllK85FczIC1UWufK08lo', alt: 'Không gian nhà cửa tối giản' },
+        { title: 'Kế hoạch chạy bộ Half Marathon 21km', area: 'health', status: 'Đang làm', progress: '5/10 việc xong', due: '28/02/2027', next: 'Chạy 5km công viên Thống Nhất sáng mai.', updated: 'Cập nhật hôm nay' },
+        { title: 'Tổ chức kỷ niệm ngày cưới bố mẹ', area: 'family', status: 'Đang làm', progress: '3/5 việc xong', due: '25/12/2026', next: 'Đặt bàn ăn tối và lấy bánh kem.', updated: 'Cập nhật hôm nay' },
+        { title: 'Chuyến đi trekking Tà Xùa đầu năm', area: 'personal', status: 'Kế hoạch', progress: '1/6 việc xong', due: '18/01/2027', next: 'Chốt danh sách thành viên và đặt xe giường nằm.', updated: 'Cập nhật 19/12', image: 'https://lh3.googleusercontent.com/aida/ALJJyrD-EqWoyK_3iEWil2FW3w4s7r8jGohY0vs4k9S2_bHGG9x0JzaatOFM0aPeUCM-5FuL1vbzjDmqyXstBoxIFU2NicldIvJaQhPm4RF9eqYtusAm9xskgODukGjHxmadMZBSXd49Shm3xiW2WZCLODYw7FLDYZYb34KqoZIelvdGof3YF3ns2cDvbj5ImUvINX4hUuEMhJvpxQ3QBemjS_if-9AaJvttZg0tKN9C8eZHrcrv', alt: 'Rừng thông sương sớm' },
+        { title: 'Tái cấu trúc danh mục đầu tư ETF 2027', area: 'finance', status: 'Kế hoạch', progress: '1/4 việc xong', due: '31/01/2027', next: 'Kiểm tra biến động danh mục quỹ ETF cuối tháng.', updated: 'Cập nhật 18/12' },
+        // Page 2 (items 9-14)
+        { title: 'Chuẩn hóa quy trình Onboarding kỹ sư Frontend', area: 'work', status: 'Đang làm', progress: '4/6 việc xong', due: '12/01/2027', next: 'Viết tài liệu hướng dẫn thiết lập môi trường local.', updated: 'Cập nhật 17/12', image: 'https://lh3.googleusercontent.com/aida/ALJJyrDNagnq8EdpATmizRsWJc2YxGkcoMf3eEefGQVgZKOge6G8opZJaXmXjE5UpS2xYGQOsD5ucwBdN5K_dmYu2P1cVOiuOP8g-fZ7m3w6Dq79YCEH-wjXik3O3vwANt63TnDBXgJPyyjIIkxq8Iz_lQrqh9fu_Z653VogdY_oIFiJzrdkcFWLpd9clGyLOm-hQtHOvuVk5lc2my8wdYp1Iew5MJ-2-zT-tFmSnkRaadXoMgZS', alt: 'Môi trường phát triển Frontend' },
+        { title: 'Chinh phục chứng chỉ AWS Solutions Architect', area: 'learning', status: 'Kế hoạch', progress: '2/8 việc xong', due: '15/03/2027', next: 'Làm đề thi thử số 2 phần VPC & IAM.', updated: 'Cập nhật 16/12' },
+        { title: 'Khám sức khỏe tổng quát định kỳ gia đình', area: 'health', status: 'Đang làm', progress: '2/3 việc xong', due: '29/12/2026', next: 'Nhận kết quả xét nghiệm máu và tư vấn bác sĩ.', updated: 'Cập nhật 16/12' },
+        { title: 'Chuẩn bị quà Tết cho hai bên nội ngoại', area: 'family', status: 'Kế hoạch', progress: '1/5 việc xong', due: '20/01/2027', next: 'Lập danh sách quà biếu và đặt giỏ trà đặc sản.', updated: 'Cập nhật 15/12', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBC_qMwInLesdN-UmbXjbkXoBMW-a4UrSr6dhZrKrjPJMSSpX3ZyxPmyKpJMlxELqFn_hbsTCqv-3SSY9KJb_HFO05RdlIdusD1e0PjE-QHGD1maLXJVCTYSrVLNkP7eYvqe3sw5ny0-QoK_6nmJz2tOU6048takTlSBJbq5BVQcN_ce43up8-uEWS6JXYt4CG1WrmibA7w-pFBMiF4_NI-60kyap4_Gcnzb0Pmup7Lfas', alt: 'Hành trình về quê dịp Tết' },
+        { title: 'Bảo trì điều hòa & lọc nước định kỳ', area: 'home', status: 'Hoàn thành', progress: '3/3 việc xong', due: '18/12/2026', next: 'Đã hoàn tất toàn bộ hạng mục bảo dưỡng.', updated: 'Xong 18/12' },
+        { title: 'Hoàn thiện album ảnh du lịch Đà Lạt 2026', area: 'personal', status: 'Hoàn thành', progress: '4/4 việc xong', due: '14/12/2026', next: 'Đã xuất bản album và chia sẻ với nhóm bạn.', updated: 'Xong 14/12', image: 'https://lh3.googleusercontent.com/aida/ALJJyrDhUyNNDhpJ65tk_mMOJtuYoZNmWGeYxGMYV1OSU5-1P2YqFbVCzkM_1LtnLbAlNCesoBjiXXkvN-HVGPVwXT6jqg8F7B7wsiEKNrCGxz8D-Y0iO2C2_U5DHAfqIHv8KQtGbzDdzKrLzOPPYth7v-0LUl7z7ImusNY500FkHw8unAEsRDixX2DZGlXeKeTlPcuKx-CgDyagvol-ufJww-EQFgL1yUdswSCTu8-KqYS9_WCN', alt: 'Đồi thông Đà Lạt' }
+      ];
+
+      const PAGE_SIZE = 8;
+      let currentPage = 1;
+      const totalPages = Math.ceil(PROJECTS.length / PAGE_SIZE);
+
+      const gridEl = document.getElementById('proj-view-grid');
+      const tableBody = document.querySelector('#proj-view-table tbody');
+      const boardEl = document.getElementById('proj-view-board');
+      const pageInfo = document.getElementById('proj-page-info');
+      const prevBtn = document.getElementById('proj-prev-btn');
+      const nextBtn = document.getElementById('proj-next-btn');
+      const pageBtns = document.querySelectorAll('.proj-page-btn');
+
+      function statusPill(st) {
+        if (st === 'Đang làm') return '<span class="inline-flex items-center px-2 py-0.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md">Đang làm</span>';
+        if (st === 'Hoàn thành') return '<span class="inline-flex items-center px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-md">Hoàn thành</span>';
+        return '<span class="inline-flex items-center px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface font-label text-label-md">Kế hoạch</span>';
+      }
+
+      function renderPage(page) {
+        currentPage = Math.max(1, Math.min(totalPages, page));
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const slice = PROJECTS.slice(start, start + PAGE_SIZE);
+        const end = start + slice.length;
+
+        gridEl.innerHTML = slice.map(function (p) {
+          const a = AREAS[p.area];
+          const cover = p.image
+            ? '<img src="' + p.image + '" alt="' + (p.alt || p.title) + '" class="w-full h-32 object-cover border-b border-light-outline">'
+            : '';
+          return '<article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface border border-light-outline rounded-lg overflow-hidden flex flex-col justify-between">' +
+            cover +
+            '<div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-md">' +
+              '<div class="flex flex-col gap-2">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="inline-flex items-center px-2 py-0.5 rounded ' + a.cls + '"><span data-design-text-token="label-md" class="font-label text-label-md">' + a.label + '</span></span>' +
+                  '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + p.progress + '</span>' +
+                '</div>' +
+                '<h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">' + p.title + '</h2>' +
+                '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hạn chót dự kiến: ' + p.due + ' · Việc tiếp theo: ' + p.next + '</p>' +
+              '</div>' +
+              '<footer class="pt-3 border-t border-light-outline flex items-center justify-between gap-2">' +
+                '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">' + p.updated + '</span>' +
+                '<a href="../project-detail/ProjectDetail.html" class="font-label text-label-md text-light-primary hover:underline"><span data-design-text-token="label-md">Mở chi tiết dự án</span></a>' +
+              '</footer>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        tableBody.innerHTML = slice.map(function (p) {
+          const a = AREAS[p.area];
+          return '<tr class="hover:bg-light-surface-container-low">' +
+            '<td class="px-4 py-3 font-label text-label-lg text-light-on-surface">' + p.title + '</td>' +
+            '<td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded ' + a.cls + ' font-label text-label-md">' + a.label + '</span></td>' +
+            '<td class="px-4 py-3">' + statusPill(p.status) + '</td>' +
+            '<td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + p.progress.replace(' xong', '') + '</td>' +
+            '<td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + p.due + '</td>' +
+            '<td class="px-4 py-3 text-right"><a href="../project-detail/ProjectDetail.html" class="font-label text-label-md text-light-primary hover:underline">Mở chi tiết</a></td>' +
+          '</tr>';
+        }).join('');
+
+        pageInfo.innerHTML = 'Hiển thị <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">' + (start + 1) + '–' + end + '</span> trong <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">' + PROJECTS.length + '</span> dự án';
+        prevBtn.disabled = currentPage === 1;
+        prevBtn.className = currentPage === 1
+          ? 'min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md opacity-50'
+          : 'min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-md';
+        nextBtn.disabled = currentPage === totalPages;
+        nextBtn.className = currentPage === totalPages
+          ? 'min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md opacity-50'
+          : 'min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-md';
+
+        pageBtns.forEach(function (b) {
+          const p = Number(b.dataset.page);
+          const active = p === currentPage;
+          b.setAttribute('aria-current', active ? 'page' : 'false');
+          b.className = active
+            ? 'proj-page-btn min-h-9 min-w-[36px] px-2.5 py-1 rounded-md bg-light-primary text-light-on-primary font-mono text-mono-sm'
+            : 'proj-page-btn min-h-9 min-w-[36px] px-2.5 py-1 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-mono text-mono-sm';
+        });
+      }
+
+      function renderBoard() {
+        const statuses = ['Kế hoạch', 'Đang làm', 'Hoàn thành'];
+        boardEl.innerHTML = statuses.map(function (st) {
+          const items = PROJECTS.filter(function (p) { return p.status === st; });
+          const cards = items.map(function (p) {
+            const a = AREAS[p.area];
+            return '<article class="bg-light-surface border border-light-outline rounded-lg p-3 flex flex-col gap-2">' +
+              '<span class="self-start inline-flex items-center px-2 py-0.5 rounded ' + a.cls + ' font-label text-label-md">' + a.label + '</span>' +
+              '<a href="../project-detail/ProjectDetail.html" class="font-headline text-title-md text-light-on-surface hover:text-light-primary">' + p.title + '</a>' +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + p.progress.replace(' xong', '') + ' · Hạn ' + p.due + '</span>' +
+            '</article>';
+          }).join('');
+          return '<section class="bg-light-surface-container border border-light-outline rounded-lg-md p-3 flex flex-col gap-3">' +
+            '<header class="flex items-center justify-between px-1"><span class="font-label text-label-md text-light-on-surface">' + st + ' (' + items.length + ')</span></header>' +
+            cards +
+          '</section>';
+        }).join('');
+      }
+
+      renderPage(1);
+      renderBoard();
+
+      pageBtns.forEach(function (b) { b.addEventListener('click', function () { renderPage(Number(b.dataset.page)); }); });
+      prevBtn.addEventListener('click', function () { renderPage(currentPage - 1); });
+      nextBtn.addEventListener('click', function () { renderPage(currentPage + 1); });
+
+      const tabs = document.querySelectorAll('.proj-view-tab');
+      const views = {
+        grid: gridEl,
+        table: document.getElementById('proj-view-table'),
+        board: boardEl
+      };
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.dataset.view;
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'proj-view-tab inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md'
+              : 'proj-view-tab inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-md text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md';
+          });
+          Object.keys(views).forEach(function (k) {
+            if (views[k]) views[k].classList.toggle('hidden', k !== target);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

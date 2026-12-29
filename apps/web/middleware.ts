@@ -35,7 +35,18 @@ export async function middleware(request: NextRequest) {
         }
     );
 
-    await supabase.auth.getUser();
+    const { data } = await supabase.auth.getUser();
+    const pathname = request.nextUrl.pathname;
+    const isPublicPage = pathname === "/sign-in" || pathname === "/sign-up";
+    const isApiRoute = pathname.startsWith("/api/");
+
+    if (!data.user && !isPublicPage && !isApiRoute) {
+        const signInUrl = request.nextUrl.clone();
+        signInUrl.pathname = "/sign-in";
+        signInUrl.search = `?next=${encodeURIComponent(pathname)}`;
+        return NextResponse.redirect(signInUrl);
+    }
+
     return response;
 }
 

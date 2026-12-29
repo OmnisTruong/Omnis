@@ -1,0 +1,704 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài chính cá nhân — Omnis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage': '#27272A',
+        'sage-soft': '#F4F4F5',
+        'amber-soft': '#FFFBEB',
+        'on-amber-soft': '#92400E',
+        'omnis-canvas': '#F8FAFC',
+        'omnis-surface': '#FFFFFF',
+        'omnis-ink': '#0F172A',
+        'omnis-muted': '#475569',
+        'omnis-line': '#E2E8F0',
+        'omnis-danger': '#DC2626',
+        'area-work': '#EFF6FF',
+        'on-area-work': '#1D4ED8',
+        'area-finance': '#ECFDF5',
+        'on-area-finance': '#047857',
+        'area-health': '#FEF2F2',
+        'on-area-health': '#B91C1C',
+        'area-learning': '#F5F3FF',
+        'on-area-learning': '#6D28D9',
+        'area-family': '#FDF2F8',
+        'on-area-family': '#BE185D',
+        'area-home': '#FFFBEB',
+        'on-area-home': '#B45309',
+        'area-personal': '#F0FDFA',
+        'on-area-personal': '#0F766E',
+        'light-primary': '#18181B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4F4F5',
+        'light-on-primary-container': '#18181B',
+        'light-secondary': '#52525B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4F4F5',
+        'light-on-secondary-container': '#27272A',
+        'light-success': '#059669',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#ECFDF5',
+        'light-on-success-container': '#065F46',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+        'light-warning-container': '#FFFBEB',
+        'light-on-warning-container': '#92400E',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#E2E8F0',
+        'light-outline-variant': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      boxShadow: {
+        'elevated': '0 12px 32px -4px rgba(15, 23, 42, 0.10), 0 4px 12px -2px rgba(15, 23, 42, 0.05)',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '200ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    dialog::backdrop { background-color: rgba(15, 23, 42, 0.28); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../overview/Overview.html" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-md">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary text-light-on-primary">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" stroke-opacity="0.35"></circle>
+            <path d="M12 3.5A8.5 8.5 0 0 1 20.5 12"></path>
+            <path d="M12 20.5A8.5 8.5 0 0 1 3.5 12"></path>
+            <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
+        <div class="flex items-center gap-2">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Omnis</span>
+          <span data-design-text-token="mono-sm" class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-light-surface-container border border-light-outline font-mono text-mono-sm text-light-on-surface-variant">v3.0</span>
+        </div>
+      </a>
+
+      <form action="../search/Search.html" method="get" class="hidden md:flex flex-1 max-w-md">
+        <label class="w-full relative flex items-center">
+          <span class="sr-only">Tìm kiếm nhanh</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+          <input id="global-search" type="search" name="q" placeholder="Tìm việc, ghi chú hoặc giao dịch…" class="w-full min-h-10 pl-9 pr-3 py-1.5 rounded-md bg-light-background border border-light-outline font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+      </form>
+
+      <button id="open-tx-modal-top" type="button" class="inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-sage focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Ghi giao dịch</span>
+      </button>
+    </header>
+
+    <div class="flex-1 flex">
+      <!-- Desktop Sidebar -->
+      <aside class="hidden md:flex flex-col justify-between w-60 shrink-0 bg-light-surface border-r border-light-outline p-gutter-md">
+        <nav aria-label="Điều hướng chính">
+          <p class="px-3 pb-2 text-label-md font-medium text-light-on-surface-variant">Điều hướng</p>
+          <ul class="flex flex-col gap-1">
+            <li>
+              <a href="../overview/Overview.html" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">today</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Tổng quan</span>
+              </a>
+            </li>
+            <li>
+              <a href="../inbox/Inbox.html" class="flex items-center justify-between gap-3 min-h-[40px] px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Inbox</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">28</span>
+              </a>
+            </li>
+            <li>
+              <a href="../tasks/Tasks.html" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Việc</span>
+              </a>
+            </li>
+            <li>
+              <a href="../projects/Projects.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Dự án</span>
+              </a>
+            </li>
+            <li>
+              <a href="../calendar/Calendar.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Lịch</span>
+              </a>
+            </li>
+            <li>
+              <a href="../knowledge/Knowledge.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Ghi chú</span>
+              </a>
+            </li>
+            <li>
+              <a href="../areas/Areas.html" aria-current="page" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md rounded-md bg-light-primary-container text-light-on-primary-container font-medium border border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">grid_view</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Khu vực</span>
+              </a>
+            </li>
+            <li>
+              <a href="../settings/Settings.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Cài đặt</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="pt-gutter-md border-t border-light-outline flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="images/image_1.png" alt="Minh Anh" class="w-9 h-9 rounded-full object-cover border border-light-outline shrink-0">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Minh Anh</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Chủ sở hữu</span>
+            </div>
+          </div>
+          <a href="../login/Login.html" aria-label="Đăng xuất" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 px-gutter-md md:px-gutter-lg py-gutter-lg pb-24 md:pb-gutter-xl">
+        <div class="max-w-[1180px] mx-auto flex flex-col gap-gutter-lg">
+          <!-- Page Header -->
+          <header class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-2 flex-wrap">
+                <a href="../area-detail/AreaDetail.html" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-area-finance text-on-area-finance hover:opacity-90">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Khu vực #4 · Tài chính</span>
+                </a>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Tháng 12/2026</span>
+              </div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Tài chính cá nhân</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Theo dõi số dư tài khoản, thu chi thủ công, ngân sách tháng và chuyển khoản nội bộ (VND).</p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button id="export-csv-btn" type="button" class="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-md bg-light-surface border border-light-outline text-light-on-surface hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Xuất bảng CSV</span>
+              </button>
+              <button id="open-tx-modal-main" type="button" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-sage focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Ghi giao dịch</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Summary KPI Strip -->
+          <section aria-label="Tổng quan tài chính tháng 12" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <article class="bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Tổng số dư hiện có</span>
+              <span id="kpi-total-balance" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface tabular-nums">84.650.000 ₫</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Trên 4 tài khoản đang dùng</span>
+            </article>
+            <article class="bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Thu nhập tháng 12</span>
+              <span id="kpi-income" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface tabular-nums">42.500.000 ₫</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Không tính chuyển khoản nội bộ</span>
+            </article>
+            <article class="bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Chi tiêu tháng 12</span>
+              <span id="kpi-expense" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface tabular-nums">19.840.000 ₫</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">79% hạn mức 25.000.000 ₫</span>
+            </article>
+            <article class="bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Ngân sách còn lại</span>
+              <span id="kpi-remaining" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface tabular-nums">5.160.000 ₫</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Còn 8 ngày trong tháng 12</span>
+            </article>
+          </section>
+
+          <!-- Featured Finance Cards -->
+          <section aria-label="Điểm nhấn tài chính tháng 12" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <article class="bg-light-surface border border-light-outline rounded-lg overflow-hidden flex flex-col">
+              <img src="images/image_2.png" alt="Sổ ghi chép thu chi và ngân sách" class="w-full h-36 object-cover border-b border-light-outline">
+              <div class="p-gutter-md flex items-center justify-between gap-3">
+                <div class="flex flex-col gap-0.5">
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Sổ thu chi &amp; Hạn mức tháng 12</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã dùng 79% ngân sách · Còn lại 5.160.000 ₫</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded bg-area-finance text-on-area-finance font-label text-label-md shrink-0">Tài chính</span>
+              </div>
+            </article>
+            <article class="bg-light-surface border border-light-outline rounded-lg overflow-hidden flex flex-col">
+              <img src="images/image_3.png" alt="Kế hoạch quỹ dự phòng và tiết kiệm" class="w-full h-36 object-cover border-b border-light-outline">
+              <div class="p-gutter-md flex items-center justify-between gap-3">
+                <div class="flex flex-col gap-0.5">
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Quỹ dự phòng &amp; Tích lũy</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đạt 85% mục tiêu 6 tháng chi phí sinh hoạt</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md shrink-0">Ổn định</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Accounts Strip -->
+          <section aria-labelledby="accounts-heading" class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 id="accounts-heading" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Tài khoản</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cập nhật thủ công</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+              <article class="bg-light-surface border border-light-outline rounded-lg p-gutter-md flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Tiền mặt</span>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Ví cá nhân</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums mt-1">2.450.000 ₫</span>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">payments</span>
+              </article>
+              <article class="bg-light-surface border border-light-outline rounded-lg p-gutter-md flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Ngân hàng chính</span>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Vietcombank</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums mt-1">48.200.000 ₫</span>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance</span>
+              </article>
+              <article class="bg-light-surface border border-light-outline rounded-lg p-gutter-md flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Tiết kiệm</span>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Techcombank</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums mt-1">30.000.000 ₫</span>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">savings</span>
+              </article>
+              <article class="bg-light-surface border border-light-outline rounded-lg p-gutter-md flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Ví điện tử</span>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">MoMo</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums mt-1">4.000.000 ₫</span>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance_wallet</span>
+              </article>
+            </div>
+          </section>
+
+          <!-- Tabs: Giao dịch | Ngân sách tháng -->
+          <section class="bg-light-surface border border-light-outline rounded-lg overflow-hidden">
+            <div class="px-gutter-md pt-gutter-md border-b border-light-outline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div role="tablist" aria-label="Chế độ xem tài chính" class="flex items-center gap-1">
+                <button id="tab-tx" role="tab" aria-selected="true" aria-controls="panel-tx" type="button" class="min-h-[40px] px-4 py-2 border-b-2 border-light-primary text-light-on-surface font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                  Sổ giao dịch (18)
+                </button>
+                <button id="tab-budget" role="tab" aria-selected="false" aria-controls="panel-budget" type="button" class="min-h-[40px] px-4 py-2 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                  Ngân sách theo danh mục
+                </button>
+              </div>
+              <div id="tx-filters" class="flex items-center gap-2 pb-3 sm:pb-2 flex-wrap">
+                <select id="filter-type" aria-label="Lọc theo loại giao dịch" class="min-h-[36px] rounded border border-light-outline bg-light-background px-3 py-1 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="all">Tất cả loại</option>
+                  <option value="income">Thu nhập</option>
+                  <option value="expense">Chi tiêu</option>
+                  <option value="transfer">Chuyển khoản</option>
+                </select>
+                <select id="filter-account" aria-label="Lọc theo tài khoản" class="min-h-[36px] rounded border border-light-outline bg-light-background px-3 py-1 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="all">Tất cả tài khoản</option>
+                  <option value="Vietcombank">Vietcombank</option>
+                  <option value="Ví cá nhân">Ví cá nhân</option>
+                  <option value="MoMo">MoMo</option>
+                  <option value="Techcombank">Techcombank</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Panel 1: Transactions -->
+            <div id="panel-tx" role="tabpanel" aria-labelledby="tab-tx">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low">
+                    <tr class="border-b border-light-outline hover:bg-light-surface-container-low transition-colors duration-state-change bg-light-surface-container-low">
+                      <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Ngày</th>
+                      <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Mô tả</th>
+                      <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Danh mục</th>
+                      <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Tài khoản</th>
+                      <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Loại</th>
+                      <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant text-right">Số tiền</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tx-tbody" class="divide-y divide-light-outline"></tbody>
+                </table>
+              </div>
+              <div class="px-gutter-md py-3 border-t border-light-outline flex items-center justify-between gap-3">
+                <span id="tx-page-info" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Trang 1 / 2 · Hiển thị 1–10 trong 18 giao dịch</span>
+                <div class="flex items-center gap-2">
+                  <button id="tx-prev" type="button" class="min-h-[36px] px-3 py-1 rounded border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container disabled:opacity-40 text-label-md">Trước</button>
+                  <button id="tx-next" type="button" class="min-h-[36px] px-3 py-1 rounded border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container disabled:opacity-40 text-label-md">Sau</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Budgets -->
+            <div id="panel-budget" role="tabpanel" aria-labelledby="tab-budget" hidden class="p-gutter-md">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <article class="border border-light-outline rounded-lg-md p-gutter-md flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Nhà ở &amp; Tiện ích</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">9.640.000 / 10.000.000 ₫</span>
+                  </div>
+                  <div class="w-full h-2 rounded bg-light-surface-container overflow-hidden">
+                    <div class="h-full bg-light-primary" style="width: 96%"></div>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã dùng 96% · Tiền thuê nhà, điện nước, internet</span>
+                </article>
+
+                <article class="border border-light-outline rounded-lg-md p-gutter-md flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Ăn uống &amp; Đi chợ</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">4.450.000 / 6.000.000 ₫</span>
+                  </div>
+                  <div class="w-full h-2 rounded bg-light-surface-container overflow-hidden">
+                    <div class="h-full bg-light-primary" style="width: 74%"></div>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã dùng 74% · Siêu thị, bữa trưa văn phòng, cà phê</span>
+                </article>
+
+                <article class="border border-light-outline rounded-lg-md p-gutter-md flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Học tập &amp; Sách</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2.200.000 / 2.000.000 ₫</span>
+                  </div>
+                  <div class="w-full h-2 rounded bg-light-surface-container overflow-hidden">
+                    <div class="h-full bg-light-error" style="width: 100%"></div>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-error-container">Vượt 200.000 ₫ · Học phí tiếng Anh B2 &amp; sách chuyên ngành</span>
+                </article>
+
+                <article class="border border-light-outline rounded-lg-md p-gutter-md flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Sức khỏe &amp; Di chuyển</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2.150.000 / 4.000.000 ₫</span>
+                  </div>
+                  <div class="w-full h-2 rounded bg-light-surface-container overflow-hidden">
+                    <div class="h-full bg-light-primary" style="width: 54%"></div>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã dùng 54% · Xăng xe, thẻ tập, khám định kỳ</span>
+                </article>
+
+                <article class="border border-light-outline rounded-lg-md p-gutter-md flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Gia đình &amp; Giải trí</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1.400.000 / 3.000.000 ₫</span>
+                  </div>
+                  <div class="w-full h-2 rounded bg-light-surface-container overflow-hidden">
+                    <div class="h-full bg-light-primary" style="width: 47%"></div>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã dùng 47% · Quà cuối tuần, xem phim, gặp gỡ</span>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Điều hướng di động" class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-light-surface border-t border-light-outline px-2 py-1.5 flex items-center justify-around">
+      <a href="../overview/Overview.html" class="flex flex-col items-center gap-0.5 px-3 py-1 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">today</span>
+        <span class="font-label text-label-md">Tổng quan</span>
+      </a>
+      <a href="../inbox/Inbox.html" class="flex flex-col items-center gap-0.5 px-3 py-1 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+        <span class="font-label text-label-md">Inbox</span>
+      </a>
+      <a href="../tasks/Tasks.html" class="flex flex-col items-center gap-0.5 px-3 py-1 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span>
+        <span class="font-label text-label-md">Việc</span>
+      </a>
+      <a href="../areas/Areas.html" aria-current="page" class="flex flex-col items-center gap-0.5 px-3 py-1 text-light-primary font-medium">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+        <span class="font-label text-label-md">Khu vực</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Add Transaction Dialog -->
+  <dialog id="tx-dialog" class="w-full max-w-md rounded-md border border-light-outline bg-light-surface p-0 text-light-on-surface">
+    <form id="tx-form" class="flex flex-col gap-gutter-md p-gutter-lg">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Ghi giao dịch mới</h2>
+        <button id="close-tx-modal" type="button" aria-label="Đóng" class="w-9 h-9 inline-flex items-center justify-center rounded text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="tx-type" class="font-label text-label-md text-light-on-surface">Loại giao dịch</label>
+        <select id="tx-type" class="min-h-[40px] rounded-md border border-light-outline bg-light-background px-3 py-2 text-body-md">
+          <option value="expense">Chi tiêu</option>
+          <option value="income">Thu nhập</option>
+          <option value="transfer">Chuyển khoản nội bộ</option>
+        </select>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="tx-desc" class="font-label text-label-md text-light-on-surface">Mô tả</label>
+        <input id="tx-desc" type="text" required placeholder="Ví dụ: Đi siêu thị cuối tuần" class="min-h-[40px] rounded-md border border-light-outline bg-light-background px-3 py-2 text-body-md">
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="flex flex-col gap-1">
+          <label for="tx-amount" class="font-label text-label-md text-light-on-surface">Số tiền (₫)</label>
+          <input id="tx-amount" type="number" min="1000" step="1000" required placeholder="350000" class="min-h-[40px] rounded-md border border-light-outline bg-light-background px-3 py-2 text-body-md">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="tx-account" class="font-label text-label-md text-light-on-surface">Tài khoản</label>
+          <select id="tx-account" class="min-h-[40px] rounded-md border border-light-outline bg-light-background px-3 py-2 text-body-md">
+            <option value="Vietcombank">Vietcombank</option>
+            <option value="Ví cá nhân">Ví cá nhân</option>
+            <option value="MoMo">MoMo</option>
+            <option value="Techcombank">Techcombank</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="tx-category" class="font-label text-label-md text-light-on-surface">Danh mục</label>
+        <input id="tx-category" type="text" value="Ăn uống" class="min-h-[40px] rounded-md border border-light-outline bg-light-background px-3 py-2 text-body-md">
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="cancel-tx-modal" type="button" class="min-h-[40px] px-4 py-2 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">Hủy</button>
+        <button type="submit" class="min-h-[40px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-sage font-label text-label-lg">Lưu giao dịch</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast-box" role="status" aria-live="polite" class="hidden fixed bottom-20 md:bottom-6 right-6 z-30 bg-light-on-surface text-light-surface px-4 py-2.5 rounded shadow-sm font-body text-body-sm"></div>
+
+  <script>
+    (function () {
+      const transactions = [
+        { date: '23/12', desc: 'Cà phê sáng làm việc', category: 'Ăn uống', account: 'MoMo', type: 'expense', amount: 55000 },
+        { date: '22/12', desc: 'Thanh toán tiền điện & nước tháng 12', category: 'Nhà ở', account: 'Vietcombank', type: 'expense', amount: 1140000 },
+        { date: '21/12', desc: 'Chuyển sang tài khoản tiết kiệm', category: 'Nội bộ', account: 'Techcombank', type: 'transfer', amount: 5000000 },
+        { date: '20/12', desc: 'Siêu thị WinMart cuối tuần', category: 'Ăn uống', account: 'MoMo', type: 'expense', amount: 890000 },
+        { date: '19/12', desc: 'Dự án tư vấn UI Design System', category: 'Thu nhập ngoài', account: 'Vietcombank', type: 'income', amount: 8500000 },
+        { date: '18/12', desc: 'Mua sách Thiết kế Hệ thống', category: 'Học tập', account: 'MoMo', type: 'expense', amount: 420000 },
+        { date: '17/12', desc: 'Đổ xăng & gửi xe tuần 3', category: 'Di chuyển', account: 'Ví cá nhân', type: 'expense', amount: 260000 },
+        { date: '15/12', desc: 'Khám sức khỏe định kỳ Q4', category: 'Sức khỏe', account: 'Vietcombank', type: 'expense', amount: 1450000 },
+        { date: '14/12', desc: 'Ăn tối cùng gia đình', category: 'Gia đình', account: 'Ví cá nhân', type: 'expense', amount: 980000 },
+        { date: '12/12', desc: 'Nạp ví MoMo từ Vietcombank', category: 'Nội bộ', account: 'MoMo', type: 'transfer', amount: 2000000 },
+        { date: '10/12', desc: 'Lương chính tháng 12', category: 'Lương', account: 'Vietcombank', type: 'income', amount: 34000000 },
+        { date: '08/12', desc: 'Học phí khóa tiếng Anh B2', category: 'Học tập', account: 'Vietcombank', type: 'expense', amount: 1780000 },
+        { date: '06/12', desc: 'Tiền thuê căn hộ tháng 12', category: 'Nhà ở', account: 'Vietcombank', type: 'expense', amount: 8500000 },
+        { date: '05/12', desc: 'Đi chợ thực phẩm đầu tháng', category: 'Ăn uống', account: 'Ví cá nhân', type: 'expense', amount: 1240000 },
+        { date: '04/12', desc: 'Gia hạn thẻ tập Gym 1 tháng', category: 'Sức khỏe', account: 'MoMo', type: 'expense', amount: 440000 },
+        { date: '03/12', desc: 'Vé xem phim cuối tuần', category: 'Giải trí', account: 'MoMo', type: 'expense', amount: 420000 },
+        { date: '02/12', desc: 'Cơm trưa văn phòng tuần 1', category: 'Ăn uống', account: 'Ví cá nhân', type: 'expense', amount: 525000 },
+        { date: '01/12', desc: 'Cơm trưa & trà chiều', category: 'Ăn uống', account: 'Ví cá nhân', type: 'expense', amount: 1750000 }
+      ];
+
+      let currentPage = 1;
+      const pageSize = 10;
+      const tbody = document.getElementById('tx-tbody');
+      const pageInfo = document.getElementById('tx-page-info');
+      const prevBtn = document.getElementById('tx-prev');
+      const nextBtn = document.getElementById('tx-next');
+      const filterType = document.getElementById('filter-type');
+      const filterAccount = document.getElementById('filter-account');
+      const searchInput = document.getElementById('global-search');
+
+      function formatVND(num) {
+        return num.toLocaleString('vi-VN') + ' ₫';
+      }
+
+      function getFiltered() {
+        const t = filterType.value;
+        const a = filterAccount.value;
+        const q = (searchInput.value || '').trim().toLowerCase();
+        return transactions.filter(item => {
+          if (t !== 'all' && item.type !== t) return false;
+          if (a !== 'all' && item.account !== a) return false;
+          if (q && !(item.desc.toLowerCase().includes(q) || item.category.toLowerCase().includes(q))) return false;
+          return true;
+        });
+      }
+
+      function renderTable() {
+        const list = getFiltered();
+        const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * pageSize;
+        const slice = list.slice(start, start + pageSize);
+
+        tbody.innerHTML = slice.map(item => {
+          let badge = '';
+          let amountText = '';
+          if (item.type === 'income') {
+            badge = '<span class="inline-flex px-2 py-0.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md">Thu nhập</span>';
+            amountText = '+' + formatVND(item.amount);
+          } else if (item.type === 'expense') {
+            badge = '<span class="inline-flex px-2 py-0.5 rounded bg-light-error-container text-light-on-error-container font-label text-label-md">Chi tiêu</span>';
+            amountText = '-' + formatVND(item.amount);
+          } else {
+            badge = '<span class="inline-flex px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-md">Chuyển khoản</span>';
+            amountText = formatVND(item.amount);
+          }
+          return `
+            <tr class="hover:bg-light-surface-container-low">
+              <td class="px-gutter-md py-3 font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap">${item.date}</td>
+              <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface">${item.desc}</td>
+              <td class="px-gutter-md py-3 font-body text-body-sm text-light-on-surface-variant">${item.category}</td>
+              <td class="px-gutter-md py-3 font-body text-body-sm text-light-on-surface">${item.account}</td>
+              <td class="px-gutter-md py-3">${badge}</td>
+              <td class="px-gutter-md py-3 font-mono text-mono-sm text-light-on-surface text-right tabular-nums whitespace-nowrap">${amountText}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const from = list.length ? start + 1 : 0;
+        const to = Math.min(start + pageSize, list.length);
+        pageInfo.textContent = `Trang ${currentPage} / ${totalPages} · Hiển thị ${from}–${to} trong ${list.length} giao dịch`;
+        prevBtn.disabled = currentPage <= 1;
+        nextBtn.disabled = currentPage >= totalPages;
+      }
+
+      prevBtn.addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderTable(); } });
+      nextBtn.addEventListener('click', () => { currentPage++; renderTable(); });
+      filterType.addEventListener('change', () => { currentPage = 1; renderTable(); });
+      filterAccount.addEventListener('change', () => { currentPage = 1; renderTable(); });
+      searchInput.addEventListener('input', () => { currentPage = 1; renderTable(); });
+
+      // Tabs
+      const tabTx = document.getElementById('tab-tx');
+      const tabBudget = document.getElementById('tab-budget');
+      const panelTx = document.getElementById('panel-tx');
+      const panelBudget = document.getElementById('panel-budget');
+      const txFilters = document.getElementById('tx-filters');
+
+      function switchTab(isTx) {
+        tabTx.setAttribute('aria-selected', String(isTx));
+        tabBudget.setAttribute('aria-selected', String(!isTx));
+        tabTx.classList.toggle('border-light-primary', isTx);
+        tabTx.classList.toggle('border-transparent', !isTx);
+        tabTx.classList.toggle('text-light-on-surface', isTx);
+        tabTx.classList.toggle('text-light-on-surface-variant', !isTx);
+        tabBudget.classList.toggle('border-light-primary', !isTx);
+        tabBudget.classList.toggle('border-transparent', isTx);
+        tabBudget.classList.toggle('text-light-on-surface', !isTx);
+        tabBudget.classList.toggle('text-light-on-surface-variant', isTx);
+        panelTx.hidden = !isTx;
+        panelBudget.hidden = isTx;
+        txFilters.hidden = !isTx;
+      }
+      tabTx.addEventListener('click', () => switchTab(true));
+      tabBudget.addEventListener('click', () => switchTab(false));
+
+      // Modal & Toast
+      const dialog = document.getElementById('tx-dialog');
+      const toast = document.getElementById('toast-box');
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3000);
+      }
+
+      document.getElementById('open-tx-modal-top').addEventListener('click', () => dialog.showModal());
+      document.getElementById('open-tx-modal-main').addEventListener('click', () => dialog.showModal());
+      document.getElementById('close-tx-modal').addEventListener('click', () => dialog.close());
+      document.getElementById('cancel-tx-modal').addEventListener('click', () => dialog.close());
+      document.getElementById('export-csv-btn').addEventListener('click', () => {
+        showToast('Đã chuẩn bị bản xem trước CSV cho 18 giao dịch tháng 12.');
+      });
+
+      document.getElementById('tx-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = document.getElementById('tx-type').value;
+        const desc = document.getElementById('tx-desc').value.trim();
+        const amount = Number(document.getElementById('tx-amount').value);
+        const account = document.getElementById('tx-account').value;
+        const category = document.getElementById('tx-category').value.trim() || 'Khác';
+        if (!desc || !amount) return;
+        transactions.unshift({ date: '23/12', desc, category, account, type, amount });
+        tabTx.textContent = `Sổ giao dịch (${transactions.length})`;
+        currentPage = 1;
+        renderTable();
+        e.target.reset();
+        dialog.close();
+        showToast('Đã lưu giao dịch mới vào sổ tháng 12.');
+      });
+
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>

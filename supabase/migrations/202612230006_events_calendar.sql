@@ -14,7 +14,6 @@ alter table public.events
     drop constraint if exists events_end_after_start_check,
     add constraint events_end_after_start_check check (end_at > start_at),
     add constraint events_owner_id_id_unique unique (owner_id, id),
-    add constraint events_title_length_check check (char_length(title) between 1 and 240),
     add constraint events_location_length_check check (location is null or char_length(location) <= 500),
     add constraint events_description_length_check check (description is null or char_length(description) <= 10000);
 

@@ -5,7 +5,7 @@ alter table public.life_areas
     add constraint life_areas_owner_id_id_unique unique (owner_id, id);
 
 create table public.tasks (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     owner_id uuid not null references public.profiles (id) on delete restrict,
     title text not null,
     description text,

@@ -2,5 +2,8 @@ node_modules/
 .next/
 dist/
 .expo/
+apps/mobile/dist/
+.claude/
+graphify-out/
 pnpm-lock.yaml
 tasks/

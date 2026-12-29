@@ -30,7 +30,8 @@ export default function SignInPage() {
                 return;
             }
 
-            window.location.assign("/");
+            const next = new URLSearchParams(window.location.search).get("next");
+            window.location.assign(next?.startsWith("/") ? next : "/");
         } catch {
             setStatus("Could not connect. Try again.");
         } finally {

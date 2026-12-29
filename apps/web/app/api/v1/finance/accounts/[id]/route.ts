@@ -1,0 +1,5 @@
+import { NextResponse } from "next/server";
+import { financeAccountUpdateSchema } from "@omnis/api-contracts/finance";
+import { updateFinanceAccount } from "../../../../../../lib/finance/repository";
+import { createSupabaseServerClient } from "../../../../../../lib/supabase/server";
+export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) { const parsed = financeAccountUpdateSchema.safeParse(await request.json()); if (!parsed.success) return NextResponse.json({ error: { code: "VALIDATION_ERROR", message: "Invalid Finance account." } }, { status: 422 }); const supabase = await createSupabaseServerClient(); const { data } = await supabase.auth.getUser(); if (!data.user) return NextResponse.json({ error: { code: "UNAUTHENTICATED", message: "Authentication is required." } }, { status: 401 }); try { return NextResponse.json({ data: await updateFinanceAccount(data.user.id, (await context.params).id, parsed.data) }); } catch { return NextResponse.json({ error: { code: "INTERNAL_ERROR", message: "Could not update Finance account." } }, { status: 500 }); } }

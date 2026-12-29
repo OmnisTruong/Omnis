@@ -1,7 +1,7 @@
 create type public.project_status as enum ('planned', 'active', 'on_hold', 'completed', 'cancelled');
 
 create table public.projects (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     owner_id uuid not null references public.profiles (id) on delete restrict,
     name text not null,
     summary text,

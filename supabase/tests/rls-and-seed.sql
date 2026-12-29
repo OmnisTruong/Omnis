@@ -64,5 +64,30 @@ begin
     ) then
         raise exception 'Note/Project owner link policy is missing';
     end if;
+
+    foreach migration in array array[
+        'life_areas', 'projects', 'tasks', 'events', 'notes', 'reminders',
+        'notifications', 'note_task_links', 'note_project_links'
+    ] loop
+        if not exists (
+            select 1
+            from information_schema.columns
+            where table_schema = 'public'
+                and table_name = migration
+                and column_name = 'seed_batch_id'
+                and udt_name = 'uuid'
+        ) then
+            raise exception 'Seed marker column missing: %', migration;
+        end if;
+    end loop;
+
+    if not exists (
+        select 1
+        from pg_indexes
+        where schemaname = 'public'
+            and indexname = 'tasks_seed_batch_idx'
+    ) then
+        raise exception 'Seed marker index missing';
+    end if;
 end;
 $$;

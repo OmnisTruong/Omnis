@@ -1,0 +1,584 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inbox — Omnis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage': '#27272A',
+        'sage-soft': '#F4F4F5',
+        'amber-soft': '#FFFBEB',
+        'on-amber-soft': '#92400E',
+        'omnis-canvas': '#F8FAFC',
+        'omnis-surface': '#FFFFFF',
+        'omnis-ink': '#0F172A',
+        'omnis-muted': '#475569',
+        'omnis-line': '#E2E8F0',
+        'omnis-danger': '#DC2626',
+        'area-work': '#EFF6FF',
+        'on-area-work': '#1D4ED8',
+        'area-finance': '#ECFDF5',
+        'on-area-finance': '#047857',
+        'area-health': '#FEF2F2',
+        'on-area-health': '#B91C1C',
+        'area-learning': '#F5F3FF',
+        'on-area-learning': '#6D28D9',
+        'area-family': '#FDF2F8',
+        'on-area-family': '#BE185D',
+        'area-home': '#FFFBEB',
+        'on-area-home': '#B45309',
+        'area-personal': '#F0FDFA',
+        'on-area-personal': '#0F766E',
+        'light-primary': '#18181B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4F4F5',
+        'light-on-primary-container': '#18181B',
+        'light-secondary': '#52525B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4F4F5',
+        'light-on-secondary-container': '#27272A',
+        'light-success': '#059669',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#ECFDF5',
+        'light-on-success-container': '#065F46',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+        'light-warning-container': '#FFFBEB',
+        'light-on-warning-container': '#92400E',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#E2E8F0',
+        'light-outline-variant': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      boxShadow: {
+        'elevated': '0 12px 32px -4px rgba(15, 23, 42, 0.10), 0 4px 12px -2px rgba(15, 23, 42, 0.05)',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '200ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    dialog::backdrop { background-color: rgba(15, 23, 42, 0.28); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top App Bar (identical shell) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../overview/Overview.html" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-md">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary text-light-on-primary">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" stroke-opacity="0.35"></circle>
+            <path d="M12 3.5A8.5 8.5 0 0 1 20.5 12"></path>
+            <path d="M12 20.5A8.5 8.5 0 0 1 3.5 12"></path>
+            <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
+        <div class="flex items-center gap-2">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Omnis</span>
+          <span data-design-text-token="mono-sm" class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-light-surface-container border border-light-outline font-mono text-mono-sm text-light-on-surface-variant">v3.0</span>
+        </div>
+      </a>
+
+      <form action="../search/Search.html" method="get" class="hidden md:flex flex-1 max-w-md">
+        <label class="w-full relative flex items-center">
+          <span class="sr-only">Tìm kiếm nhanh</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+          <input type="search" name="q" placeholder="Tìm việc hoặc ghi chú…" class="w-full min-h-10 pl-9 pr-14 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <kbd class="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded bg-light-surface border border-light-outline font-mono text-mono-sm text-light-on-surface-variant absolute right-2.5 pointer-events-none">⌘K</kbd>
+        </label>
+      </form>
+
+      <button id="open-quick-add" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-sage focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Thêm nhanh</span>
+      </button>
+    </header>
+
+    <div class="flex-1 flex">
+      <!-- Desktop Sidebar (identical shell) -->
+      <aside class="hidden md:flex flex-col justify-between w-60 shrink-0 bg-light-surface border-r border-light-outline p-gutter-md">
+        <nav aria-label="Điều hướng chính">
+          <p class="px-3 pb-2 text-label-md font-medium text-light-on-surface-variant">Điều hướng</p>
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-1">
+            <li>
+              <a href="../overview/Overview.html" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">today</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Tổng quan</span>
+              </a>
+            </li>
+            <li>
+              <a href="../inbox/Inbox.html" aria-current="page" class="flex items-center justify-between gap-3 min-h-[40px] px-3 py-2 rounded-md rounded-md bg-light-primary-container text-light-on-primary-container font-medium border border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">inbox</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Inbox</span>
+                </span>
+                <span id="sidebar-inbox-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">28</span>
+              </a>
+            </li>
+            <li>
+              <a href="../tasks/Tasks.html" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Việc</span>
+              </a>
+            </li>
+            <li>
+              <a href="../projects/Projects.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Dự án</span>
+              </a>
+            </li>
+            <li>
+              <a href="../calendar/Calendar.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Lịch</span>
+              </a>
+            </li>
+            <li>
+              <a href="../knowledge/Knowledge.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Ghi chú</span>
+              </a>
+            </li>
+            <li>
+              <a href="../areas/Areas.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Khu vực</span>
+              </a>
+            </li>
+            <li>
+              <a href="../settings/Settings.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Cài đặt</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="pt-gutter-md border-t border-light-outline flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="images/image_1.png" alt="Minh Anh" class="w-9 h-9 rounded-full object-cover border border-light-outline shrink-0">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Minh Anh</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Chủ sở hữu</span>
+            </div>
+          </div>
+          <a href="../login/Login.html" aria-label="Đăng xuất" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 px-gutter-md md:px-gutter-lg py-gutter-lg pb-24 md:pb-gutter-xl">
+        <div class="max-w-[1180px] mx-auto flex flex-col gap-gutter-md">
+          <header class="flex items-center gap-gutter-sm">
+            <img src="images/image_2.png" alt="Sổ ghi chú nhanh Inbox" class="w-20 h-16 rounded object-cover border border-light-outline shrink-0 hidden sm:block">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Inbox</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Những việc mới chưa phân loại. Chọn khu vực và xác nhận để tạo thành Việc chính thức.
+              </p>
+            </div>
+          </header>
+
+          <!-- Filter & Search bar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-2">
+              <button type="button" aria-pressed="true" class="min-h-[36px] px-3 py-1.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+                <span data-design-text-token="label-md">Chưa xử lý (3)</span>
+              </button>
+              <button type="button" aria-pressed="false" class="min-h-[36px] px-3 py-1.5 rounded-md bg-light-surface border border-light-outline text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
+                <span data-design-text-token="label-md">Mới nhất</span>
+              </button>
+            </div>
+
+            <label class="relative flex items-center w-full sm:w-72">
+              <span class="sr-only">Tìm trong Inbox</span>
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+              <input id="inbox-search" type="search" placeholder="Lọc theo tiêu đề…" class="w-full min-h-10 pl-9 pr-3 py-1.5 rounded-md bg-light-surface border border-light-outline font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+          </div>
+
+          <!-- Inbox Item List (No completion checkbox as primary action) -->
+          <ul id="inbox-list" data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="divide-y divide-light-outline bg-light-surface border border-light-outline rounded-lg">
+            <li data-inbox-id="ibx-1" data-title="Gọi cho bên bảo hiểm xác nhận hồ sơ bồi thường" class="px-4 py-3.5 flex items-center justify-between gap-4">
+              <div class="flex items-start gap-3 min-w-0">
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant mt-0.5 shrink-0" aria-hidden="true">inbox</span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface font-medium">Gọi cho bên bảo hiểm xác nhận hồ sơ bồi thường</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vừa thêm · Chưa phân loại khu vực</span>
+                </div>
+              </div>
+              <button type="button" class="process-btn shrink-0 inline-flex items-center justify-center min-h-10 px-3.5 py-1.5 rounded-md bg-light-primary-container text-light-on-primary-container hover:bg-light-outline transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Xử lý</span>
+              </button>
+            </li>
+
+            <li data-inbox-id="ibx-2" data-title="Chuẩn bị tài liệu bàn giao cho Nguyễn Thị Phương Thảo" class="px-4 py-3.5 flex items-center justify-between gap-4">
+              <div class="flex items-start gap-3 min-w-0">
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant mt-0.5 shrink-0" aria-hidden="true">inbox</span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface font-medium">Chuẩn bị tài liệu bàn giao cho Nguyễn Thị Phương Thảo</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hôm nay 08:15 · Gợi ý: Khu vực Công việc</span>
+                </div>
+              </div>
+              <button type="button" class="process-btn shrink-0 inline-flex items-center justify-center min-h-10 px-3.5 py-1.5 rounded-md bg-light-primary-container text-light-on-primary-container hover:bg-light-outline transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Xử lý</span>
+              </button>
+            </li>
+
+            <li data-inbox-id="ibx-3" data-title="Kiểm tra lại hóa đơn điện nước tháng 12 trước khi tự động trích nợ" class="px-4 py-3.5 flex items-center justify-between gap-4">
+              <div class="flex items-start gap-3 min-w-0">
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant mt-0.5 shrink-0" aria-hidden="true">inbox</span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface font-medium">Kiểm tra lại hóa đơn điện nước tháng 12 trước khi tự động trích nợ</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hôm qua · Chưa phân loại khu vực</span>
+                </div>
+              </div>
+              <button type="button" class="process-btn shrink-0 inline-flex items-center justify-center min-h-10 px-3.5 py-1.5 rounded-md bg-light-primary-container text-light-on-primary-container hover:bg-light-outline transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Xử lý</span>
+              </button>
+            </li>
+          </ul>
+
+          <!-- Pagination Footer -->
+          <footer aria-label="Phân trang Inbox" class="bg-light-surface border border-light-outline rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <span class="font-body text-body-sm text-light-on-surface-variant">Hiển thị <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">1–16</span> trong <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">28</span> mục Inbox</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" disabled class="min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md opacity-50">Trước</button>
+              <button type="button" aria-current="page" class="min-h-9 min-w-[36px] px-2.5 py-1 rounded-md bg-light-primary text-light-on-primary font-mono text-mono-sm">1</button>
+              <button type="button" class="min-h-9 min-w-[36px] px-2.5 py-1 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-mono text-mono-sm">2</button>
+              <button type="button" class="min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-md">Sau</button>
+            </div>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Điều hướng di động" class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-light-surface border-t border-light-outline px-gutter-sm py-1.5 flex items-center justify-around">
+      <a href="../overview/Overview.html" class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] rounded-md text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">today</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Tổng quan</span>
+      </a>
+      <a href="../inbox/Inbox.html" aria-current="page" class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] rounded-md text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inbox</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Inbox (3)</span>
+      </a>
+      <a href="../tasks/Tasks.html" class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] rounded-md text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_box</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Việc</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Toast Live Region -->
+  <div aria-live="polite" class="fixed bottom-20 md:bottom-6 right-6 z-40">
+    <div id="toast-box" class="hidden bg-light-on-surface text-light-surface px-4 py-3 rounded-md shadow-md flex items-center gap-2">
+      <span class="material-symbols-outlined text-[18px] text-sage-soft" aria-hidden="true">check_circle</span>
+      <span id="toast-text" data-design-text-token="body-md" class="font-body text-body-md">Đã xử lý và tạo việc mới</span>
+    </div>
+  </div>
+
+  <!-- ProcessTaskDrawer -->
+  <dialog id="process-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="process-drawer-title" class="m-0 mt-auto md:mt-0 md:ml-auto w-full md:max-w-md md:h-full max-h-[942px] md:max-h-none bg-light-surface rounded-t-lg md:rounded-t-none md:border-l border-light-outline shadow-xl p-0" data-stitch-vh="max-h-[942px]===max-h-[92vh]">
+    <form id="process-form" class="h-full flex flex-col justify-between" novalidate>
+      <header class="px-gutter-lg py-gutter-md border-b border-light-outline flex items-center justify-between gap-3">
+        <h2 id="process-drawer-title" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Xử lý việc từ Inbox</h2>
+        <button id="close-process" type="button" aria-label="Đóng hộp thoại xử lý" class="inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-gutter-lg flex-1 overflow-y-auto flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Tên việc *</span>
+          <input id="proc-title" type="text" class="w-full min-h-11 px-3 py-2 rounded-md bg-light-surface border border-light-outline font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Khu vực (Life Area) *</span>
+          <select id="proc-area" aria-describedby="proc-area-error" class="w-full min-h-11 px-3 py-2 rounded-md bg-light-surface border border-light-outline font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value>Chọn khu vực bắt buộc…</option>
+            <option value="work">Công việc</option>
+            <option value="finance">Tài chính cá nhân</option>
+            <option value="health">Sức khỏe</option>
+            <option value="learning">Học tập</option>
+          </select>
+          <span id="proc-area-error" role="alert" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-error">Task bắt buộc phải thuộc về một Khu vực hợp lệ.</span>
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Trạng thái đích</span>
+            <select id="proc-status" class="w-full min-h-11 px-3 py-2 rounded-md bg-light-surface border border-light-outline font-body text-body-md text-light-on-surface">
+              <option value="todo" selected>Cần làm (todo)</option>
+              <option value="in_progress">Đang làm (in_progress)</option>
+              <option value="waiting">Đang chờ (waiting)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Ưu tiên</span>
+            <select id="proc-priority" class="w-full min-h-11 px-3 py-2 rounded-md bg-light-surface border border-light-outline font-body text-body-md text-light-on-surface">
+              <option value="normal" selected>Bình thường</option>
+              <option value="high">Cao</option>
+              <option value="low">Thấp</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Lên lịch (dự định làm)</span>
+            <input type="datetime-local" class="w-full min-h-11 px-3 py-2 rounded-md bg-light-surface border border-light-outline font-body text-body-sm text-light-on-surface">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Hạn chót (deadline)</span>
+            <input type="datetime-local" class="w-full min-h-11 px-3 py-2 rounded-md bg-light-surface border border-light-outline font-body text-body-sm text-light-on-surface">
+          </label>
+        </div>
+
+        <!-- Explicit Confirmation Step -->
+        <div class="rounded bg-light-primary-container border border-light-outline p-3 flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container">Xác nhận thao tác nguyên tử</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hệ thống sẽ tạo Việc mới trong Khu vực đã chọn và đánh dấu mục Inbox này đã xử lý.</span>
+        </div>
+      </div>
+
+      <footer class="px-gutter-lg py-gutter-md border-t border-light-outline flex items-center justify-end gap-3 bg-light-surface">
+        <button id="cancel-process" type="button" class="min-h-11 px-4 py-2 rounded-md border border-light-outline bg-light-surface text-light-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Giữ lại trong Inbox</span>
+        </button>
+        <button type="submit" class="min-h-11 px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-sage font-label text-label-lg">
+          <span data-design-text-token="label-lg">Xác nhận tạo việc</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      const drawer = document.getElementById('process-drawer');
+      const closeBtn = document.getElementById('close-process');
+      const cancelBtn = document.getElementById('cancel-process');
+      const procTitle = document.getElementById('proc-title');
+      const procArea = document.getElementById('proc-area');
+      const areaError = document.getElementById('proc-area-error');
+      const form = document.getElementById('process-form');
+      const toastBox = document.getElementById('toast-box');
+      const sidebarCount = document.getElementById('sidebar-inbox-count');
+      const filterCount = document.getElementById('inbox-filter-count');
+      const inboxList = document.getElementById('inbox-list');
+      const searchInput = document.getElementById('inbox-search');
+      const pageInfo = document.getElementById('inbox-page-info');
+      const prevBtn = document.getElementById('inbox-prev-btn');
+      const nextBtn = document.getElementById('inbox-next-btn');
+      const pageBtns = document.querySelectorAll('.inbox-page-btn');
+
+      let INBOX_ITEMS = [
+        { id: 'ibx-1', title: 'Gọi cho bên bảo hiểm xác nhận hồ sơ bồi thường', meta: 'Vừa thêm · Chưa phân loại khu vực' },
+        { id: 'ibx-2', title: 'Chuẩn bị tài liệu bàn giao cho Nguyễn Thị Phương Thảo', meta: 'Hôm nay 08:15 · Gợi ý: Khu vực Công việc' },
+        { id: 'ibx-3', title: 'Kiểm tra lại hóa đơn điện nước tháng 12 trước khi tự động trích nợ', meta: 'Hôm qua · Chưa phân loại khu vực' },
+        { id: 'ibx-4', title: 'Tìm hiểu khóa học Rust cơ bản cho backend engineer', meta: 'Hôm qua · Gợi ý: Khu vực Học tập' },
+        { id: 'ibx-5', title: 'Đặt mua thêm cà phê hạt rang mộc ở tiệm quen', meta: '21/12/2026 · Chưa phân loại khu vực' },
+        { id: 'ibx-6', title: 'Hỏi anh Minh về lịch họp tổng kết dự án Q4', meta: '21/12/2026 · Gợi ý: Khu vực Công việc' },
+        { id: 'ibx-7', title: 'Ghi chú lại chỉ số huyết áp và nhịp tim buổi sáng', meta: '21/12/2026 · Gợi ý: Khu vực Sức khỏe' },
+        { id: 'ibx-8', title: 'Xem lại gói cước internet gia đình sắp hết hạn hợp đồng', meta: '20/12/2026 · Gợi ý: Khu vực Nhà cửa' },
+        { id: 'ibx-9', title: 'Lưu link bài viết hay về kiến trúc Event-Driven', meta: '20/12/2026 · Gợi ý: Khu vực Học tập' },
+        { id: 'ibx-10', title: 'Nhắc em gái gửi số tài khoản để chuyển tiền vé tàu Tết', meta: '20/12/2026 · Gợi ý: Khu vực Mối quan hệ' },
+        { id: 'ibx-11', title: 'Kiểm tra phí thường niên thẻ tín dụng VIB', meta: '19/12/2026 · Gợi ý: Khu vực Tài chính' },
+        { id: 'ibx-12', title: 'Đặt lịch bảo dưỡng xe máy định kỳ 15.000 km', meta: '19/12/2026 · Chưa phân loại khu vực' },
+        { id: 'ibx-13', title: 'Tìm quán ăn tối yên tĩnh cho buổi gặp mặt cuối năm', meta: '19/12/2026 · Gợi ý: Khu vực Giải trí & trải nghiệm' },
+        { id: 'ibx-14', title: 'Xuất file PDF sao kê ngân hàng tháng 11 để lưu trữ', meta: '18/12/2026 · Gợi ý: Khu vực Tài chính' },
+        { id: 'ibx-15', title: 'Mua bóng đèn LED thay cho đèn hành lang bị nhấp nháy', meta: '18/12/2026 · Gợi ý: Khu vực Nhà cửa' },
+        { id: 'ibx-16', title: 'Tổng hợp danh sách sách muốn đọc trong quý I/2027', meta: '18/12/2026 · Gợi ý: Khu vực Học tập' },
+        // Page 2 (items 17-28)
+        { id: 'ibx-17', title: 'Gửi email cảm ơn diễn giả buổi workshop hôm thứ Bảy', meta: '17/12/2026 · Gợi ý: Khu vực Công việc' },
+        { id: 'ibx-18', title: 'Kiểm tra lại tủ thuốc gia đình xem còn thuốc cảm cúm không', meta: '17/12/2026 · Gợi ý: Khu vực Sức khỏe' },
+        { id: 'ibx-19', title: 'So sánh giá vé máy bay khứ hồi Hà Nội - Đà Nẵng tháng 2', meta: '17/12/2026 · Gợi ý: Khu vực Giải trí & trải nghiệm' },
+        { id: 'ibx-20', title: 'Ghi chú ý tưởng cải thiện luồng nhập liệu nhanh trên mobile', meta: '16/12/2026 · Gợi ý: Khu vực Công việc' },
+        { id: 'ibx-21', title: 'Hỏi bác sĩ về lịch tiêm nhắc lại vắc-xin cúm mùa', meta: '16/12/2026 · Gợi ý: Khu vực Sức khỏe' },
+        { id: 'ibx-22', title: 'Chuyển quỹ dự phòng khẩn cấp sang tài khoản tiết kiệm riêng', meta: '16/12/2026 · Gợi ý: Khu vực Tài chính' },
+        { id: 'ibx-23', title: 'Mua khung ảnh gỗ treo tường phòng khách', meta: '15/12/2026 · Gợi ý: Khu vực Nhà cửa' },
+        { id: 'ibx-24', title: 'Nhắn tin chúc mừng sinh nhật chú Hùng', meta: '15/12/2026 · Gợi ý: Khu vực Mối quan hệ' },
+        { id: 'ibx-25', title: 'Tải tài liệu hướng dẫn kê khai thuế thu nhập cá nhân', meta: '15/12/2026 · Gợi ý: Khu vực Tài chính' },
+        { id: 'ibx-26', title: 'Thử công thức nấu súp bí đỏ hạt điều cho bữa tối', meta: '14/12/2026 · Gợi ý: Khu vực Sức khỏe' },
+        { id: 'ibx-27', title: 'Dọn dẹp lại các tab trình duyệt và bookmark cũ', meta: '14/12/2026 · Chưa phân loại khu vực' },
+        { id: 'ibx-28', title: 'Đăng ký tham gia giải chạy bộ mùa xuân 10km', meta: '14/12/2026 · Gợi ý: Khu vực Giải trí & trải nghiệm' }
+      ];
+
+      const PAGE_SIZE = 16;
+      let currentPage = 1;
+      let activeId = null;
+      let activeTrigger = null;
+
+      function getFiltered() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        if (!q) return INBOX_ITEMS;
+        return INBOX_ITEMS.filter(function (it) { return it.title.toLowerCase().includes(q); });
+      }
+
+      function renderInbox(page) {
+        const filtered = getFiltered();
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        currentPage = Math.max(1, Math.min(totalPages, page));
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const slice = filtered.slice(start, start + PAGE_SIZE);
+        const end = start + slice.length;
+
+        inboxList.innerHTML = slice.map(function (it) {
+          return '<li data-inbox-id="' + it.id + '" data-title="' + it.title + '" class="px-4 py-3.5 flex items-center justify-between gap-4">' +
+            '<div class="flex items-start gap-3 min-w-0">' +
+              '<span class="material-symbols-outlined text-[20px] text-light-on-surface-variant mt-0.5 shrink-0" aria-hidden="true">inbox</span>' +
+              '<div class="flex flex-col gap-0.5 min-w-0">' +
+                '<span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">' + it.title + '</span>' +
+                '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">' + it.meta + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="process-btn shrink-0 inline-flex items-center justify-center min-h-10 px-3.5 py-1.5 rounded-md bg-light-primary-container text-light-on-primary-container hover:bg-light-outline transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"><span data-design-text-token="label-md" class="font-label text-label-md">Xử lý</span></button>' +
+          '</li>';
+        }).join('');
+
+        if (filterCount) filterCount.textContent = 'Chưa xử lý (' + INBOX_ITEMS.length + ')';
+        if (sidebarCount) sidebarCount.textContent = String(INBOX_ITEMS.length);
+        pageInfo.innerHTML = 'Hiển thị <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">' + (filtered.length ? start + 1 : 0) + '–' + end + '</span> trong <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">' + filtered.length + '</span> mục Inbox';
+        prevBtn.disabled = currentPage === 1;
+        prevBtn.className = currentPage === 1
+          ? 'min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md opacity-50'
+          : 'min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-md';
+        nextBtn.disabled = currentPage >= totalPages;
+        nextBtn.className = currentPage >= totalPages
+          ? 'min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md opacity-50'
+          : 'min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-md';
+
+        pageBtns.forEach(function (b) {
+          const p = Number(b.dataset.page);
+          const active = p === currentPage;
+          b.setAttribute('aria-current', active ? 'page' : 'false');
+          b.className = active
+            ? 'inbox-page-btn min-h-9 min-w-[36px] px-2.5 py-1 rounded-md bg-light-primary text-light-on-primary font-mono text-mono-sm'
+            : 'inbox-page-btn min-h-9 min-w-[36px] px-2.5 py-1 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-mono text-mono-sm';
+        });
+      }
+
+      renderInbox(1);
+
+      pageBtns.forEach(function (b) { b.addEventListener('click', function () { renderInbox(Number(b.dataset.page)); }); });
+      prevBtn.addEventListener('click', function () { renderInbox(currentPage - 1); });
+      nextBtn.addEventListener('click', function () { renderInbox(currentPage + 1); });
+      searchInput.addEventListener('input', function () { renderInbox(1); });
+
+      inboxList.addEventListener('click', function (e) {
+        const btn = e.target.closest('.process-btn');
+        if (!btn) return;
+        activeTrigger = btn;
+        const li = btn.closest('li');
+        activeId = li.dataset.inboxId;
+        procTitle.value = li.dataset.title || '';
+        procArea.value = '';
+        areaError.classList.add('hidden');
+        drawer.showModal();
+        procArea.focus();
+      });
+
+      function closeDrawer() {
+        drawer.close();
+        if (activeTrigger) activeTrigger.focus();
+      }
+      closeBtn.addEventListener('click', closeDrawer);
+      cancelBtn.addEventListener('click', closeDrawer);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!procArea.value) {
+          areaError.classList.remove('hidden');
+          procArea.setAttribute('aria-invalid', 'true');
+          procArea.focus();
+          return;
+        }
+        areaError.classList.add('hidden');
+        procArea.removeAttribute('aria-invalid');
+        if (activeId) {
+          INBOX_ITEMS = INBOX_ITEMS.filter(function (it) { return it.id !== activeId; });
+          renderInbox(currentPage);
+        }
+        drawer.close();
+        toastBox.classList.remove('hidden');
+        setTimeout(function () { toastBox.classList.add('hidden'); }, 3000);
+      });
+    })();
+  </script>
+
+
+</body></html>

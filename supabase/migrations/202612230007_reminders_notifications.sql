@@ -11,6 +11,7 @@ alter table public.reminders
     add column dismissed_at timestamptz;
 
 alter table public.reminders
+    add constraint reminders_owner_id_id_unique unique (owner_id, id),
     add constraint reminders_task_owner_fk foreign key (owner_id, task_id)
         references public.tasks (owner_id, id) on delete restrict,
     add constraint reminders_event_owner_fk foreign key (owner_id, event_id)
@@ -26,7 +27,7 @@ create index reminders_due_idx on public.reminders (owner_id, remind_at)
 create index reminders_status_updated_idx on public.reminders (owner_id, status, updated_at);
 
 create table public.notifications (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     owner_id uuid not null references public.profiles (id) on delete restrict,
     reminder_id uuid,
     kind text not null,
@@ -34,6 +35,7 @@ create table public.notifications (
     body text not null,
     created_at timestamptz not null default now(),
     read_at timestamptz,
+    constraint notifications_owner_id_id_unique unique (owner_id, id),
     constraint notifications_owner_reminder_fk foreign key (owner_id, reminder_id)
         references public.reminders (owner_id, id) on delete restrict,
     constraint notifications_kind_check check (kind in ('reminder', 'daily_review')),
@@ -45,7 +47,7 @@ create index notifications_unread_idx on public.notifications (owner_id, created
     where read_at is null;
 
 create table public.device_push_tokens (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     owner_id uuid not null references public.profiles (id) on delete restrict,
     expo_push_token text not null,
     enabled boolean not null default true,
@@ -58,7 +60,7 @@ create trigger device_push_tokens_set_updated_at before update on public.device_
 for each row execute function public.set_updated_at();
 
 create table public.daily_review_deliveries (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     owner_id uuid not null references public.profiles (id) on delete restrict,
     local_date date not null,
     scheduled_for timestamptz not null,
@@ -81,7 +83,7 @@ create trigger daily_review_set_updated_at before update on public.daily_review_
 for each row execute function public.set_updated_at();
 
 create table public.notification_deliveries (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     owner_id uuid not null references public.profiles (id) on delete restrict,
     reminder_id uuid not null,
     notification_id uuid,
