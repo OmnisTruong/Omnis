@@ -7,7 +7,8 @@ export const apiErrorCodeSchema = z.enum([
     "NOT_FOUND",
     "CONFLICT",
     "INTERNAL_ERROR",
-    "IDEMPOTENCY_KEY_REUSED"
+    "IDEMPOTENCY_KEY_REUSED",
+    "SERVICE_UNAVAILABLE"
 ]);
 
 export const apiErrorSchema = z.object({

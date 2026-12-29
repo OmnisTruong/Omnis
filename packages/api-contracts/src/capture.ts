@@ -32,6 +32,8 @@ export const captureSchema = z.discriminatedUnion("type", [
             title: z.string().trim().min(1).max(240),
             startAt: instantSchema,
             endAt: instantSchema.optional(),
+            location: z.string().trim().max(500).optional(),
+            description: z.string().max(10000).optional(),
             lifeAreaId: z.string().uuid().optional(),
             idempotencyKey: idempotencyKeySchema,
             sourceContext: z.record(z.string(), z.unknown()).optional()

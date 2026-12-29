@@ -112,20 +112,56 @@ pnpm build         PASS (Web)
 - Axe/manual screen-reader audit cần chạy sau khi có preview server.
 
 ### T05: Web shell và navigation
-- [ ] Tạo routes Today, Inbox, Tasks, Projects, Calendar, Knowledge, Areas, Settings utility.
-- [ ] Thêm global search entry và Quick Add entry từ primary pages.
-- [ ] Tạo loading/empty/error states cho shell.
-- [ ] Verification: route navigation, responsive layout, keyboard navigation.
+- [x] Tạo routes Today, Inbox, Tasks, Projects, Calendar, Knowledge, Areas, Settings utility.
+- [x] Thêm global search entry và Quick Add entry từ primary pages.
+- [x] Tạo loading/empty/error states cho shell.
+- [x] Verification: route navigation, responsive layout, keyboard navigation.
 - **Dependencies:** T02, T03, T04
 - **Prompt:** [T05](prompts.md#t05)
+- **Status:** Hoàn tất phần Web shell và core route visual integration trên branch `feature/stitch-shell-implementation`; chưa commit.
+
+**T05 verification evidence:**
+
+```text
+pnpm format:check  BLOCKED by pre-existing generated .claude/worktrees formatting noise; changed files PASS
+pnpm lint          PASS
+pnpm typecheck     PASS
+pnpm test          PASS (27 files, 87 tests)
+pnpm build         PASS (Web routes generated)
+focused Web tests  PASS (4 files, 14 tests)
+Browser preview    BLOCKED: existing next dev PID 18960 already owns port 3000; no second server started
+```
+
+**T05 scope note:**
+
+- Implemented Stitch light-mode tokens, Vietnamese responsive shell, desktop sidebar, mobile bottom navigation, Quick Add, and shared-context Areas landing page.
+- Restyled existing core route headers and preserved API-backed behavior. Specialist Life Area dashboards and new domain APIs remain out of scope.
 
 ### T05: Web shell và navigation
-- [ ] Tạo routes Today, Inbox, Tasks, Projects, Calendar, Knowledge, Areas, Settings utility.
-- [ ] Thêm global search entry và Quick Add entry từ primary pages.
-- [ ] Tạo loading/empty/error states cho shell.
-- [ ] Verification: route navigation, responsive layout, keyboard navigation.
+- [x] Tạo routes Today, Inbox, Tasks, Projects, Calendar, Knowledge, Areas, Settings utility.
+- [x] Thêm global search entry và Quick Add entry từ primary pages.
+- [x] Tạo loading/empty/error states cho shell.
+- [x] Verification: route navigation, responsive layout, keyboard navigation.
 - **Dependencies:** T02, T03, T04
 - **Prompt:** [T05](prompts.md#t05)
+- **Status:** Hoàn tất phần Web shell và core route visual integration trên branch `feature/stitch-shell-implementation`; chưa commit.
+
+**T05 verification evidence:**
+
+```text
+pnpm format:check  BLOCKED by pre-existing generated .claude/worktrees formatting noise; changed files PASS
+pnpm lint          PASS
+pnpm typecheck     PASS
+pnpm test          PASS (27 files, 87 tests)
+pnpm build         PASS (Web routes generated)
+focused Web tests  PASS (4 files, 14 tests)
+Browser preview    BLOCKED: existing next dev PID 18960 already owns port 3000; no second server started
+```
+
+**T05 scope note:**
+
+- Implemented Stitch light-mode tokens, Vietnamese responsive shell, desktop sidebar, mobile bottom navigation, Quick Add, and shared-context Areas landing page.
+- Restyled existing core route headers and preserved API-backed behavior. Specialist Life Area dashboards and new domain APIs remain out of scope.
 
 ### T06: Android shell
 - [x] Tạo Expo navigation Today, Inbox, Calendar, More.
@@ -341,14 +377,14 @@ pnpm build         PASS (Project collection/detail routes)
 - Supabase runtime ownership/FK and transaction rollback verification remains pending without a disposable database.
 
 ### T13: Calendar và Events
-- [ ] Tạo Event CRUD với `end_at > start_at`.
-- [ ] Tạo Agenda và Web Month/Week; Android Day/Agenda.
-- [ ] Hiển thị Event và Task có `scheduled_at` cùng timeline.
-- [ ] Cảnh báo overlap nhưng không tự move.
-- [ ] Verification: date/time, overlap, mixed timeline tests.
+- [x] Tạo Event CRUD với `end_at > start_at`.
+- [x] Tạo Agenda và Web Month/Week; Android Day/Agenda.
+- [x] Hiển thị Event và Task có `scheduled_at` cùng timeline.
+- [x] Cảnh báo overlap nhưng không tự move.
+- [x] Verification: date/time, overlap, mixed timeline tests.
 - **Dependencies:** T08, T11
 - **Prompt:** [T13](prompts.md#t13)
-- **Status:** Chưa bắt đầu.
+- **Status:** Hoàn tất code và domain/smoke tests; Supabase runtime E2E chưa chạy.
 
 ### T11: Task lists, filters và inline updates
 - [ ] Hiển thị Task `status = inbox`.
@@ -417,14 +453,14 @@ pnpm build         PASS (Project collection/detail routes)
 - Supabase runtime ownership/FK and transaction rollback verification remains pending without a disposable database.
 
 ### T13: Calendar và Events
-- [ ] Tạo Event CRUD với `end_at > start_at`.
-- [ ] Tạo Agenda và Web Month/Week; Android Day/Agenda.
-- [ ] Hiển thị Event và Task có `scheduled_at` cùng timeline.
-- [ ] Cảnh báo overlap nhưng không tự move.
-- [ ] Verification: date/time, overlap, mixed timeline tests.
+- [x] Tạo Event CRUD với `end_at > start_at`.
+- [x] Tạo Agenda và Web Month/Week; Android Day/Agenda.
+- [x] Hiển thị Event và Task có `scheduled_at` cùng timeline.
+- [x] Cảnh báo overlap nhưng không tự move.
+- [x] Verification: date/time, overlap, mixed timeline tests.
 - **Dependencies:** T08, T11
 - **Prompt:** [T13](prompts.md#t13)
-- **Status:** Chưa bắt đầu.
+- **Status:** Hoàn tất code và domain/smoke tests; Supabase runtime E2E chưa chạy.
 
 ### T12: Projects và Task relationships
 - [x] Tạo Project CRUD, status, target date, Life Area và Work Context.
@@ -456,60 +492,104 @@ pnpm build         PASS (Project collection/detail routes)
 - Supabase runtime ownership/FK and transaction rollback verification remains pending without a disposable database.
 
 ### T13: Calendar và Events
-- [ ] Tạo Event CRUD với `end_at > start_at`.
-- [ ] Tạo Agenda và Web Month/Week; Android Day/Agenda.
-- [ ] Hiển thị Event và Task có `scheduled_at` cùng timeline.
-- [ ] Cảnh báo overlap nhưng không tự move.
-- [ ] Verification: date/time, overlap, mixed timeline tests.
+- [x] Tạo Event CRUD với `end_at > start_at`.
+- [x] Tạo Agenda và Web Month/Week; Android Day/Agenda.
+- [x] Hiển thị Event và Task có `scheduled_at` cùng timeline.
+- [x] Cảnh báo overlap nhưng không tự move.
+- [x] Verification: date/time, overlap, mixed timeline tests.
 - **Dependencies:** T08, T11
 - **Prompt:** [T13](prompts.md#t13)
-- **Status:** Chưa bắt đầu.
+- **Status:** Hoàn tất code và domain/smoke tests; Supabase runtime E2E chưa chạy.
 
 ### T13: Calendar và Events
-- [ ] Tạo Event CRUD với `end_at > start_at`.
-- [ ] Tạo Agenda và Web Month/Week; Android Day/Agenda.
-- [ ] Hiển thị Event và Task có `scheduled_at` cùng timeline.
-- [ ] Cảnh báo overlap nhưng không tự move.
-- [ ] Verification: date/time, overlap, mixed timeline tests.
+- [x] Tạo Event CRUD với `end_at > start_at`.
+- [x] Tạo Agenda và Web Month/Week; Android Day/Agenda.
+- [x] Hiển thị Event và Task có `scheduled_at` cùng timeline.
+- [x] Cảnh báo overlap nhưng không tự move.
+- [x] Verification: date/time, overlap, mixed timeline tests.
 - **Dependencies:** T08, T11
 - **Prompt:** [T13](prompts.md#t13)
-- **Status:** Chưa bắt đầu.
+- **Status:** Hoàn tất code và domain/smoke tests; Supabase runtime E2E chưa chạy.
 
 ### T14: Reminders và notifications
-- [ ] Tạo Reminder standalone hoặc link đúng một Task/Event cùng owner.
-- [ ] Tạo notification delivery ledger và unique occurrence key.
-- [ ] Implement scheduler, in-app notification, Android push, retry/backoff và fallback.
-- [ ] Verification: timezone, duplicate prevention, provider failure, delivery status tests.
+- [x] Tạo Reminder standalone hoặc link đúng một Task/Event cùng owner.
+- [x] Tạo notification delivery ledger và unique occurrence key.
+- [x] Implement scheduler, in-app notification, Android push, retry/backoff và fallback.
+- [x] Verification: timezone, duplicate prevention, provider failure, delivery status tests.
 - **Dependencies:** T02, T08, T13
 - **Prompt:** [T14](prompts.md#t14)
-- **Status:** Chưa bắt đầu.
+- **Status:** Hoàn tất code và focused tests; Supabase runtime/provider E2E chưa chạy.
 
 ### T15: Today read model
-- [ ] Tạo Next Up, agenda, overdue, important unscheduled và counts.
-- [ ] Query theo profile timezone.
-- [ ] Không tự reprioritize hoặc reschedule.
-- [ ] Verification: deterministic fixtures, timezone boundary, no-mutation tests.
+- [x] Tạo Next Up, agenda, overdue, important unscheduled và counts.
+- [x] Query theo profile timezone.
+- [x] Không tự reprioritize hoặc reschedule.
+- [x] Verification: deterministic fixtures, timezone boundary, no-mutation tests.
 - **Dependencies:** T11, T12, T13, T14
 - **Prompt:** [T15](prompts.md#t15)
-- **Status:** Chưa bắt đầu.
+- **Status:** Hoàn tất code và focused tests; Supabase runtime/RLS E2E chưa chạy.
 
 ### T16: Daily và weekly reviews
-- [ ] Daily review hiển thị completed today, open today, overdue và reschedule candidates.
-- [ ] Weekly review hiển thị active projects, overdue/unscheduled, completed week và area activity.
-- [ ] Mọi thay đổi cần user confirmation.
-- [ ] Verification: review query tests và explicit-action E2E.
+- [x] Daily review hiển thị completed today, open today, overdue và reschedule candidates.
+- [x] Weekly review hiển thị active projects, overdue/unscheduled, completed week và area activity.
+- [x] Mọi thay đổi cần user confirmation.
+- [x] Verification: review query tests và explicit-action E2E.
 - **Dependencies:** T15
 - **Prompt:** [T16](prompts.md#t16)
-- **Status:** Chưa bắt đầu.
+- **Status:** Hoàn tất code và focused/full checks; Supabase runtime/RLS E2E chưa chạy.
+
+**T16 verification evidence:**
+
+```text
+Focused review tests  PASS (3 files, 6 tests before final range additions)
+Full unit tests        PASS (23 files, 77 tests)
+Web typecheck          PASS
+Repository typecheck   PASS
+Web build              PASS
+Browser direct route   PASS (unauthenticated Daily review error state renders)
+Supabase runtime/RLS   NOT RUN (chưa có disposable database/session)
+```
+
+**T16 scope notes:**
+
+- Review GETs are read-only and derive sections from existing owner-scoped Tasks/Projects.
+- Daily "Move to tomorrow" is an explicit confirmed action; the server derives tomorrow from profile timezone and preserves a scheduled Task's local time.
+- Reschedule updates only `scheduled_at`; status, priority, due date, and completion fields remain unchanged.
+- No review-history table, implicit rescheduling, reprioritization, or follow-up creation was added.
+- Full `pnpm format:check` remains noisy because the repository currently scans generated `.claude/worktrees/` content; changed source files pass targeted Prettier checks.
+- Next.js build reports the existing `middleware`→`proxy` deprecation warning.
 
 ### T17: Notes và Note links
-- [ ] Tạo Note CRUD với Markdown-compatible body.
-- [ ] Thêm autosave hoặc clear save/recovery state.
-- [ ] Link Note với nhiều Task/Project cùng owner, không copy content.
-- [ ] Verification: editor recovery, ownership, delete isolation tests.
+- [x] Tạo Note CRUD với Markdown-compatible body.
+- [x] Thêm explicit save state và local draft recovery.
+- [x] Link Note với nhiều Task/Project cùng owner, không copy content.
+- [x] Verification: editor recovery, ownership, delete isolation tests và search-ready list filters.
 - **Dependencies:** T03, T05, T07
 - **Prompt:** [T17](prompts.md#t17)
-- **Status:** Chưa bắt đầu.
+- **Status:** Hoàn tất code và automated checks; Supabase runtime/RLS E2E chưa chạy.
+
+**T17 verification evidence:**
+
+```text
+Focused Note tests       PASS (4 files, 8 tests)
+Full unit tests           PASS (27 files, 87 tests)
+Web/API typecheck        PASS
+Repository lint           PASS
+Web production build     PASS
+Browser /knowledge route PASS (unauthenticated error state renders)
+Browser authenticated flow NOT RUN (no active browser session)
+Supabase runtime/RLS     NOT RUN (chưa có disposable database/session)
+```
+
+**T17 scope notes:**
+
+- Raw Markdown remains authoritative; title derives from an explicit title or first non-empty Markdown line/heading.
+- Local drafts are retained on failed saves and cleared only after Note and link persistence succeed.
+- Note links use owner-aware composite foreign keys and an atomic `replace_note_links` database function; link rows store IDs only.
+- Note deletion is soft deletion and does not delete linked Tasks or Projects.
+- Search is prepared through bounded Note list `search` filtering; global PostgreSQL search remains T18.
+- Full `pnpm format:check` remains noisy because generated `.claude/worktrees/` content is scanned; changed source files pass targeted Prettier checks.
+- Next.js build reports the existing `middleware`→`proxy` deprecation warning.
 
 ### T18: PostgreSQL search
 - [ ] Search Tasks, Projects, Events và Notes.

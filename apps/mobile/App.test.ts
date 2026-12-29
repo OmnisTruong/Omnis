@@ -26,6 +26,12 @@ describe("Android daily companion shell", () => {
         expect(appSource).toContain("minHeight: 56");
     });
 
+    it("renders a fetch-backed Calendar agenda with distinct Event and Task labels", () => {
+        expect(appSource).toContain("/api/v1/calendar/agenda");
+        expect(appSource).toContain("Overdue Tasks");
+        expect(appSource).toContain('item.type === "event" ? "Event" : "Task"');
+    });
+
     it("does not request device permissions during startup", () => {
         expect(appSource).not.toContain("requestPermissionsAsync");
         expect(appSource).not.toContain("requestNotificationPermissions");

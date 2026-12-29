@@ -82,8 +82,13 @@ export default function InboxPage() {
 
     return (
         <>
-            <p className="eyebrow">Omnis</p>
-            <h1>Inbox</h1>
+            <header className="page-header">
+                <div>
+                    <p className="eyebrow">Capture → Organize</p>
+                    <h1>Inbox</h1>
+                    <p>Những nội dung cần được xử lý tiếp.</p>
+                </div>
+            </header>
             {successMessage ? (
                 <p aria-live="polite" className="ui-field-message">
                     {successMessage}

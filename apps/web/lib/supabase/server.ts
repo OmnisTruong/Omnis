@@ -12,7 +12,7 @@ export async function createSupabaseServerClient() {
     const env = getPublicEnv();
 
     if (!hasSupabaseConfig(env)) {
-        throw new Error("Supabase public configuration is missing.");
+        throw new Error("SUPABASE_NOT_CONFIGURED");
     }
 
     const cookieStore = await cookies();

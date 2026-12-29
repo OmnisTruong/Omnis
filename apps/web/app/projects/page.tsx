@@ -66,8 +66,13 @@ export default function ProjectsPage() {
 
     return (
         <>
-            <p className="eyebrow">Omnis</p>
-            <h1>Projects</h1>
+            <header className="page-header">
+                <div>
+                    <p className="eyebrow">Organize</p>
+                    <h1>Dự án</h1>
+                    <p>Nhóm các Việc theo một kết quả cần hoàn thành.</p>
+                </div>
+            </header>
             {errorMessage ? (
                 <p aria-live="assertive" className="ui-field-error">
                     {errorMessage}

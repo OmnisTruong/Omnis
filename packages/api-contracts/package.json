@@ -9,7 +9,12 @@
         ".": "./src/index.ts",
         "./task": "./src/task.ts",
         "./capture": "./src/capture.ts",
-        "./project": "./src/project.ts"
+        "./project": "./src/project.ts",
+        "./event": "./src/event.ts",
+        "./reminder": "./src/reminder.ts",
+        "./today": "./src/today.ts",
+        "./review": "./src/review.ts",
+        "./note": "./src/note.ts"
     },
     "types": "./src/index.ts",
     "main": "./src/index.ts",
