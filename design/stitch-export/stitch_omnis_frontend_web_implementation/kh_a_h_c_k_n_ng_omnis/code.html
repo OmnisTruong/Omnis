@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khóa học &amp; Kỹ năng — Omnis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage': '#27272A',
+        'sage-soft': '#F4F4F5',
+        'amber-soft': '#FFFBEB',
+        'on-amber-soft': '#92400E',
+        'omnis-canvas': '#F8FAFC',
+        'omnis-surface': '#FFFFFF',
+        'omnis-ink': '#0F172A',
+        'omnis-muted': '#475569',
+        'omnis-line': '#E2E8F0',
+        'omnis-danger': '#DC2626',
+        'area-work': '#EFF6FF',
+        'on-area-work': '#1D4ED8',
+        'area-finance': '#ECFDF5',
+        'on-area-finance': '#047857',
+        'area-health': '#FEF2F2',
+        'on-area-health': '#B91C1C',
+        'area-learning': '#F5F3FF',
+        'on-area-learning': '#6D28D9',
+        'area-family': '#FDF2F8',
+        'on-area-family': '#BE185D',
+        'area-home': '#FFFBEB',
+        'on-area-home': '#B45309',
+        'area-personal': '#F0FDFA',
+        'on-area-personal': '#0F766E',
+        'light-primary': '#18181B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4F4F5',
+        'light-on-primary-container': '#18181B',
+        'light-secondary': '#52525B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4F4F5',
+        'light-on-secondary-container': '#27272A',
+        'light-success': '#059669',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#ECFDF5',
+        'light-on-success-container': '#065F46',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+        'light-warning-container': '#FFFBEB',
+        'light-on-warning-container': '#92400E',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#E2E8F0',
+        'light-outline-variant': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      boxShadow: {
+        'elevated': '0 12px 32px -4px rgba(15, 23, 42, 0.10), 0 4px 12px -2px rgba(15, 23, 42, 0.05)',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '200ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    dialog::backdrop { background-color: rgba(15, 23, 42, 0.28); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../overview/Overview.html" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-md">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary text-light-on-primary">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" stroke-opacity="0.35"></circle>
+            <path d="M12 3.5A8.5 8.5 0 0 1 20.5 12"></path>
+            <path d="M12 20.5A8.5 8.5 0 0 1 3.5 12"></path>
+            <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
+        <div class="flex items-center gap-2">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Omnis</span>
+          <span data-design-text-token="mono-sm" class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-light-surface-container border border-light-outline font-mono text-mono-sm text-light-on-surface-variant">v3.0</span>
+        </div>
+      </a>
+      <form action="../search/Search.html" method="get" class="hidden md:flex flex-1 max-w-md">
+        <label class="w-full relative flex items-center">
+          <span class="sr-only">Tìm kiếm khóa học</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+          <input type="search" name="q" placeholder="Tìm khóa học hoặc kỹ năng…" class="w-full min-h-10 pl-9 pr-14 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <kbd class="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded bg-light-surface border border-light-outline font-mono text-mono-sm text-light-on-surface-variant absolute right-2.5 pointer-events-none">⌘K</kbd>
+        </label>
+      </form>
+      <button id="open-course-top" type="button" class="inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-sage">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Thêm khóa học</span>
+      </button>
+    </header>
+
+    <div class="flex-1 flex">
+      <aside class="hidden md:flex flex-col justify-between w-60 shrink-0 bg-light-surface border-r border-light-outline p-gutter-md">
+        <nav aria-label="Điều hướng chính">
+          <p class="px-3 pb-2 text-label-md font-medium text-light-on-surface-variant">Điều hướng</p>
+          <ul class="flex flex-col gap-1">
+            <li><a href="../overview/Overview.html" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">today</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Tổng quan</span></a></li>
+            <li><a href="../inbox/Inbox.html" class="flex items-center justify-between gap-3 min-h-[40px] px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Inbox</span></span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">28</span></a></li>
+            <li><a href="../tasks/Tasks.html" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Việc</span></a></li>
+            <li><a href="../projects/Projects.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Dự án</span></a></li>
+            <li><a href="../calendar/Calendar.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Lịch</span></a></li>
+            <li><a href="../knowledge/Knowledge.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Ghi chú</span></a></li>
+            <li><a href="../areas/Areas.html" aria-current="page" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md rounded-md bg-light-primary-container text-light-on-primary-container font-medium border border-light-outline"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">grid_view</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Khu vực</span></a></li>
+            <li><a href="../settings/Settings.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Cài đặt</span></a></li>
+          </ul>
+        </nav>
+        <div class="pt-gutter-md border-t border-light-outline flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="images/image_1.png" alt="Minh Anh" class="w-9 h-9 rounded-full object-cover border border-light-outline shrink-0">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Minh Anh</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Chủ sở hữu</span>
+            </div>
+          </div>
+          <a href="../login/Login.html" aria-label="Đăng xuất" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <main class="flex-1 px-gutter-md md:px-gutter-lg py-gutter-lg pb-24 md:pb-gutter-xl">
+        <div class="max-w-[1180px] mx-auto flex flex-col gap-gutter-lg">
+          <header class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-2 flex-wrap">
+                <a href="../area-learning/AreaLearning.html" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-area-learning text-on-area-learning hover:opacity-90">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Khu vực #2 · Học tập</span>
+                </a>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Lộ trình cá nhân</span>
+              </div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Khóa học &amp; Kỹ năng</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Theo dõi tiến độ các khóa học, bài giảng đang học dở và liên kết trực tiếp tới ghi chú kiến thức.</p>
+            </div>
+            <button id="open-course-main" type="button" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-sage self-start md:self-auto">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Thêm khóa học</span>
+            </button>
+          </header>
+
+          <section aria-label="Tổng quan khóa học" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <article class="bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Đang theo học</span>
+              <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface tabular-nums">3 khóa học</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">TypeScript, Tiếng Anh B2 &amp; PostgreSQL</span>
+            </article>
+            <article class="bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Đã hoàn thành (2026)</span>
+              <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface tabular-nums">5 khóa học</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kèm 14 ghi chú tổng hợp trong Kho kiến thức</span>
+            </article>
+            <article class="bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Thời lượng học tuần này</span>
+              <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface tabular-nums">6,5 giờ</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mục tiêu 6 giờ/tuần</span>
+            </article>
+          </section>
+
+          <section id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <article class="bg-light-surface border border-light-outline rounded-lg overflow-hidden flex flex-col">
+              <img src="images/image_2.png" alt="Bàn làm việc lập trình TypeScript" class="w-full h-36 object-cover border-b border-light-outline">
+              <div class="p-gutter-md flex flex-col gap-3">
+                <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded bg-area-learning text-on-area-learning font-label text-label-md">Frontend Masters</span><span class="font-mono text-mono-sm text-light-on-surface-variant">11 / 14 bài (79%)</span></div>
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">TypeScript Nâng cao &amp; Kiến trúc Type-safe</h2>
+                <div class="w-full h-2 rounded bg-light-surface-container overflow-hidden"><div class="h-full bg-light-primary" style="width: 79%"></div></div>
+                <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant"><span>Bài tiếp theo: Mapped &amp; Conditional Types</span><a href="../knowledge/Knowledge.html" class="font-label text-label-md text-light-primary hover:underline">Mở ghi chú →</a></div>
+              </div>
+            </article>
+
+            <article class="bg-light-surface border border-light-outline rounded-lg overflow-hidden flex flex-col">
+              <img src="images/image_3.png" alt="Sổ tay và bút máy học tiếng Anh" class="w-full h-36 object-cover border-b border-light-outline">
+              <div class="p-gutter-md flex flex-col gap-3">
+                <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded bg-area-learning text-on-area-learning font-label text-label-md">Ngoại ngữ</span><span class="font-mono text-mono-sm text-light-on-surface-variant">14 / 20 bài (70%)</span></div>
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Tiếng Anh Giao tiếp &amp; Viết tài liệu B2</h2>
+                <div class="w-full h-2 rounded bg-light-surface-container overflow-hidden"><div class="h-full bg-light-primary" style="width: 70%"></div></div>
+                <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant"><span>Lịch học: Thứ 3 &amp; Thứ 5 · 19:30</span><a href="../knowledge/Knowledge.html" class="font-label text-label-md text-light-primary hover:underline">Mở ghi chú →</a></div>
+              </div>
+            </article>
+
+            <article class="bg-light-surface border border-light-outline rounded-lg overflow-hidden flex flex-col">
+              <img src="images/image_4.png" alt="Khối kiến trúc dữ liệu PostgreSQL" class="w-full h-36 object-cover border-b border-light-outline">
+              <div class="p-gutter-md flex flex-col gap-3">
+                <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded bg-area-learning text-on-area-learning font-label text-label-md">Cơ sở dữ liệu</span><span class="font-mono text-mono-sm text-light-on-surface-variant">6 / 12 bài (50%)</span></div>
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">PostgreSQL Indexing &amp; Query Tuning</h2>
+                <div class="w-full h-2 rounded bg-light-surface-container overflow-hidden"><div class="h-full bg-light-primary" style="width: 50%"></div></div>
+                <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant"><span>Bài tiếp theo: Partial &amp; Composite Indexes</span><a href="../knowledge/Knowledge.html" class="font-label text-label-md text-light-primary hover:underline">Mở ghi chú →</a></div>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-low border border-light-outline rounded-lg-md overflow-hidden flex flex-col">
+              <img src="images/image_5.png" alt="Bảng màu và thẻ lưới thiết kế UI" class="w-full h-36 object-cover border-b border-light-outline">
+              <div class="p-gutter-md flex flex-col gap-3">
+                <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md">Đã hoàn thành</span><span class="font-mono text-mono-sm text-light-on-surface-variant">10 / 10 bài (100%)</span></div>
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Thiết kế Hệ thống UI &amp; Design Tokens</h2>
+                <div class="w-full h-2 rounded bg-light-surface-container overflow-hidden"><div class="h-full bg-light-primary" style="width: 100%"></div></div>
+                <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant"><span>Hoàn thành 11/2026</span><a href="../knowledge/Knowledge.html" class="font-label text-label-md text-light-primary hover:underline">Xem tổng hợp →</a></div>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <nav aria-label="Điều hướng di động" class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-light-surface border-t border-light-outline px-2 py-1.5 flex items-center justify-around">
+      <a href="../overview/Overview.html" class="flex flex-col items-center gap-0.5 px-3 py-1 text-light-on-surface-variant"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">today</span><span class="font-label text-label-md">Tổng quan</span></a>
+      <a href="../inbox/Inbox.html" class="flex flex-col items-center gap-0.5 px-3 py-1 text-light-on-surface-variant"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span><span class="font-label text-label-md">Inbox</span></a>
+      <a href="../tasks/Tasks.html" class="flex flex-col items-center gap-0.5 px-3 py-1 text-light-on-surface-variant"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span><span class="font-label text-label-md">Việc</span></a>
+      <a href="../areas/Areas.html" aria-current="page" class="flex flex-col items-center gap-0.5 px-3 py-1 text-light-primary font-medium"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span><span class="font-label text-label-md">Khu vực</span></a>
+    </nav>
+  </div>
+
+  <dialog id="course-dialog" class="w-full max-w-md rounded-md border border-light-outline bg-light-surface p-0 text-light-on-surface">
+    <form id="course-form" class="flex flex-col gap-gutter-md p-gutter-lg">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Thêm khóa học mới</h2>
+        <button id="close-course-modal" type="button" aria-label="Đóng" class="w-9 h-9 inline-flex items-center justify-center rounded text-light-on-surface-variant hover:bg-light-surface-container"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span></button>
+      </div>
+      <div class="flex flex-col gap-1"><label for="co-name" class="font-label text-label-md">Tên khóa học</label><input id="co-name" type="text" required placeholder="Ví dụ: Kiến trúc Micro-frontends" class="min-h-[40px] rounded-md border border-light-outline bg-light-background px-3 py-2 text-body-md"></div>
+      <div class="flex flex-col gap-1"><label for="co-source" class="font-label text-label-md">Nền tảng / Nguồn</label><input id="co-source" type="text" value="Coursera" class="min-h-[40px] rounded-md border border-light-outline bg-light-background px-3 py-2 text-body-md"></div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="cancel-course-modal" type="button" class="min-h-[40px] px-4 py-2 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">Hủy</button>
+        <button type="submit" class="min-h-[40px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-sage font-label text-label-lg">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      const dialog = document.getElementById('course-dialog');
+      document.getElementById('open-course-top').addEventListener('click', () => dialog.showModal());
+      document.getElementById('open-course-main').addEventListener('click', () => dialog.showModal());
+      document.getElementById('close-course-modal').addEventListener('click', () => dialog.close());
+      document.getElementById('cancel-course-modal').addEventListener('click', () => dialog.close());
+      document.getElementById('course-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const card = document.createElement('article');
+        card.className = 'bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col gap-3';
+        card.innerHTML = `<div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded bg-area-learning text-on-area-learning font-label text-label-md">${document.getElementById('co-source').value.trim()}</span><span class="font-mono text-mono-sm text-light-on-surface-variant">0 / 10 bài (0%)</span></div><h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">${document.getElementById('co-name').value.trim()}</h2><div class="w-full h-2 rounded bg-light-surface-container overflow-hidden"><div class="h-full bg-light-primary" style="width: 0%"></div></div><div class="flex items-center justify-between text-body-sm text-light-on-surface-variant"><span>Mới thêm</span><a href="../knowledge/Knowledge.html" class="font-label text-label-md text-light-primary hover:underline">Mở ghi chú →</a></div>`;
+        document.getElementById('courses-grid').prepend(card);
+        e.target.reset();
+        dialog.close();
+      });
+    })();
+  </script>
+
+
+</body></html>

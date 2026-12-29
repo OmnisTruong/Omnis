@@ -45,16 +45,28 @@ export default function HomePage() {
 
     return (
         <div className="today-page">
-            <p className="eyebrow">Action view · {data.timezone}</p>
-            <h1>Today</h1>
-            <p className="today-date">{data.date}</p>
+            <header className="today-header page-header">
+                <div>
+                    <p className="eyebrow">Action view · {data.timezone}</p>
+                    <h1>Chào buổi sáng</h1>
+                    <p className="today-date">{data.date} · Trung tâm điều phối ngày hôm nay</p>
+                </div>
+            </header>
             {error ? (
                 <p aria-live="assertive" className="ui-field-error">
                     {error}
                 </p>
             ) : null}
             <section aria-labelledby="next-up-heading" className="today-section today-next-up">
-                <h2 id="next-up-heading">Next Up</h2>
+                <div className="today-section-heading">
+                    <div>
+                        <p className="eyebrow">Tiếp theo</p>
+                        <h2 id="next-up-heading">Next Up</h2>
+                    </div>
+                    {data.nextUp ? (
+                        <time dateTime={data.nextUp.startAt}>{formatInstant(data.nextUp.startAt, data.timezone)}</time>
+                    ) : null}
+                </div>
                 {data.nextUp ? (
                     <TodayItem item={data.nextUp} timezone={data.timezone} />
                 ) : (
@@ -85,14 +97,14 @@ export default function HomePage() {
             <section aria-labelledby="counts-heading" className="today-section today-counts">
                 <h2 id="counts-heading">At a glance</h2>
                 <div className="today-count-grid">
-                    <div>
+                    <a href="/inbox">
                         <strong>{data.inboxCount}</strong>
                         <span>Inbox items</span>
-                    </div>
-                    <div>
+                    </a>
+                    <a href="/projects">
                         <strong>{data.activeProjectCount}</strong>
                         <span>Active Projects</span>
-                    </div>
+                    </a>
                 </div>
             </section>
         </div>

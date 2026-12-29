@@ -1,5 +1,5 @@
 create table public.notes (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     owner_id uuid not null references public.profiles (id) on delete restrict,
     title text,
     body_markdown text not null,
@@ -12,7 +12,7 @@ create table public.notes (
 );
 
 create table public.events (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     owner_id uuid not null references public.profiles (id) on delete restrict,
     title text not null,
     start_at timestamptz not null,
@@ -28,7 +28,7 @@ create table public.events (
 );
 
 create table public.reminders (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     owner_id uuid not null references public.profiles (id) on delete restrict,
     message text not null,
     remind_at timestamptz not null,

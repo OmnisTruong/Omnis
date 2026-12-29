@@ -28,7 +28,7 @@ describe("Web application shell", () => {
     it("keeps Today as the default landing page", () => {
         const homePage = readFileSync(join(webAppPath, "page.tsx"), "utf8");
 
-        expect(homePage).toContain("<h1>Today</h1>");
+        expect(homePage).toContain("<h1>Chào buổi sáng</h1>");
     });
 
     it("keeps Quick Add and search in the shared shell", () => {

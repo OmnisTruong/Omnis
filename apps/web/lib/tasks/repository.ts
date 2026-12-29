@@ -128,9 +128,8 @@ export async function getTask(ownerId: string, taskId: string) {
  * @param {TaskUpdateInput} input - Validated partial update.
  * @returns {Promise<unknown>} Updated Task row.
  */
-export async function updateTask(ownerId: string, taskId: string, input: TaskUpdateInput) {
-    const supabase = await createSupabaseServerClient();
-    const update = {
+export function buildTaskUpdate(input: TaskUpdateInput, now: string) {
+    return {
         ...(input.title === undefined ? {} : { title: input.title }),
         ...(input.description === undefined ? {} : { description: input.description }),
         ...(input.status === undefined ? {} : { status: input.status }),
@@ -139,8 +138,14 @@ export async function updateTask(ownerId: string, taskId: string, input: TaskUpd
         ...(input.scheduledAt === undefined ? {} : { scheduled_at: input.scheduledAt }),
         ...(input.dueAt === undefined ? {} : { due_at: input.dueAt }),
         ...(input.estimatedMinutes === undefined ? {} : { estimated_minutes: input.estimatedMinutes }),
-        ...(input.completedAt === undefined ? {} : { completed_at: input.completedAt })
+        ...(input.completedAt === undefined ? {} : { completed_at: input.completedAt }),
+        ...(input.status === "done" && input.completedAt === undefined ? { completed_at: now } : {})
     };
+}
+
+export async function updateTask(ownerId: string, taskId: string, input: TaskUpdateInput) {
+    const supabase = await createSupabaseServerClient();
+    const update = buildTaskUpdate(input, new Date().toISOString());
     const { data, error } = await supabase
         .from("tasks")
         .update(update)

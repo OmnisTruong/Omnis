@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { InboxProcessDialog } from "../../components/inbox/inbox-process-dialog";
 import { Button } from "../../components/ui/button";
 import { EmptyState, ErrorState, LoadingState } from "../../components/ui/states";
 
@@ -22,6 +23,7 @@ export default function InboxPage() {
     const [isLoading, setIsLoading] = useState(true);
     const [errorMessage, setErrorMessage] = useState("");
     const [successMessage, setSuccessMessage] = useState("");
+    const [selectedTask, setSelectedTask] = useState<InboxTask | null>(null);
 
     async function loadInbox() {
         setIsLoading(true);
@@ -99,6 +101,18 @@ export default function InboxPage() {
                     {errorMessage}
                 </p>
             ) : null}
+            <InboxProcessDialog
+                item={selectedTask}
+                onClose={() => setSelectedTask(null)}
+                onDeleted={() => {
+                    setTasks((current) => current.filter((task) => task.id !== selectedTask?.id));
+                    setSelectedTask(null);
+                }}
+                onPromoted={() => {
+                    setTasks((current) => current.filter((task) => task.id !== selectedTask?.id));
+                    setSelectedTask(null);
+                }}
+            />
             {tasks.length === 0 ? (
                 <EmptyState
                     description="Quick captures that need processing will appear here."
@@ -116,6 +130,9 @@ export default function InboxPage() {
                                 ) : null}
                             </div>
                             <div className="inbox-actions">
+                                <Button onClick={() => setSelectedTask(task)} variant="primary">
+                                    Xử lý
+                                </Button>
                                 <Button onClick={() => void processTask(task.id, "todo")} variant="secondary">
                                     Promote
                                 </Button>

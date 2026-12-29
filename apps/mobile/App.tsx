@@ -3,63 +3,67 @@ import { useEffect, useState } from "react";
 import { AccessibilityInfo, Modal, Pressable, SafeAreaView, StyleSheet, Text, TextInput, View } from "react-native";
 
 type ScreenKey = "Today" | "Inbox" | "Calendar" | "More";
-type CalendarItem = {
-    end_at?: string;
-    id: string;
-    scheduled_at?: string;
-    start_at?: string;
-    title: string;
-    type: "event" | "task";
-};
-type CalendarData = { appointments: CalendarItem[]; overdueTasks: CalendarItem[] };
+type ApiItem = { id: string; title: string; status?: string; type?: "event" | "task"; start_at?: string; scheduled_at?: string };
+type TodayData = { nextUp?: ApiItem | null; agenda: ApiItem[]; overdueTasks: ApiItem[]; inboxCount: number };
+type CalendarData = { appointments: ApiItem[]; overdueTasks: ApiItem[] };
+const API_BASE = "http://localhost:3000";
 const navigationItems: ScreenKey[] = ["Today", "Inbox", "Calendar", "More"];
-const screenDescriptions: Record<Exclude<ScreenKey, "Calendar">, string> = {
-    Today: "Your next commitment and daily agenda will appear here when Today data is connected.",
-    Inbox: "Captured tasks will appear here when Inbox processing is connected.",
-    More: "Settings and additional utilities will appear here when they are connected."
-};
+
+async function getJson(path: string) {
+    const response = await fetch(`${API_BASE}${path}`);
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error?.message ?? "Could not load data.");
+    return result.data;
+}
+
+function RetryMessage({ message, onRetry }: { message: string; onRetry: () => void }) {
+    return <View><Text accessibilityLiveRegion="polite" style={styles.description}>{message}</Text><Pressable accessibilityRole="button" onPress={onRetry} style={styles.retryButton}><Text style={styles.retryText}>Retry</Text></Pressable></View>;
+}
+
+function TodayScreen() {
+    const [data, setData] = useState<TodayData | null>(null);
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(true);
+    const load = () => { setLoading(true); setError(""); getJson("/api/v1/today").then(setData).catch((reason: unknown) => setError(reason instanceof Error ? reason.message : "Could not load Today.")).finally(() => setLoading(false)); };
+    useEffect(load, []);
+    if (loading) return <Text style={styles.description}>Loading Today...</Text>;
+    if (error) return <RetryMessage message={error} onRetry={load} />;
+    return <View><Text style={styles.emptyTitle}>Today</Text><Text style={styles.description}>{data?.inboxCount ?? 0} items in Inbox</Text>{data?.nextUp ? <Text style={styles.calendarItem}>Next · {data.nextUp.title}</Text> : null}{(data?.agenda ?? []).map((item) => <Text key={item.id} style={styles.calendarItem}>Agenda · {item.title}</Text>)}</View>;
+}
+
+function InboxScreen() {
+    const [items, setItems] = useState<ApiItem[]>([]);
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(true);
+    const load = () => { setLoading(true); setError(""); getJson("/api/v1/inbox?page=1&pageSize=50").then((data) => setItems(data ?? [])).catch((reason: unknown) => setError(reason instanceof Error ? reason.message : "Could not load Inbox.")).finally(() => setLoading(false)); };
+    useEffect(load, []);
+    async function markDone(id: string) { await fetch(`${API_BASE}/api/v1/tasks/${id}`, { body: JSON.stringify({ status: "done" }), headers: { "Content-Type": "application/json" }, method: "PATCH" }); load(); }
+    if (loading) return <Text style={styles.description}>Loading Inbox...</Text>;
+    if (error) return <RetryMessage message={error} onRetry={load} />;
+    if (!items.length) return <Text style={styles.description}>Inbox is empty.</Text>;
+    return <View>{items.map((item) => <View key={item.id} style={styles.inboxRow}><Text style={styles.calendarItem}>{item.title}</Text><Pressable accessibilityLabel={`Complete ${item.title}`} accessibilityRole="button" onPress={() => markDone(item.id)} style={styles.doneButton}><Text style={styles.saveButtonText}>Done</Text></Pressable></View>)}</View>;
+}
+
+function ReminderSummary() {
+    const [message, setMessage] = useState("Loading reminders...");
+    useEffect(() => {
+        getJson("/api/v1/reminders?page=1&pageSize=20")
+            .then((items) => setMessage(`${(items ?? []).length} reminders`))
+            .catch(() => setMessage("Reminders unavailable; in-app fallback is active."));
+    }, []);
+    return <Text accessibilityLiveRegion="polite" style={styles.description}>{message}</Text>;
+}
 
 function CalendarAgenda() {
     const [data, setData] = useState<CalendarData | null>(null);
-    const [status, setStatus] = useState("Loading calendar...");
-    useEffect(() => {
-        fetch("http://localhost:3000/api/v1/calendar/agenda")
-            .then(async (response) => {
-                const result = await response.json();
-                if (!response.ok) throw new Error(result.error?.message ?? "Could not load calendar.");
-                setData(result.data);
-                setStatus("");
-            })
-            .catch(() => setStatus("Could not connect. Try again."));
-    }, []);
-    if (status)
-        return (
-            <Text accessibilityLiveRegion="polite" style={styles.description}>
-                {status}
-            </Text>
-        );
-    if (!data || (data.appointments.length === 0 && data.overdueTasks.length === 0))
-        return <Text style={styles.description}>Nothing scheduled today.</Text>;
-    return (
-        <View>
-            {data.overdueTasks.length > 0 ? (
-                <View>
-                    <Text style={styles.sectionTitle}>Overdue Tasks</Text>
-                    {data.overdueTasks.map((item) => (
-                        <Text key={`overdue-${item.id}`} style={styles.calendarItem}>
-                            Task · {item.title}
-                        </Text>
-                    ))}
-                </View>
-            ) : null}
-            <Text style={styles.sectionTitle}>Agenda</Text>
-            {data.appointments.map((item) => (
-                <Text key={`${item.type}-${item.id}`} style={styles.calendarItem}>
-                    {item.type === "event" ? "Event" : "Task"} · {item.title}
-                </Text>
-            ))}
-        </View>
-    );
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(true);
+    const load = () => { setLoading(true); setError(""); getJson("/api/v1/calendar/agenda").then(setData).catch((reason: unknown) => setError(reason instanceof Error ? reason.message : "Could not load calendar.")).finally(() => setLoading(false)); };
+    useEffect(load, []);
+    if (loading) return <Text style={styles.description}>Loading calendar...</Text>;
+    if (error) return <RetryMessage message={error} onRetry={load} />;
+    if (!data || (data.appointments.length === 0 && data.overdueTasks.length === 0)) return <Text style={styles.description}>Nothing scheduled today.</Text>;
+    return <View>{data.overdueTasks.length > 0 ? <View><Text style={styles.sectionTitle}>Overdue Tasks</Text>{data.overdueTasks.map((item) => <Text key={`overdue-${item.id}`} style={styles.calendarItem}>Task · {item.title}</Text>)}</View> : null}<Text style={styles.sectionTitle}>Agenda</Text>{data.appointments.map((item) => <Text key={`${item.type}-${item.id}`} style={styles.calendarItem}>{item.type === "event" ? "Event" : "Task"} · {item.title}</Text>)}</View>;
 }
 
 export default function App() {
@@ -70,217 +74,13 @@ export default function App() {
     async function saveQuickAdd() {
         setCaptureStatus("Saving...");
         try {
-            const response = await fetch("http://localhost:3000/api/v1/capture", {
-                body: JSON.stringify({
-                    type: "task",
-                    title: quickAddTitle,
-                    idempotencyKey: `capture-${crypto.randomUUID()}`
-                }),
-                headers: { "Content-Type": "application/json" },
-                method: "POST"
-            });
+            const response = await fetch(`${API_BASE}/api/v1/capture`, { body: JSON.stringify({ type: "task", title: quickAddTitle, idempotencyKey: `capture-${crypto.randomUUID()}` }), headers: { "Content-Type": "application/json" }, method: "POST" });
             setCaptureStatus(response.ok ? "Saved." : "Could not save. Sign in first.");
-        } catch {
-            setCaptureStatus("Could not connect. Try again.");
-        }
+        } catch { setCaptureStatus("Could not connect. Try again."); }
     }
-    function openQuickAdd() {
-        setIsQuickAddOpen(true);
-        AccessibilityInfo.announceForAccessibility("Quick Add opened");
-    }
-    function closeQuickAdd() {
-        setIsQuickAddOpen(false);
-        setQuickAddTitle("");
-    }
-    return (
-        <SafeAreaView style={styles.safeArea}>
-            <View style={styles.container}>
-                <StatusBar style="dark" />
-                <View style={styles.header}>
-                    <View>
-                        <Text style={styles.eyebrow}>Omnis</Text>
-                        <Text accessibilityRole="header" style={styles.title}>
-                            {activeScreen}
-                        </Text>
-                    </View>
-                    <Pressable
-                        accessibilityLabel="Open Quick Add"
-                        accessibilityRole="button"
-                        onPress={openQuickAdd}
-                        style={({ pressed }) => [styles.quickAddButton, pressed && styles.pressed]}
-                    >
-                        <Text style={styles.quickAddButtonText}>+</Text>
-                        <Text style={styles.quickAddButtonLabel}>Quick Add</Text>
-                    </Pressable>
-                </View>
-                <View accessibilityLiveRegion="polite" style={styles.content}>
-                    {activeScreen === "Calendar" ? (
-                        <CalendarAgenda />
-                    ) : (
-                        <>
-                            <Text style={styles.emptyTitle}>Nothing here yet</Text>
-                            <Text style={styles.description}>{screenDescriptions[activeScreen]}</Text>
-                        </>
-                    )}
-                </View>
-                <View accessibilityRole="tablist" style={styles.navigation}>
-                    {navigationItems.map((item) => {
-                        const isActive = item === activeScreen;
-                        return (
-                            <Pressable
-                                accessibilityLabel={`${item} tab`}
-                                accessibilityRole="tab"
-                                accessibilityState={{ selected: isActive }}
-                                key={item}
-                                onPress={() => setActiveScreen(item)}
-                                style={({ pressed }) => [styles.navigationItem, pressed && styles.pressed]}
-                            >
-                                <Text style={isActive ? styles.navigationLabelActive : styles.navigationLabel}>
-                                    {item}
-                                </Text>
-                            </Pressable>
-                        );
-                    })}
-                </View>
-                <Modal
-                    accessibilityViewIsModal
-                    animationType="slide"
-                    onRequestClose={closeQuickAdd}
-                    transparent
-                    visible={isQuickAddOpen}
-                >
-                    <View style={styles.modalBackdrop}>
-                        <View accessibilityViewIsModal style={styles.modalCard}>
-                            <View style={styles.modalHeader}>
-                                <View>
-                                    <Text style={styles.eyebrow}>Capture</Text>
-                                    <Text accessibilityRole="header" style={styles.modalTitle}>
-                                        Quick Add
-                                    </Text>
-                                </View>
-                                <Pressable
-                                    accessibilityLabel="Close Quick Add"
-                                    accessibilityRole="button"
-                                    onPress={closeQuickAdd}
-                                    style={styles.closeButton}
-                                >
-                                    <Text style={styles.closeButtonText}>Close</Text>
-                                </Pressable>
-                            </View>
-                            <Text style={styles.fieldLabel}>Title or message</Text>
-                            <TextInput
-                                accessibilityLabel="Title or message"
-                                autoFocus
-                                onChangeText={setQuickAddTitle}
-                                placeholder="What do you want to remember?"
-                                placeholderTextColor="#52606d"
-                                style={styles.input}
-                                value={quickAddTitle}
-                            />
-                            {captureStatus ? (
-                                <Text accessibilityLiveRegion="polite" style={styles.captureStatus}>
-                                    {captureStatus}
-                                </Text>
-                            ) : null}
-                            <View style={styles.modalActions}>
-                                <Pressable
-                                    accessibilityRole="button"
-                                    onPress={closeQuickAdd}
-                                    style={styles.cancelButton}
-                                >
-                                    <Text style={styles.cancelButtonText}>Cancel</Text>
-                                </Pressable>
-                                <Pressable accessibilityRole="button" onPress={saveQuickAdd} style={styles.saveButton}>
-                                    <Text style={styles.saveButtonText}>Save</Text>
-                                </Pressable>
-                            </View>
-                        </View>
-                    </View>
-                </Modal>
-            </View>
-        </SafeAreaView>
-    );
+    function openQuickAdd() { setIsQuickAddOpen(true); AccessibilityInfo.announceForAccessibility("Quick Add opened"); }
+    function closeQuickAdd() { setIsQuickAddOpen(false); setQuickAddTitle(""); }
+    return <SafeAreaView style={styles.safeArea}><View style={styles.container}><StatusBar style="dark" /><View style={styles.header}><View><Text style={styles.eyebrow}>Omnis</Text><Text accessibilityRole="header" style={styles.title}>{activeScreen}</Text></View><Pressable accessibilityLabel="Open Quick Add" accessibilityRole="button" onPress={openQuickAdd} style={({ pressed }) => [styles.quickAddButton, pressed && styles.pressed]}><Text style={styles.quickAddButtonText}>+</Text><Text style={styles.quickAddButtonLabel}>Quick Add</Text></Pressable></View><View accessibilityLiveRegion="polite" style={styles.content}>{activeScreen === "Today" ? <TodayScreen /> : activeScreen === "Inbox" ? <InboxScreen /> : activeScreen === "Calendar" ? <CalendarAgenda /> : <ReminderSummary />}</View><View accessibilityRole="tablist" style={styles.navigation}>{navigationItems.map((item) => { const isActive = item === activeScreen; return <Pressable accessibilityLabel={`${item} tab`} accessibilityRole="tab" accessibilityState={{ selected: isActive }} key={item} onPress={() => setActiveScreen(item)} style={({ pressed }) => [styles.navigationItem, pressed && styles.pressed]}><Text style={isActive ? styles.navigationLabelActive : styles.navigationLabel}>{item}</Text></Pressable>; })}</View><Modal accessibilityViewIsModal animationType="slide" onRequestClose={closeQuickAdd} transparent visible={isQuickAddOpen}><View style={styles.modalBackdrop}><View accessibilityViewIsModal style={styles.modalCard}><View style={styles.modalHeader}><View><Text style={styles.eyebrow}>Capture</Text><Text accessibilityRole="header" style={styles.modalTitle}>Quick Add</Text></View><Pressable accessibilityLabel="Close Quick Add" accessibilityRole="button" onPress={closeQuickAdd} style={styles.closeButton}><Text style={styles.closeButtonText}>Close</Text></Pressable></View><Text style={styles.fieldLabel}>Title or message</Text><TextInput accessibilityLabel="Title or message" autoFocus onChangeText={setQuickAddTitle} placeholder="What do you want to remember?" placeholderTextColor="#52606d" style={styles.input} value={quickAddTitle} />{captureStatus ? <Text accessibilityLiveRegion="polite" style={styles.captureStatus}>{captureStatus}</Text> : null}<View style={styles.modalActions}><Pressable accessibilityRole="button" onPress={closeQuickAdd} style={styles.cancelButton}><Text style={styles.cancelButtonText}>Cancel</Text></Pressable><Pressable accessibilityRole="button" onPress={saveQuickAdd} style={styles.saveButton}><Text style={styles.saveButtonText}>Save</Text></Pressable></View></View></View></Modal></View></SafeAreaView>;
 }
 
-const styles = StyleSheet.create({
-    safeArea: { backgroundColor: "#f4f7f9", flex: 1 },
-    container: { flex: 1 },
-    header: {
-        alignItems: "center",
-        backgroundColor: "#ffffff",
-        borderBottomColor: "#cbd5dc",
-        borderBottomWidth: 1,
-        flexDirection: "row",
-        justifyContent: "space-between",
-        paddingHorizontal: 16,
-        paddingVertical: 12
-    },
-    eyebrow: { color: "#52606d", fontSize: 12, fontWeight: "700", letterSpacing: 1, textTransform: "uppercase" },
-    title: { color: "#17212b", fontSize: 28, fontWeight: "700", marginTop: 4 },
-    quickAddButton: {
-        alignItems: "center",
-        backgroundColor: "#0b5cab",
-        borderRadius: 4,
-        justifyContent: "center",
-        minHeight: 56,
-        minWidth: 80,
-        paddingHorizontal: 12,
-        paddingVertical: 8
-    },
-    quickAddButtonText: { color: "#ffffff", fontSize: 20, fontWeight: "700", lineHeight: 20 },
-    quickAddButtonLabel: { color: "#ffffff", fontSize: 12, fontWeight: "700", marginTop: 2 },
-    content: { flex: 1, justifyContent: "center", padding: 24 },
-    emptyTitle: { color: "#17212b", fontSize: 22, fontWeight: "700", marginBottom: 8 },
-    description: { color: "#52606d", fontSize: 16, lineHeight: 24 },
-    sectionTitle: { color: "#17212b", fontSize: 18, fontWeight: "700", marginBottom: 8, marginTop: 16 },
-    calendarItem: {
-        backgroundColor: "#ffffff",
-        borderColor: "#cbd5dc",
-        borderRadius: 4,
-        borderWidth: 1,
-        color: "#17212b",
-        fontSize: 16,
-        marginBottom: 8,
-        padding: 12
-    },
-    navigation: {
-        backgroundColor: "#ffffff",
-        borderTopColor: "#cbd5dc",
-        borderTopWidth: 1,
-        flexDirection: "row",
-        justifyContent: "space-around",
-        paddingHorizontal: 8,
-        paddingVertical: 8
-    },
-    navigationItem: {
-        alignItems: "center",
-        justifyContent: "center",
-        minHeight: 48,
-        minWidth: 72,
-        paddingHorizontal: 8
-    },
-    navigationLabel: { color: "#52606d", fontSize: 13, fontWeight: "600" },
-    navigationLabelActive: { color: "#0b5cab", fontSize: 13, fontWeight: "800" },
-    pressed: { opacity: 0.7 },
-    modalBackdrop: { backgroundColor: "rgba(23, 33, 43, 0.45)", flex: 1, justifyContent: "flex-end" },
-    modalCard: { backgroundColor: "#ffffff", borderTopLeftRadius: 12, borderTopRightRadius: 12, padding: 24 },
-    modalHeader: { alignItems: "center", flexDirection: "row", justifyContent: "space-between", marginBottom: 24 },
-    modalTitle: { color: "#17212b", fontSize: 24, fontWeight: "700", marginTop: 4 },
-    closeButton: { justifyContent: "center", minHeight: 44, paddingHorizontal: 8 },
-    closeButtonText: { color: "#0b5cab", fontSize: 14, fontWeight: "700" },
-    fieldLabel: { color: "#17212b", fontSize: 15, fontWeight: "700", marginBottom: 8 },
-    input: { borderColor: "#cbd5dc", borderRadius: 4, borderWidth: 1, color: "#17212b", minHeight: 48, padding: 12 },
-    captureStatus: { color: "#52606d", marginTop: 12 },
-    modalActions: { flexDirection: "row", gap: 12, justifyContent: "flex-end", marginTop: 24 },
-    cancelButton: { justifyContent: "center", minHeight: 44, paddingHorizontal: 16 },
-    cancelButtonText: { color: "#52606d", fontWeight: "700" },
-    saveButton: {
-        alignItems: "center",
-        backgroundColor: "#0b5cab",
-        borderRadius: 4,
-        justifyContent: "center",
-        minHeight: 44,
-        paddingHorizontal: 20
-    },
-    saveButtonText: { color: "#ffffff", fontWeight: "700" }
-});
+const styles = StyleSheet.create({ safeArea: { backgroundColor: "#f4f7f9", flex: 1 }, container: { flex: 1 }, header: { alignItems: "center", backgroundColor: "#ffffff", borderBottomColor: "#cbd5dc", borderBottomWidth: 1, flexDirection: "row", justifyContent: "space-between", paddingHorizontal: 16, paddingVertical: 12 }, eyebrow: { color: "#52606d", fontSize: 12, fontWeight: "700", letterSpacing: 1, textTransform: "uppercase" }, title: { color: "#17212b", fontSize: 28, fontWeight: "700", marginTop: 4 }, quickAddButton: { alignItems: "center", backgroundColor: "#0b5cab", borderRadius: 4, justifyContent: "center", minHeight: 56, minWidth: 80, paddingHorizontal: 12, paddingVertical: 8 }, quickAddButtonText: { color: "#ffffff", fontSize: 20, fontWeight: "700", lineHeight: 20 }, quickAddButtonLabel: { color: "#ffffff", fontSize: 12, fontWeight: "700", marginTop: 2 }, content: { flex: 1, justifyContent: "center", padding: 24 }, emptyTitle: { color: "#17212b", fontSize: 22, fontWeight: "700", marginBottom: 8 }, description: { color: "#52606d", fontSize: 16, lineHeight: 24 }, sectionTitle: { color: "#17212b", fontSize: 18, fontWeight: "700", marginBottom: 8, marginTop: 16 }, calendarItem: { backgroundColor: "#ffffff", borderColor: "#cbd5dc", borderRadius: 4, borderWidth: 1, color: "#17212b", fontSize: 16, marginBottom: 8, padding: 12 }, inboxRow: { alignItems: "center", flexDirection: "row", gap: 8 }, navigation: { backgroundColor: "#ffffff", borderTopColor: "#cbd5dc", borderTopWidth: 1, flexDirection: "row", justifyContent: "space-around", paddingHorizontal: 8, paddingVertical: 8 }, navigationItem: { alignItems: "center", justifyContent: "center", minHeight: 48, minWidth: 72, paddingHorizontal: 8 }, navigationLabel: { color: "#52606d", fontSize: 13, fontWeight: "600" }, navigationLabelActive: { color: "#0b5cab", fontSize: 13, fontWeight: "800" }, pressed: { opacity: 0.7 }, modalBackdrop: { backgroundColor: "rgba(23, 33, 43, 0.45)", flex: 1, justifyContent: "flex-end" }, modalCard: { backgroundColor: "#ffffff", borderTopLeftRadius: 12, borderTopRightRadius: 12, padding: 24 }, modalHeader: { alignItems: "center", flexDirection: "row", justifyContent: "space-between", marginBottom: 24 }, modalTitle: { color: "#17212b", fontSize: 24, fontWeight: "700", marginTop: 4 }, closeButton: { justifyContent: "center", minHeight: 44, paddingHorizontal: 8 }, closeButtonText: { color: "#0b5cab", fontSize: 14, fontWeight: "700" }, fieldLabel: { color: "#17212b", fontSize: 15, fontWeight: "700", marginBottom: 8 }, input: { borderColor: "#cbd5dc", borderRadius: 4, borderWidth: 1, color: "#17212b", minHeight: 48, padding: 12 }, captureStatus: { color: "#52606d", marginTop: 12 }, modalActions: { flexDirection: "row", gap: 12, justifyContent: "flex-end", marginTop: 24 }, cancelButton: { justifyContent: "center", minHeight: 44, paddingHorizontal: 16 }, cancelButtonText: { color: "#52606d", fontWeight: "700" }, saveButton: { alignItems: "center", backgroundColor: "#0b5cab", borderRadius: 4, justifyContent: "center", minHeight: 44, paddingHorizontal: 20 }, saveButtonText: { color: "#ffffff", fontWeight: "700" }, retryButton: { alignItems: "center", borderColor: "#0b5cab", borderRadius: 4, borderWidth: 1, justifyContent: "center", marginTop: 16, minHeight: 44, paddingHorizontal: 16 }, retryText: { color: "#0b5cab", fontWeight: "700" }, doneButton: { alignItems: "center", backgroundColor: "#0b5cab", borderRadius: 4, justifyContent: "center", minHeight: 44, paddingHorizontal: 14 } });

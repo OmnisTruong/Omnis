@@ -8,6 +8,14 @@ describe("Android daily companion shell", () => {
         expect(appSource).toContain('["Today", "Inbox", "Calendar", "More"]');
     });
 
+    it("connects Today, Inbox, task updates and reminders through existing APIs", () => {
+        expect(appSource).toContain("/api/v1/today");
+        expect(appSource).toContain("/api/v1/inbox");
+        expect(appSource).toContain("/api/v1/tasks/");
+        expect(appSource).toContain("/api/v1/reminders");
+        expect(appSource).toContain("Retry");
+    });
+
     it("keeps Quick Add persistent and accessible", () => {
         expect(appSource).toContain("Open Quick Add");
         expect(appSource).toContain("Quick Add opened");

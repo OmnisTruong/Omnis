@@ -14,7 +14,10 @@
         "./reminder": "./src/reminder.ts",
         "./today": "./src/today.ts",
         "./review": "./src/review.ts",
-        "./note": "./src/note.ts"
+        "./note": "./src/note.ts",
+        "./search": "./src/search.ts",
+        "./finance": "./src/finance.ts",
+        "./recurring-task": "./src/recurring-task.ts"
     },
     "types": "./src/index.ts",
     "main": "./src/index.ts",

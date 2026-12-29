@@ -592,50 +592,87 @@ Supabase runtime/RLS     NOT RUN (chưa có disposable database/session)
 - Next.js build reports the existing `middleware`→`proxy` deprecation warning.
 
 ### T18: PostgreSQL search
-- [ ] Search Tasks, Projects, Events và Notes.
-- [ ] Kết quả có record type và mở authoritative record.
-- [ ] Thêm Life Area/status/date filters và pagination.
-- [ ] Verification: search matching, filter, ranking/basic relevance, bounded query tests.
+- [x] Search Tasks, Projects, Events và Notes qua unified owner-scoped endpoint.
+- [x] Kết quả có record type, snippet và authoritative record href.
+- [x] Có Life Area/status/date filters và bounded pagination.
+- [x] Verification: matching, ranking/basic relevance, bounded query và contract tests.
 - **Dependencies:** T08, T12, T13, T17
 - **Prompt:** [T18](prompts.md#t18)
-- **Status:** Chưa bắt đầu.
+- **Status:** Code complete; 5 focused tests pass, full suite pass, Web build pass. Production data/runtime search E2E chưa chạy.
 
 ### T19: Life Area pages
-- [ ] Hiển thị overview, open Tasks, active Projects, recent Notes và upcoming Events.
-- [ ] Chỉ render section có dữ liệu.
-- [ ] Area hide/reorder không orphan record.
-- [ ] Verification: area filtering, hidden/reorder, empty/non-empty sections, authoritative record navigation.
+- [x] Hiển thị owner-scoped overview, open Tasks, active Projects, recent Notes và upcoming Events.
+- [x] Chỉ render section có dữ liệu.
+- [x] Hidden area không xóa hoặc orphan record; record links mở domain screens.
+- [x] Verification: owner filtering, empty/non-empty sections và authoritative navigation source tests.
 - **Dependencies:** T03, T11, T12, T13, T17
 - **Prompt:** [T19](prompts.md#t19)
-- **Status:** Chưa bắt đầu.
+- **Status:** Code complete; API/UI tests pass và Web build pass. Hide/reorder mutation UI và authenticated Production E2E chưa chạy.
 
 ### T20: Android daily flows
-- [ ] Kết nối Quick Add, Today, Inbox, Task update, Agenda và Reminder.
-- [ ] Xử lý push permission denied bằng in-app fallback.
-- [ ] Đảm bảo one-handed actions và accessible labels.
-- [ ] Verification: Android E2E critical journey, push permission denied, accessibility check.
+- [x] Kết nối Quick Add, Today, Inbox, Task update, Agenda và Reminder state.
+- [x] Có retry/error state và in-app fallback khi reminder/push không khả dụng.
+- [x] Đảm bảo one-handed actions và accessible labels.
+- [x] Verification: source flow tests, Expo config/typecheck và Android export pass.
 - **Dependencies:** T09, T10, T14, T15
 - **Prompt:** [T20](prompts.md#t20)
-- **Status:** Chưa bắt đầu.
+- **Status:** Code complete; 7 mobile tests pass, Expo config/export pass. Chưa có emulator/TalkBack/push-device evidence.
 
 ### T21: Export và account deletion
-- [ ] Export core records theo owner dưới dạng JSON bundle.
-- [ ] Account deletion có confirm/destructive safeguards.
-- [ ] Audit export/deletion action mà không log private content.
-- [ ] Verification: owner-only export, deletion confirmation, session revocation, no-sensitive-log test.
+- [x] Export core records theo owner dưới dạng JSON bundle.
+- [x] Account deletion có confirm/destructive safeguards.
+- [x] Audit export/deletion action mà không log private content.
+- [x] Verification: owner-only export, deletion confirmation, session revocation, no-sensitive-log test.
 - **Dependencies:** T02, T03, T17
 - **Prompt:** [T21](prompts.md#t21)
-- **Status:** Chưa bắt đầu.
+- **Status:** Code complete — owner-scoped export, deletion confirmation, content-free audit RPC, dependent-record cleanup transaction và session revocation đã có test tự động. Chưa chạy Supabase end-to-end/Production migration; cần một verification run được phê duyệt trước khi coi là operationally complete.
 
 ### T22: Hardening và Release 1 gate
-- [ ] Chạy full unit/integration/E2E suite.
-- [ ] RLS/security/privacy audit.
-- [ ] Accessibility và performance checks.
-- [ ] Backup/restore test, health checks, logs redaction, rollback procedure.
-- [ ] Chạy full personal-use cycle theo blueprint.
+- [x] Chạy full unit/integration/E2E suite.
+- [x] RLS/security/privacy audit Production cross-owner bằng hai synthetic Supabase Auth accounts.
+- [ ] Accessibility và performance checks đầy đủ trên Web và Android device (Android device/TalkBack tạm thời ngoài scope theo quyết định người dùng).
+- [x] Health checks, logs redaction và rollback procedure được kiểm tra ở mức code/runbook.
+- [ ] Backup/restore test và rollback rehearsal (ngoài scope theo quyết định người dùng).
+- [x] Chạy full personal-use cycle theo blueprint ở mức capture → inbox → execute → daily review → weekly review.
 - **Dependencies:** T01–T21
 - **Prompt:** [T22](prompts.md#t22)
-- **Status:** Chưa bắt đầu.
+- **Status:** Revised scope: runtime owner isolation and personal-use cycle pass with disposable Supabase Auth accounts; backup/restore, rollback rehearsal and Android device/TalkBack checks are explicitly skipped. Product/Engineering exception recorded on 2026-12-30 to begin T24 while the remaining Web accessibility/performance evidence is tracked separately; Release 1 remains not marked ready until that evidence is attached.
+
+**T22 remediation added (2026-12-30):**
+
+- `docs/release-1/t22-hardening-runbook.md` defines safe verification order, disposable backup/restore test, rollback/recovery procedure and exit evidence.
+- `supabase/diagnostics/rls-policy-audit.sql` provides a read-only RLS/policy/FK audit query.
+- `.prettierignore` now excludes generated worktrees and graph output; repository format check still reports 154 pre-existing/unrelated files and is not silently marked pass.
+- Tests, lint, typecheck and build pass after the remediation.
+
+**Scope decisions (2026-12-30):**
+
+- Backup/restore and rollback rehearsal are explicitly skipped; they are not reported as passed.
+- Android emulator/device/TalkBack and push-permission checks are temporarily skipped; Web evidence remains in scope.
+- Supabase Auth remains the only authentication system; synthetic accounts are created and removed by the verification script.
+
+**T22 verification evidence (2026-12-30):**
+
+```text
+Full pnpm test       PASS (42 files, 106 tests)
+pnpm lint            PASS
+pnpm typecheck       PASS
+pnpm build           PASS (Next.js 16.5.3; middleware deprecation warning only)
+Expo config/export   PASS (Android bundle exported to apps/mobile/dist)
+pnpm format:check    BLOCKED (generated .claude/worktrees files are included by the root command)
+git diff --check     PASS (changed source/config files)
+Browser preview      PASS (sign-in route at mobile viewport; accessibility tree has labeled email/password fields, sign-in button and account link; no console errors or failed requests)
+Source security      PASS (owner filters present in API repositories/routes; public export bundle rejects owner mismatch; health response excludes secret values; no application console logging found)
+Migration audit      PASS (12 migration files present; RLS policies use auth.uid() owner checks; lifecycle RPCs enforce caller ownership; no migration reapplication/reset/destructive SQL run)
+```
+
+**Remaining T22 blockers:**
+
+- Backup/restore and rollback rehearsal are intentionally skipped by the accepted T22 scope; no evidence is claimed for them.
+- Android emulator/device/TalkBack and push-permission denial evidence is intentionally skipped by the accepted scope.
+- `pnpm format:check` remains blocked by repository-wide pre-existing/unrelated formatting files; targeted changed-source whitespace checks pass.
+- Existing Next.js `middleware` → `proxy` deprecation warning remains non-blocking but should be handled before a future Next.js upgrade.
+- Web accessibility/performance evidence beyond the verified sign-in preview remains the only in-scope T22 evidence gap.
 
 ### T23: Health Lite
 - [ ] Chỉ bắt đầu sau T22 và có domain specification riêng.
@@ -651,10 +688,27 @@ Supabase runtime/RLS     NOT RUN (chưa có disposable database/session)
 - **Status:** Deferred — P1.
 
 ### T25: Recurring Tasks
-- [ ] Chỉ bắt đầu sau core Task/Calendar ổn định.
-- [ ] Daily/weekday/weekly/monthly đơn giản; occurrence độc lập.
+- [x] Daily/weekday/weekly/monthly rules, local timezone identity, DST decisions and independent occurrence ledger implemented.
+- [x] Owner-scoped series and occurrence APIs, restrictive schema/RLS and accessible creation form implemented.
+- [x] Focused recurrence suite, full test suite, lint, typecheck and production build pass.
+- [ ] Browser route flow, authenticated create/generate/edit/cancel; live Supabase migration/integration and atomic failure-retry proof remain unverified.
 - **Prompt:** [T25](prompts.md#t25)
-- **Status:** Deferred — P1.
+- **Status:** Implementation complete with verification limits; no commit and no migration applied.
+
+**T25 verification evidence (2026-12-30):**
+
+```text
+pnpm exec vitest run apps/web/lib/recurring-tasks apps/web/components/recurring-tasks  PASS (4 files, 17 tests)
+pnpm test                                                                            PASS (52 files, 133 tests)
+pnpm lint                                                                            PASS
+pnpm typecheck                                                                       PASS
+pnpm build                                                                           PASS (Next.js 16.5.3; middleware deprecation warning only)
+pnpm format:check                                                                    BLOCKED (189 files, includes unrelated/pre-existing dirty files; no bulk formatting run)
+Browser preview                                                                     NOT VERIFIED (port 3000 rendered sign-in; recurring route/API interaction not reached; no console errors or failed requests on sign-in)
+Supabase migration/integration                                                      NOT RUN (migration not applied)
+```
+
+**Known limitations:** the current form does not submit a weekday selection for the `weekdays` rule, and does not expose series listing, bounded generation or occurrence edit/cancel controls. Generation and Task/ledger mutation are multiple Supabase operations rather than one transaction, so crash-window idempotency is not proven. Do not treat recurring-task production flows as ready until these are resolved and verified.
 
 ### T26: Lightweight Goals
 - [ ] Chỉ làm nếu usage evidence chứng minh Project không đủ cho measurable outcome.

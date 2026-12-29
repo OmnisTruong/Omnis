@@ -1,5 +1,3 @@
--- create extension if not exists "uuid-ossp";
-
 create table public.profiles (
     id uuid primary key references auth.users (id) on delete cascade,
     display_name text,
@@ -17,7 +15,7 @@ create table public.profiles (
 );
 
 create table public.life_areas (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     owner_id uuid not null references public.profiles (id) on delete restrict,
     key text not null,
     name text not null,

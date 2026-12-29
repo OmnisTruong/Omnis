@@ -15,10 +15,12 @@ const navigationItems: NavigationItem[] = [
     { href: "/", icon: "today", label: "Tổng quan" },
     { href: "/inbox", icon: "inbox", label: "Inbox" },
     { href: "/tasks", icon: "check_box", label: "Việc" },
+    { href: "/recurring-tasks", icon: "repeat", label: "Lặp lại" },
     { href: "/projects", icon: "folder_open", label: "Dự án" },
     { href: "/calendar", icon: "calendar_month", label: "Lịch" },
     { href: "/knowledge", icon: "description", label: "Ghi chú" },
-    { href: "/reviews/daily", icon: "rate_review", label: "Đánh giá" }
+    { href: "/reviews/daily", icon: "rate_review", label: "Đánh giá" },
+    { href: "/finance", icon: "account_balance_wallet", label: "Tài chính" }
 ];
 
 const areaItems = [
@@ -41,11 +43,37 @@ export function AppShell({ children }: { children: ReactNode }) {
     const [captureTime, setCaptureTime] = useState("");
     const [captureStatus, setCaptureStatus] = useState("");
     const [isCaptureSubmitting, setIsCaptureSubmitting] = useState(false);
+    const [displayName, setDisplayName] = useState("Omnis user");
+    const [isSigningOut, setIsSigningOut] = useState(false);
     const dialogRef = useRef<HTMLDialogElement>(null);
 
     useEffect(() => {
         if (isQuickAddOpen) dialogRef.current?.focus();
     }, [isQuickAddOpen]);
+
+    useEffect(() => {
+        if (pathname === "/sign-in" || pathname === "/sign-up") return;
+
+        void fetch("/api/me")
+            .then(async (response) => {
+                if (!response.ok) return null;
+                const result = (await response.json()) as { data?: { display_name?: string | null } };
+                return result.data?.display_name ?? null;
+            })
+            .then((name) => {
+                if (name) setDisplayName(name);
+            })
+            .catch(() => undefined);
+    }, [pathname]);
+
+    async function signOut() {
+        setIsSigningOut(true);
+        try {
+            await fetch("/api/auth/sign-out", { method: "POST" });
+        } finally {
+            window.location.assign("/sign-in");
+        }
+    }
 
     async function submitCapture(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -164,14 +192,20 @@ export function AppShell({ children }: { children: ReactNode }) {
                         <span className="material-symbols-outlined">person</span>
                     </span>
                     <div className="app-user">
-                        <strong>Minh Anh</strong>
+                        <strong>{displayName}</strong>
                         <span>Chủ sở hữu</span>
                     </div>
-                    <Link aria-label="Đăng xuất" className="app-icon-button" href="/sign-in">
+                    <button
+                        aria-label="Đăng xuất"
+                        className="app-icon-button"
+                        disabled={isSigningOut}
+                        onClick={() => void signOut()}
+                        type="button"
+                    >
                         <span aria-hidden="true" className="material-symbols-outlined">
                             logout
                         </span>
-                    </Link>
+                    </button>
                 </div>
             </aside>
             <div className="app-main-column">

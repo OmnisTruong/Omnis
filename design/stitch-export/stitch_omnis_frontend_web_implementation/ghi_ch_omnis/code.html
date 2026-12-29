@@ -1,0 +1,516 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghi chú — Omnis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage': '#27272A',
+        'sage-soft': '#F4F4F5',
+        'amber-soft': '#FFFBEB',
+        'on-amber-soft': '#92400E',
+        'omnis-canvas': '#F8FAFC',
+        'omnis-surface': '#FFFFFF',
+        'omnis-ink': '#0F172A',
+        'omnis-muted': '#475569',
+        'omnis-line': '#E2E8F0',
+        'omnis-danger': '#DC2626',
+        'area-work': '#EFF6FF',
+        'on-area-work': '#1D4ED8',
+        'area-finance': '#ECFDF5',
+        'on-area-finance': '#047857',
+        'area-health': '#FEF2F2',
+        'on-area-health': '#B91C1C',
+        'area-learning': '#F5F3FF',
+        'on-area-learning': '#6D28D9',
+        'area-family': '#FDF2F8',
+        'on-area-family': '#BE185D',
+        'area-home': '#FFFBEB',
+        'on-area-home': '#B45309',
+        'area-personal': '#F0FDFA',
+        'on-area-personal': '#0F766E',
+        'light-primary': '#18181B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4F4F5',
+        'light-on-primary-container': '#18181B',
+        'light-secondary': '#52525B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4F4F5',
+        'light-on-secondary-container': '#27272A',
+        'light-success': '#059669',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#ECFDF5',
+        'light-on-success-container': '#065F46',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+        'light-warning-container': '#FFFBEB',
+        'light-on-warning-container': '#92400E',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#E2E8F0',
+        'light-outline-variant': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      boxShadow: {
+        'elevated': '0 12px 32px -4px rgba(15, 23, 42, 0.10), 0 4px 12px -2px rgba(15, 23, 42, 0.05)',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '200ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../overview/Overview.html" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-md">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary text-light-on-primary">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" stroke-opacity="0.35"></circle>
+            <path d="M12 3.5A8.5 8.5 0 0 1 20.5 12"></path>
+            <path d="M12 20.5A8.5 8.5 0 0 1 3.5 12"></path>
+            <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
+        <div class="flex items-center gap-2">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Omnis</span>
+          <span data-design-text-token="mono-sm" class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-light-surface-container border border-light-outline font-mono text-mono-sm text-light-on-surface-variant">v3.0</span>
+        </div>
+      </a>
+
+      <form action="../search/Search.html" method="get" class="hidden md:flex flex-1 max-w-md">
+        <label class="w-full relative flex items-center">
+          <span class="sr-only">Tìm kiếm ghi chú</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+          <input type="search" name="q" placeholder="Tìm trong ghi chú cá nhân…" class="w-full min-h-10 pl-9 pr-14 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <kbd class="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded bg-light-surface border border-light-outline font-mono text-mono-sm text-light-on-surface-variant absolute right-2.5 pointer-events-none">⌘K</kbd>
+        </label>
+      </form>
+
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-sage">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Thêm nhanh</span>
+      </button>
+    </header>
+
+    <div class="flex-1 flex">
+      <!-- Desktop Sidebar -->
+      <aside class="hidden md:flex flex-col justify-between w-60 shrink-0 bg-light-surface border-r border-light-outline p-gutter-md">
+        <nav aria-label="Điều hướng chính">
+          <p class="px-3 pb-2 text-label-md font-medium text-light-on-surface-variant">Điều hướng</p>
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-1">
+            <li><a href="../overview/Overview.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">today</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Tổng quan</span></a></li>
+            <li><a href="../inbox/Inbox.html" class="flex items-center justify-between gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Inbox</span></span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">28</span></a></li>
+            <li><a href="../tasks/Tasks.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Việc</span></a></li>
+            <li><a href="../projects/Projects.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Dự án</span></a></li>
+            <li><a href="../calendar/Calendar.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Lịch</span></a></li>
+            <li><a href="../knowledge/Knowledge.html" aria-current="page" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md rounded-md bg-light-primary-container text-light-on-primary-container font-medium border border-light-outline"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">description</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Ghi chú</span></a></li>
+            <li><a href="../areas/Areas.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Khu vực</span></a></li>
+            <li><a href="../settings/Settings.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Cài đặt</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="pt-gutter-md border-t border-light-outline flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="images/image_1.png" alt="Minh Anh" class="w-9 h-9 rounded-full object-cover border border-light-outline shrink-0">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Minh Anh</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Chủ sở hữu</span>
+            </div>
+          </div>
+          <a href="../login/Login.html" aria-label="Đăng xuất" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 px-gutter-md md:px-gutter-lg py-gutter-lg pb-24 md:pb-gutter-xl">
+        <div class="max-w-[1180px] mx-auto flex flex-col gap-gutter-md">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Ghi chú &amp; Kiến thức</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Lưu trữ tài liệu tham chiếu, quyết định quan trọng và nhật ký học tập.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <div role="tablist" aria-label="Chế độ xem ghi chú" class="inline-flex items-center p-1 rounded-md bg-light-surface border border-light-outline gap-1">
+                <button type="button" role="tab" aria-selected="true" data-view="split" class="note-view-tab inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">vertical_split</span>
+                  <span>Chia đôi</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-view="grid" class="note-view-tab inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-md text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+                  <span>Lưới thẻ</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-view="list" class="note-view-tab inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-md text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_list</span>
+                  <span>Danh sách</span>
+                </button>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-lg shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">note_add</span>
+                <span data-design-text-token="label-lg">Tạo ghi chú</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Split View (Default) -->
+          <div id="note-view-split" role="tabpanel" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md">
+            <ul class="bg-light-surface border border-light-outline rounded-lg divide-y divide-light-outline">
+              <li class="p-4 bg-light-primary-container">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Danh sách chứng từ quyết toán thuế 2026</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tài chính · Cập nhật 22/12</span>
+                </div>
+              </li>
+              <li class="p-4 hover:bg-light-surface-container-low">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Ghi chép cuộc họp định hướng Q1 Roadmap</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Công việc · Cập nhật 20/12</span>
+                </div>
+              </li>
+              <li class="p-4 hover:bg-light-surface-container-low">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Tóm tắt chương 4: Designing Data-Intensive Applications</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Học tập · Cập nhật 18/12</span>
+                </div>
+              </li>
+            </ul>
+
+            <article class="lg:col-span-2 bg-light-surface border border-light-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="pb-gutter-sm border-b border-light-outline flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Tài chính · Dự án Quyết toán thuế 2026</span>
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Danh sách chứng từ quyết toán thuế 2026</h2>
+                </div>
+                <button type="button" class="min-h-10 px-3 py-1.5 rounded-md border border-light-outline text-light-on-surface font-label text-label-md">Chỉnh sửa</button>
+              </header>
+              <div class="flex flex-col gap-3 max-w-prose">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">1. Chứng từ khấu trừ thuế thu nhập cá nhân của từng nguồn thu nhập trong năm.</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">2. Sao kê hóa đơn đóng bảo hiểm y tế tự nguyện và các khoản giảm trừ gia cảnh.</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">3. Bảng tổng hợp doanh thu quý IV gửi kế toán kiểm tra trước 17:00 ngày 23/12.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Grid View -->
+          <div id="note-view-grid" role="tabpanel" class="hidden grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            <article class="bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-2">
+                <span class="self-start inline-flex items-center px-2 py-0.5 rounded bg-area-finance text-on-area-finance font-label text-label-md">Tài chính</span>
+                <h2 class="font-headline text-title-md text-light-on-surface">Danh sách chứng từ quyết toán thuế 2026</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Chứng từ khấu trừ TNCN, sao kê BHYT tự nguyện và bảng tổng hợp doanh thu quý IV.</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Cập nhật 22/12</span>
+            </article>
+            <article class="bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-2">
+                <span class="self-start inline-flex items-center px-2 py-0.5 rounded bg-area-work text-on-area-work font-label text-label-md">Công việc</span>
+                <h2 class="font-headline text-title-md text-light-on-surface">Ghi chép cuộc họp định hướng Q1 Roadmap</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Chốt các mốc bàn giao sản phẩm trọng tâm và phân công nhân sự quý I.</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Cập nhật 20/12</span>
+            </article>
+            <article class="bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-2">
+                <span class="self-start inline-flex items-center px-2 py-0.5 rounded bg-area-learning text-on-area-learning font-label text-label-md">Học tập</span>
+                <h2 class="font-headline text-title-md text-light-on-surface">Tóm tắt chương 4: Designing Data-Intensive Applications</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Ghi chú về Encoding, Schema Evolution và khả năng tương thích ngược trong hệ thống phân tán.</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Cập nhật 18/12</span>
+            </article>
+          </div>
+
+          <!-- List View -->
+          <ul id="note-view-list" role="tabpanel" class="hidden divide-y divide-light-outline bg-light-surface border border-light-outline rounded-lg">
+            <li class="px-4 py-3.5 flex items-center justify-between gap-4 hover:bg-light-surface-container-low">
+              <div class="flex flex-col gap-1 min-w-0">
+                <span class="font-label text-label-lg text-light-on-surface">Danh sách chứng từ quyết toán thuế 2026</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Dự án Quyết toán thuế 2026 · Cập nhật 22/12</span>
+              </div>
+              <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-finance text-on-area-finance font-label text-label-md shrink-0">Tài chính</span>
+            </li>
+            <li class="px-4 py-3.5 flex items-center justify-between gap-4 hover:bg-light-surface-container-low">
+              <div class="flex flex-col gap-1 min-w-0">
+                <span class="font-label text-label-lg text-light-on-surface">Ghi chép cuộc họp định hướng Q1 Roadmap</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Dự án Q1 Roadmap · Cập nhật 20/12</span>
+              </div>
+              <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-work text-on-area-work font-label text-label-md shrink-0">Công việc</span>
+            </li>
+            <li class="px-4 py-3.5 flex items-center justify-between gap-4 hover:bg-light-surface-container-low">
+              <div class="flex flex-col gap-1 min-w-0">
+                <span class="font-label text-label-lg text-light-on-surface">Tóm tắt chương 4: Designing Data-Intensive Applications</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Ghi chú học tập · Cập nhật 18/12</span>
+              </div>
+              <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-learning text-on-area-learning font-label text-label-md shrink-0">Học tập</span>
+            </li>
+          </ul>
+
+          <!-- Pagination Footer -->
+          <footer id="note-pagination" aria-label="Phân trang danh sách ghi chú" class="bg-light-surface border border-light-outline rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <span id="note-page-info" class="font-body text-body-sm text-light-on-surface-variant">Hiển thị <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">1–9</span> trong <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">18</span> ghi chú</span>
+            <div class="flex items-center gap-1.5">
+              <button id="note-prev-btn" type="button" disabled class="min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md opacity-50">Trước</button>
+              <button type="button" data-page="1" aria-current="page" class="note-page-btn min-h-9 min-w-[36px] px-2.5 py-1 rounded-md bg-light-primary text-light-on-primary font-mono text-mono-sm">1</button>
+              <button type="button" data-page="2" class="note-page-btn min-h-9 min-w-[36px] px-2.5 py-1 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-mono text-mono-sm">2</button>
+              <button id="note-next-btn" type="button" class="min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-md">Sau</button>
+            </div>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Điều hướng di động" class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-light-surface border-t border-light-outline px-2 py-1.5 flex items-center justify-around">
+      <a href="../overview/Overview.html" class="flex flex-col items-center justify-center min-w-[64px] min-h-11 rounded text-light-on-surface-variant"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">today</span><span data-design-text-token="label-md" class="font-label text-label-md">Tổng quan</span></a>
+      <a href="../inbox/Inbox.html" class="flex flex-col items-center justify-center min-w-[64px] min-h-11 rounded text-light-on-surface-variant"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">inbox</span><span data-design-text-token="label-md" class="font-label text-label-md">Inbox</span></a>
+      <a href="../tasks/Tasks.html" class="flex flex-col items-center justify-center min-w-[64px] min-h-11 rounded text-light-on-surface-variant"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_box</span><span data-design-text-token="label-md" class="font-label text-label-md">Việc</span></a>
+      <a href="../knowledge/Knowledge.html" aria-current="page" class="flex flex-col items-center justify-center min-w-[64px] min-h-11 rounded text-light-primary"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">description</span><span data-design-text-token="label-md" class="font-label text-label-md">Ghi chú</span></a>
+    </nav>
+  </div>
+  <script data-stitch-original-script="0745ff3e2ddaa82c===../../images/knowledge_notes.jpg|||14efb252e0d31d22===../../images/project_workspace.jpg|||9b88bf06352de98c===../../images/course_postgres.jpg|||80a7eb211e083a88===../../images/trip_tet.jpg|||7a116a9ce0750578===../../images/home_living.jpg|||8b7c346ce88c533f===../../images/trip_bavi.jpg|||3ffb551c5a73cb3c===../../images/course_ts.jpg|||9b88bf06352de98c===../../images/course_postgres.jpg|||9098dfd211a9d0a5===../../images/course_design.jpg|||8155fc2b48aaa5f7===../../images/course_english.jpg">
+    (function () {
+      const AREAS = {
+        work: { label: 'Công việc', cls: 'bg-area-work text-on-area-work' },
+        learning: { label: 'Học tập', cls: 'bg-area-learning text-on-area-learning' },
+        health: { label: 'Sức khỏe', cls: 'bg-area-health text-on-area-health' },
+        finance: { label: 'Tài chính', cls: 'bg-area-finance text-on-area-finance' },
+        family: { label: 'Mối quan hệ', cls: 'bg-area-family text-on-area-family' },
+        home: { label: 'Nhà cửa', cls: 'bg-area-home text-on-area-home' },
+        personal: { label: 'Giải trí & trải nghiệm', cls: 'bg-area-personal text-on-area-personal' }
+      };
+
+      const NOTES = [
+        { title: 'Danh sách chứng từ quyết toán thuế 2026', area: 'finance', sub: 'Dự án Quyết toán thuế 2026', updated: 'Cập nhật 22/12', image: 'https://lh3.googleusercontent.com/aida/ALJJyrCgVqju_gAQXJLD_MtZtfOrH4hHhBW5SPKyoPveWaZRnnjinM4Sr-0C2OQ8WMtraD5PyZeiRMxz3W8u5FXkiYQbtTas5WEzC4VZCx0c03Pzob099CV0b5WDsb51tytXnGK1lp-KFpproivBgGjoai2OS7Fu5mo08fDg2EItQgjH-cRuP8baP-xDNUJcshnHbBqK9bgo65VqALBGuhuGrkwy5sA5e5JqRXI1o6Gne628E9cgSCQcifc6', alt: 'Sổ tay và chứng từ thuế', summary: 'Chứng từ khấu trừ TNCN, sao kê BHYT tự nguyện và bảng tổng hợp doanh thu quý IV.', body: ['1. Chứng từ khấu trừ thuế thu nhập cá nhân của từng nguồn thu nhập trong năm.', '2. Sao kê hóa đơn đóng bảo hiểm y tế tự nguyện và các khoản giảm trừ gia cảnh.', '3. Bảng tổng hợp doanh thu quý IV gửi kế toán kiểm tra trước 17:00 ngày 23/12.'] },
+        { title: 'Ghi chép cuộc họp định hướng Q1 Roadmap', area: 'work', sub: 'Dự án Q1 Roadmap', updated: 'Cập nhật 20/12', image: 'https://lh3.googleusercontent.com/aida/ALJJyrCjwIKXkRk2IT0CYbncmneZXoNQnCq90RcoW3JSdKCzrQb0BkcBybYUu37cciEGQ_lOMosf1Tkl_-B1tdSw-aat4zjcHBBLC4UKJtw2yuj6hoUQOQIK0jAGvgNOO3ie3nExKwyVnz315t7veNBrPNi38dGBJ4xdhKOFCQg7u8i95AAWpObqTijmKmpgn0cZ4HwJ1sqlU3gFBW4-FBRwMKftmUL1XTiV8CUxFImUgKxszlyOklETYHkYsOth', alt: 'Không gian làm việc Q1', summary: 'Chốt các mốc bàn giao sản phẩm trọng tâm và phân công nhân sự quý I.', body: ['Ưu tiên ổn định luồng Daily Loop và giảm độ trễ đồng bộ lịch Google Calendar.', 'Mỗi sprint 2 tuần có buổi demo trực tiếp với nhóm người dùng thử nghiệm.'] },
+        { title: 'Tóm tắt chương 4: Designing Data-Intensive Applications', area: 'learning', sub: 'Ghi chú học tập', updated: 'Cập nhật 18/12', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBm4BJsEl9d-WnGDDFhCgcPzN2nP-1Jul35S0YkDReqL6VALABkcvssiw-MB3zK4nGlTVmYL7wxHGX5yVFQjWwPWFTbHkJvRHWx8Vq1c6Q_Z0LkB9SXEPCbZ7UZJ8zAwhUIrMpdLnnZmAMzwg-OLfVw1jMg_EjD-Jst62kfNEfyCF-ZIwUBYpxdv2emZAETtIefVcPm3dgOsPI51zV4qJoWMo8X2nFrW52p9xVQXJGkOWgwVDohlIK03Q', alt: 'Mô hình kiến trúc dữ liệu', summary: 'Ghi chú về Encoding, Schema Evolution và khả năng tương thích ngược trong hệ thống phân tán.', body: ['Protobuf và Avro giúp tách biệt schema với dữ liệu nhị phân, tối ưu băng thông.', 'Luôn đảm bảo backward và forward compatibility khi thêm trường dữ liệu mới.'] },
+        { title: 'Phác đồ tập luyện Half Marathon 8 tuần', area: 'health', sub: 'Dự án Half Marathon 21km', updated: 'Cập nhật 18/12', summary: 'Phân bổ buổi chạy nhẹ (Zone 2), chạy biến tốc và phục hồi cơ bắp.', body: ['Thứ 3 & Thứ 5: Chạy 6–8km nhịp tim Zone 2.', 'Cuối tuần: Long run tăng dần từ 12km lên 18km, bổ sung điện giải đầy đủ.'] },
+        { title: 'Danh sách quà Tết và lịch thăm hỏi hai bên gia đình', area: 'family', sub: 'Khu vực Mối quan hệ', updated: 'Cập nhật 17/12', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBC_qMwInLesdN-UmbXjbkXoBMW-a4UrSr6dhZrKrjPJMSSpX3ZyxPmyKpJMlxELqFn_hbsTCqv-3SSY9KJb_HFO05RdlIdusD1e0PjE-QHGD1maLXJVCTYSrVLNkP7eYvqe3sw5ny0-QoK_6nmJz2tOU6048takTlSBJbq5BVQcN_ce43up8-uEWS6JXYt4CG1WrmibA7w-pFBMiF4_NI-60kyap4_Gcnzb0Pmup7Lfas', alt: 'Hành trình về quê dịp Tết', summary: 'Ghi chú sở thích trà, bánh và lịch trình di chuyển dịp giáp Tết.', body: ['Nhà nội: Trà Ô Long cao cấp và hộp hạt dinh dưỡng.', 'Nhà ngoại: Giỏ trái cây nhập khẩu và kiểm tra lại lịch bảo dưỡng xe trước khi về quê.'] },
+        { title: 'Thông số bảo trì thiết bị gia dụng trong nhà', area: 'home', sub: 'Khu vực Nhà cửa', updated: 'Cập nhật 16/12', image: 'https://lh3.googleusercontent.com/aida/ALJJyrDF1sashyoUpPL9boAUyr3G5I5I82K8xYkxxff-Dn6Tsb51RdobssyD87Zty7BPWfl9H3YY4X8i5CeKemwCtQqrYC5aw2jLW4OGs98AB_0ZtxQfFz2HvXG7Fu0-VzwQ8C54bo4pNidDcoX75_MPkd1nUbW4oiWQZvERSqNgf69YWm_qlk8e3NbCrIx6x_cEtL3Klgy-zXAeEUqlUfqxhvTg3Ze6a4IllK85FczIC1UWufK08lo', alt: 'Không gian phòng khách', summary: 'Mã lõi lọc nước RO, ngày thay pin khóa cửa và lịch vệ sinh điều hòa.', body: ['Máy lọc nước: Lõi số 1–3 thay mỗi 6 tháng; màng RO thay sau 24 tháng.', 'Điều hòa phòng ngủ & phòng khách: Vệ sinh lưới lọc 3 tháng/lần.'] },
+        { title: 'Checklist đồ dùng trekking Tà Xùa 3 ngày 2 đêm', area: 'personal', sub: 'Dự án Trekking Tà Xùa', updated: 'Cập nhật 15/12', image: 'https://lh3.googleusercontent.com/aida/ALJJyrD-EqWoyK_3iEWil2FW3w4s7r8jGohY0vs4k9S2_bHGG9x0JzaatOFM0aPeUCM-5FuL1vbzjDmqyXstBoxIFU2NicldIvJaQhPm4RF9eqYtusAm9xskgODukGjHxmadMZBSXd49Shm3xiW2WZCLODYw7FLDYZYb34KqoZIelvdGof3YF3ns2cDvbj5ImUvINX4hUuEMhJvpxQ3QBemjS_if-9AaJvttZg0tKN9C8eZHrcrv', alt: 'Rừng thông sương sớm', summary: 'Áo giữ nhiệt, giày bám địa hình, gậy leo núi và bộ sơ cứu cá nhân.', body: ['Ưu tiên balo 30L có đai trợ lực và áo mưa bộ chống gió lạnh.', 'Mang theo bình giữ nhiệt 750ml và gói năng lượng nhanh.'] },
+        { title: 'Nguyên tắc phân bổ danh mục ETF dài hạn', area: 'finance', sub: 'Khu vực Tài chính', updated: 'Cập nhật 14/12', summary: 'Tỷ trọng cổ phiếu tăng trưởng, trái phiếu và quỹ dự phòng thanh khoản.', body: ['Duy trì quỹ dự phòng 6 tháng chi phí sinh hoạt trước khi tăng tỷ trọng đầu tư.', 'Tái cân bằng danh mục mỗi 6 tháng nếu lệch quá 5% mục tiêu.'] },
+        { title: 'Checklist Review Pull Request cho team Frontend', area: 'work', sub: 'Khu vực Công việc', updated: 'Cập nhật 13/12', image: 'https://lh3.googleusercontent.com/aida/ALJJyrDNagnq8EdpATmizRsWJc2YxGkcoMf3eEefGQVgZKOge6G8opZJaXmXjE5UpS2xYGQOsD5ucwBdN5K_dmYu2P1cVOiuOP8g-fZ7m3w6Dq79YCEH-wjXik3O3vwANt63TnDBXgJPyyjIIkxq8Iz_lQrqh9fu_Z653VogdY_oIFiJzrdkcFWLpd9clGyLOm-hQtHOvuVk5lc2my8wdYp1Iew5MJ-2-zT-tFmSnkRaadXoMgZS', alt: 'Lập trình Frontend', summary: 'Tiêu chí kiểm tra hiệu năng render, khả năng tiếp cận (a11y) và xử lý lỗi mạng.', body: ['Đảm bảo mọi nút bấm và form đều có nhãn aria-label hoặc label liên kết rõ ràng.', 'Không để rò rỉ listener hoặc interval khi unmount component.'] },
+        // Page 2 (items 10-18)
+        { title: 'Ghi chú bài giảng PostgreSQL Indexing & Query Plan', area: 'learning', sub: 'Khu vực Học tập', updated: 'Cập nhật 12/12', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBm4BJsEl9d-WnGDDFhCgcPzN2nP-1Jul35S0YkDReqL6VALABkcvssiw-MB3zK4nGlTVmYL7wxHGX5yVFQjWwPWFTbHkJvRHWx8Vq1c6Q_Z0LkB9SXEPCbZ7UZJ8zAwhUIrMpdLnnZmAMzwg-OLfVw1jMg_EjD-Jst62kfNEfyCF-ZIwUBYpxdv2emZAETtIefVcPm3dgOsPI51zV4qJoWMo8X2nFrW52p9xVQXJGkOWgwVDohlIK03Q', alt: 'PostgreSQL Indexing', summary: 'So sánh B-Tree, GIN, Partial Index và cách đọc EXPLAIN ANALYZE.', body: ['Partial index giúp giảm kích thước chỉ mục đáng kể cho bảng có cột status.', 'Luôn kiểm tra Sequential Scan trên bảng lớn hơn 100.000 dòng.'] },
+        { title: 'Thực đơn bữa sáng giàu đạm ít đường', area: 'health', sub: 'Khu vực Sức khỏe', updated: 'Cập nhật 11/12', summary: '5 công thức chuẩn bị trong 10 phút với trứng, yến mạch và sữa chua Hy Lạp.', body: ['Thứ 2/4/6: Yến mạch ngâm qua đêm với hạt chia và việt quất.', 'Thứ 3/5/7: Trứng áp chảo, bơ tươi và bánh mì nguyên cám.'] },
+        { title: 'Ý tưởng tổ chức tiệc kỷ niệm ngày cưới bố mẹ', area: 'family', sub: 'Dự án Kỷ niệm bố mẹ', updated: 'Cập nhật 10/12', summary: 'Chọn nhà hàng yên tĩnh, chuẩn bị album ảnh gia đình và lời chúc.', body: ['Đặt phòng riêng 8 người cho buổi tối thứ Bảy.', 'In ảnh gia đình khổ nhỏ để mọi người ký tên lưu niệm.'] },
+        { title: 'Bảng theo dõi chỉ số điện nước hàng tháng', area: 'home', sub: 'Khu vực Nhà cửa', updated: 'Cập nhật 09/12', summary: 'So sánh mức tiêu thụ kWh điện và m3 nước qua các mùa.', body: ['Tháng 11 giảm 12% lượng điện nhờ tắt chế độ chờ các thiết bị văn phòng tại nhà.'] },
+        { title: 'Danh sách phim tài liệu và sách nên xem dịp cuối năm', area: 'personal', sub: 'Khu vực Giải trí & trải nghiệm', updated: 'Cập nhật 08/12', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBxzuUKLPU4atNPoeP0MB9NtY6sMUldNQ6fOqWZYV_m0tpPgMZHdaElSKE5VBCNKe2o1KuAziovhEklbSOWNuBipyZrzunMFtlTo-5CCH7W60H7zZ70hmFKG9JHT5wkDIaFtjY7YKJVLSCePh8_aRPvyC9iD5vEHatMqXpothcg90VkaQRzQTfMwxctwClUZ_LupUPv1W9RISJ4l-_mrTV1AnpXfs_vT6kAC6MDhu6UqFdHaegQ', alt: 'Sách và thẻ thiết kế', summary: 'Tổng hợp 6 bộ phim và 4 cuốn sách về thiết kế, lịch sử và thiên nhiên.', body: ['Sách ưu tiên: Rừng Na Uy, Designing Everyday Things, Atomic Habits.'] },
+        { title: 'Kịch bản xử lý sự cố Production & Rollback', area: 'work', sub: 'Khu vực Công việc', updated: 'Cập nhật 07/12', summary: 'Quy trình 4 bước phát hiện, cô lập lỗi, thông báo và khắc phục.', body: ['Bước 1: Kiểm tra log lỗi và tỷ lệ HTTP 5xx trên dashboard giám sát.', 'Bước 2: Rollback phiên bản nếu ảnh hưởng vượt quá 5% lưu lượng.'] },
+        { title: 'Tổng hợp từ vựng tiếng Anh chủ đề Tài chính doanh nghiệp', area: 'learning', sub: 'Khu vực Học tập', updated: 'Cập nhật 06/12', image: 'https://lh3.googleusercontent.com/aida/ALJJyrD-EixvUbO_FqZHthTnDCiUBPDS6XeJFCxEsssh30sv4wBGIKJ1OyCmjhKlLNA0bmDRm-4qsMJjjWtngqRP1oP7spnMd6Pr6D_jG1PHAzxZriJW2r76XixJqavXCU06u1Kx6g5EOT9d1whqupmmRbag6BWCxjAO1R0T-ONxOeSWuS7wDDY1U-bWr8C9EdnEI8U-LtHprBw-NQLKfdWNdfFkBHJN0pD-KTj4-kIu4ql9Dm-9M2ZByDlf', alt: 'Sổ tay tiếng Anh', summary: '40 thuật ngữ về dòng tiền, khấu hao, biên lợi nhuận và định giá.', body: ['EBITDA, Working Capital, Gross Margin, Cash Conversion Cycle.'] },
+        { title: 'Hồ sơ bảo hiểm sức khỏe & danh sách bệnh viện bảo lãnh', area: 'finance', sub: 'Khu vực Tài chính', updated: 'Cập nhật 05/12', summary: 'Số thẻ bảo hiểm, hạn mức nội trú và đầu mối liên hệ bồi thường.', body: ['Lưu bản scan hợp đồng và giữ hóa đơn đỏ bản gốc khi khám ngoại trú.'] },
+        { title: 'Lịch sử tiêm chủng và chỉ số khám tổng quát 2026', area: 'health', sub: 'Khu vực Sức khỏe', updated: 'Cập nhật 04/12', summary: 'Ghi nhận các chỉ số đường huyết, mỡ máu và lịch nhắc tiêm cúm.', body: ['Các chỉ số sinh hóa đều trong ngưỡng an toàn; cần duy trì ngủ đủ 7 giờ/ngày.'] }
+      ];
+
+      const PAGE_SIZE = 9;
+      let currentPage = 1;
+      let selectedIdx = 0;
+      const totalPages = Math.ceil(NOTES.length / PAGE_SIZE);
+
+      const splitEl = document.getElementById('note-view-split');
+      const splitList = splitEl.querySelector('ul');
+      const splitArticle = splitEl.querySelector('article');
+      const gridEl = document.getElementById('note-view-grid');
+      const listEl = document.getElementById('note-view-list');
+      const pageInfo = document.getElementById('note-page-info');
+      const prevBtn = document.getElementById('note-prev-btn');
+      const nextBtn = document.getElementById('note-next-btn');
+      const pageBtns = document.querySelectorAll('.note-page-btn');
+
+      function renderDetail(idx) {
+        selectedIdx = idx;
+        const n = NOTES[idx] || NOTES[0];
+        const a = AREAS[n.area];
+        splitArticle.innerHTML =
+          '<header class="pb-gutter-sm border-b border-light-outline flex items-start justify-between gap-3">' +
+            '<div class="flex flex-col gap-1">' +
+              '<span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">' + a.label + ' · ' + n.sub + '</span>' +
+              '<h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">' + n.title + '</h2>' +
+            '</div>' +
+            '<button type="button" class="min-h-10 px-3 py-1.5 rounded-md border border-light-outline text-light-on-surface font-label text-label-md">Chỉnh sửa</button>' +
+          '</header>' +
+          '<div class="flex flex-col gap-3 max-w-prose">' +
+            n.body.map(function (p) { return '<p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">' + p + '</p>'; }).join('') +
+          '</div>';
+      }
+
+      function renderPage(page) {
+        currentPage = Math.max(1, Math.min(totalPages, page));
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const slice = NOTES.slice(start, start + PAGE_SIZE);
+        const end = start + slice.length;
+        if (selectedIdx < start || selectedIdx >= end) selectedIdx = start;
+
+        splitList.innerHTML = slice.map(function (n, i) {
+          const globalIdx = start + i;
+          const a = AREAS[n.area];
+          const isActive = globalIdx === selectedIdx;
+          return '<li data-idx="' + globalIdx + '" class="note-split-item p-4 cursor-pointer ' + (isActive ? 'bg-light-primary-container' : 'hover:bg-light-surface-container-low') + '">' +
+            '<div class="flex flex-col gap-1">' +
+              '<span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">' + n.title + '</span>' +
+              '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">' + a.label + ' · ' + n.updated + '</span>' +
+            '</div>' +
+          '</li>';
+        }).join('');
+
+        renderDetail(selectedIdx);
+
+        gridEl.innerHTML = slice.map(function (n) {
+          const a = AREAS[n.area];
+          const cover = n.image
+            ? '<img src="' + n.image + '" alt="' + (n.alt || n.title) + '" class="w-full h-32 object-cover border-b border-light-outline">'
+            : '';
+          return '<article class="bg-light-surface border border-light-outline rounded-lg overflow-hidden flex flex-col justify-between">' +
+            cover +
+            '<div class="p-gutter-md flex-1 flex flex-col justify-between gap-3">' +
+              '<div class="flex flex-col gap-2">' +
+                '<span class="self-start inline-flex items-center px-2 py-0.5 rounded ' + a.cls + ' font-label text-label-md">' + a.label + '</span>' +
+                '<h2 class="font-headline text-title-md text-light-on-surface">' + n.title + '</h2>' +
+                '<p class="font-body text-body-sm text-light-on-surface-variant">' + n.summary + '</p>' +
+              '</div>' +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + n.updated + '</span>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        listEl.innerHTML = slice.map(function (n) {
+          const a = AREAS[n.area];
+          return '<li class="px-4 py-3.5 flex items-center justify-between gap-4 hover:bg-light-surface-container-low">' +
+            '<div class="flex flex-col gap-1 min-w-0">' +
+              '<span class="font-label text-label-lg text-light-on-surface">' + n.title + '</span>' +
+              '<span class="font-body text-body-sm text-light-on-surface-variant">' + n.sub + ' · ' + n.updated + '</span>' +
+            '</div>' +
+            '<span class="inline-flex items-center px-2 py-0.5 rounded ' + a.cls + ' font-label text-label-md shrink-0">' + a.label + '</span>' +
+          '</li>';
+        }).join('');
+
+        pageInfo.innerHTML = 'Hiển thị <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">' + (start + 1) + '–' + end + '</span> trong <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">' + NOTES.length + '</span> ghi chú';
+        prevBtn.disabled = currentPage === 1;
+        prevBtn.className = currentPage === 1
+          ? 'min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md opacity-50'
+          : 'min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-md';
+        nextBtn.disabled = currentPage === totalPages;
+        nextBtn.className = currentPage === totalPages
+          ? 'min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md opacity-50'
+          : 'min-h-9 px-3 py-1 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-md';
+
+        pageBtns.forEach(function (b) {
+          const p = Number(b.dataset.page);
+          const active = p === currentPage;
+          b.setAttribute('aria-current', active ? 'page' : 'false');
+          b.className = active
+            ? 'note-page-btn min-h-9 min-w-[36px] px-2.5 py-1 rounded-md bg-light-primary text-light-on-primary font-mono text-mono-sm'
+            : 'note-page-btn min-h-9 min-w-[36px] px-2.5 py-1 rounded-md border border-light-outline bg-light-surface text-light-on-surface hover:bg-light-surface-container font-mono text-mono-sm';
+        });
+      }
+
+      renderPage(1);
+
+      splitList.addEventListener('click', function (e) {
+        const li = e.target.closest('.note-split-item');
+        if (!li) return;
+        selectedIdx = Number(li.dataset.idx);
+        renderPage(currentPage);
+      });
+
+      pageBtns.forEach(function (b) { b.addEventListener('click', function () { renderPage(Number(b.dataset.page)); }); });
+      prevBtn.addEventListener('click', function () { renderPage(currentPage - 1); });
+      nextBtn.addEventListener('click', function () { renderPage(currentPage + 1); });
+
+      const tabs = document.querySelectorAll('.note-view-tab');
+      const views = {
+        split: splitEl,
+        grid: gridEl,
+        list: listEl
+      };
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.dataset.view;
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'note-view-tab inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md'
+              : 'note-view-tab inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-md text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md';
+          });
+          Object.keys(views).forEach(function (k) {
+            if (views[k]) views[k].classList.toggle('hidden', k !== target);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -2,14 +2,17 @@
 
 import { useEffect, useState } from "react";
 
+import { TaskDetailDialog } from "../../components/tasks/task-detail-dialog";
 import { Button } from "../../components/ui/button";
 import { EmptyState, ErrorState, LoadingState } from "../../components/ui/states";
 
 const PAGE_SIZE = 20;
 
 type Task = {
+    description?: string | null;
     due_at: string | null;
     id: string;
+    life_area_id?: string | null;
     priority: "low" | "normal" | "high";
     scheduled_at: string | null;
     status: string;
@@ -31,6 +34,7 @@ export default function TasksPage() {
     const [isLoading, setIsLoading] = useState(true);
     const [errorMessage, setErrorMessage] = useState("");
     const [successMessage, setSuccessMessage] = useState("");
+    const [selectedTask, setSelectedTask] = useState<Task | null>(null);
 
     async function loadTasks() {
         setIsLoading(true);
@@ -98,7 +102,7 @@ export default function TasksPage() {
                     {tasks.map((task) => (
                         <li className="task-item" key={task.id}>
                             <div className="task-main">
-                                <h2>{task.title}</h2>
+                                <button className="task-title-button" onClick={() => setSelectedTask(task)} type="button"><h2>{task.title}</h2></button>
                                 <div className="task-dates">
                                     {task.scheduled_at ? <span>Planned: {new Date(task.scheduled_at).toLocaleString()}</span> : <span>Planned: Unscheduled</span>}
                                     {task.due_at ? <span>Due: {new Date(task.due_at).toLocaleString()}</span> : <span>Due: No deadline</span>}
@@ -118,6 +122,7 @@ export default function TasksPage() {
                     ))}
                 </ul>
             )}
+            <TaskDetailDialog onClose={() => setSelectedTask(null)} onDeleted={() => { setTasks((current) => current.filter((task) => task.id !== selectedTask?.id)); setSelectedTask(null); }} onSaved={(updated) => { setTasks((current) => current.map((task) => task.id === updated.id ? { ...task, ...updated } : task)); }} task={selectedTask} />
             <div className="task-pagination" aria-label="Task pagination">
                 <Button disabled={page <= 1} onClick={() => setPage((current) => current - 1)} variant="secondary">Previous</Button>
                 <span>Page {page}{totalPages ? ` of ${totalPages}` : ""}</span>

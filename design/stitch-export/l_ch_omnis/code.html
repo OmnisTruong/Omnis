@@ -1,0 +1,796 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch — Omnis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage': '#27272A',
+        'sage-soft': '#F4F4F5',
+        'amber-soft': '#FFFBEB',
+        'on-amber-soft': '#92400E',
+        'omnis-canvas': '#F8FAFC',
+        'omnis-surface': '#FFFFFF',
+        'omnis-ink': '#0F172A',
+        'omnis-muted': '#475569',
+        'omnis-line': '#E2E8F0',
+        'omnis-danger': '#DC2626',
+        'area-work': '#EFF6FF',
+        'on-area-work': '#1D4ED8',
+        'area-finance': '#ECFDF5',
+        'on-area-finance': '#047857',
+        'area-health': '#FEF2F2',
+        'on-area-health': '#B91C1C',
+        'area-learning': '#F5F3FF',
+        'on-area-learning': '#6D28D9',
+        'area-family': '#FDF2F8',
+        'on-area-family': '#BE185D',
+        'area-home': '#FFFBEB',
+        'on-area-home': '#B45309',
+        'area-personal': '#F0FDFA',
+        'on-area-personal': '#0F766E',
+        'light-primary': '#18181B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4F4F5',
+        'light-on-primary-container': '#18181B',
+        'light-secondary': '#52525B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4F4F5',
+        'light-on-secondary-container': '#27272A',
+        'light-success': '#059669',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#ECFDF5',
+        'light-on-success-container': '#065F46',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+        'light-warning-container': '#FFFBEB',
+        'light-on-warning-container': '#92400E',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#E2E8F0',
+        'light-outline-variant': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      boxShadow: {
+        'elevated': '0 12px 32px -4px rgba(15, 23, 42, 0.10), 0 4px 12px -2px rgba(15, 23, 42, 0.05)',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '200ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../overview/Overview.html" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-md">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary text-light-on-primary">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" stroke-opacity="0.35"></circle>
+            <path d="M12 3.5A8.5 8.5 0 0 1 20.5 12"></path>
+            <path d="M12 20.5A8.5 8.5 0 0 1 3.5 12"></path>
+            <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
+        <div class="flex items-center gap-2">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Omnis</span>
+          <span data-design-text-token="mono-sm" class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-light-surface-container border border-light-outline font-mono text-mono-sm text-light-on-surface-variant">v3.0</span>
+        </div>
+      </a>
+
+      <form action="../search/Search.html" method="get" class="hidden md:flex flex-1 max-w-md">
+        <label class="w-full relative flex items-center">
+          <span class="sr-only">Tìm kiếm nhanh</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+          <input type="search" name="q" placeholder="Tìm sự kiện hoặc việc đã lên lịch…" class="w-full min-h-10 pl-9 pr-14 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <kbd class="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded bg-light-surface border border-light-outline font-mono text-mono-sm text-light-on-surface-variant absolute right-2.5 pointer-events-none">⌘K</kbd>
+        </label>
+      </form>
+
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-sage">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Thêm nhanh</span>
+      </button>
+    </header>
+
+    <div class="flex-1 flex">
+      <!-- Desktop Sidebar -->
+      <aside class="hidden md:flex flex-col justify-between w-60 shrink-0 bg-light-surface border-r border-light-outline p-gutter-md">
+        <nav aria-label="Điều hướng chính">
+          <p class="px-3 pb-2 text-label-md font-medium text-light-on-surface-variant">Điều hướng</p>
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-1">
+            <li><a href="../overview/Overview.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">today</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Tổng quan</span></a></li>
+            <li><a href="../inbox/Inbox.html" class="flex items-center justify-between gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Inbox</span></span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">28</span></a></li>
+            <li><a href="../tasks/Tasks.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Việc</span></a></li>
+            <li><a href="../projects/Projects.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Dự án</span></a></li>
+            <li><a href="../calendar/Calendar.html" aria-current="page" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md rounded-md bg-light-primary-container text-light-on-primary-container font-medium border border-light-outline"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">calendar_month</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Lịch</span></a></li>
+            <li><a href="../knowledge/Knowledge.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Ghi chú</span></a></li>
+            <li><a href="../areas/Areas.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Khu vực</span></a></li>
+            <li><a href="../settings/Settings.html" class="flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Cài đặt</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="pt-gutter-md border-t border-light-outline flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="images/image_1.png" alt="Minh Anh" class="w-9 h-9 rounded-full object-cover border border-light-outline shrink-0">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Minh Anh</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Chủ sở hữu</span>
+            </div>
+          </div>
+          <a href="../login/Login.html" aria-label="Đăng xuất" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 px-gutter-md md:px-gutter-lg py-gutter-lg pb-24 md:pb-gutter-xl">
+        <div class="max-w-[1180px] mx-auto flex flex-col gap-gutter-md">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="images/image_2.png" alt="Lịch bàn và sổ kế hoạch tháng 12" class="w-20 h-16 rounded object-cover border border-light-outline shrink-0 hidden sm:block">
+              <div class="flex flex-col gap-1">
+                <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Lịch &amp; Sự kiện</h1>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tháng 12, 2026 · Kết hợp Sự kiện cố định và Việc đã lên lịch.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div role="tablist" aria-label="Chế độ xem lịch" class="inline-flex items-center p-1 rounded-md bg-light-surface border border-light-outline gap-1">
+                <button type="button" role="tab" aria-selected="true" data-view="week" class="cal-view-tab inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_week</span>
+                  <span>Tuần</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-view="month" class="cal-view-tab inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-md text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_month</span>
+                  <span>Tháng</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-view="agenda" class="cal-view-tab inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-md text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_agenda</span>
+                  <span>Lịch trình</span>
+                </button>
+              </div>
+              <button type="button" class="min-h-10 px-3 py-1.5 rounded-md border border-light-outline bg-light-surface text-light-on-surface font-label text-label-md">Hôm nay</button>
+              <button type="button" aria-label="Tuần trước" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline bg-light-surface text-light-on-surface-variant"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span></button>
+              <button type="button" aria-label="Tuần sau" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline bg-light-surface text-light-on-surface-variant"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span></button>
+            </div>
+          </header>
+
+          <!-- Week View (Default) -->
+          <div id="cal-view-week" role="tabpanel" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+            <section class="h-full bg-light-surface border border-light-primary rounded-md p-gutter-md flex flex-col gap-3">
+              <header class="flex items-center justify-between pb-2 border-b border-light-outline">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Thứ tư, 23/12</h2>
+                <span class="px-2 py-0.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md">Hôm nay · 5 mục</span>
+              </header>
+              <ul class="flex flex-col gap-2.5">
+                <li class="p-3 rounded bg-light-primary-container border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">09:30</span>
+                    <span class="px-2 py-0.5 rounded bg-area-finance text-on-area-finance font-label text-label-md">Tài chính</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Gửi báo cáo thuế quý IV cho kế toán</span>
+                </li>
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">14:00 – 15:00</span>
+                    <span class="px-2 py-0.5 rounded bg-area-work text-on-area-work font-label text-label-md">Công việc</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Đồng bộ kế hoạch Q1 cùng nhóm sản phẩm</span>
+                </li>
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">17:30 – 18:15</span>
+                    <span class="px-2 py-0.5 rounded bg-area-health text-on-area-health font-label text-label-md">Sức khỏe</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Chạy bộ 5km quanh công viên</span>
+                </li>
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">19:00</span>
+                    <span class="px-2 py-0.5 rounded bg-area-family text-on-area-family font-label text-label-md">Mối quan hệ</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Gọi điện hỏi thăm sức khỏe bố mẹ</span>
+                </li>
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">20:00</span>
+                    <span class="px-2 py-0.5 rounded bg-area-learning text-on-area-learning font-label text-label-md">Học tập</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Đọc 20 trang sách kiến trúc hệ thống</span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="h-full bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col gap-3">
+              <header class="flex items-center justify-between pb-2 border-b border-light-outline">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Thứ năm, 24/12</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">4 mục</span>
+              </header>
+              <ul class="flex flex-col gap-2.5">
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">08:30 – 09:30</span>
+                    <span class="px-2 py-0.5 rounded bg-area-work text-on-area-work font-label text-label-md">Công việc</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Họp tổng kết cuối năm cùng ban lãnh đạo</span>
+                </li>
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">10:30</span>
+                    <span class="px-2 py-0.5 rounded bg-area-work text-on-area-work font-label text-label-md">Công việc</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Chuẩn bị tài liệu họp sáng thứ Năm</span>
+                </li>
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">15:00 – 16:00</span>
+                    <span class="px-2 py-0.5 rounded bg-area-health text-on-area-health font-label text-label-md">Sức khỏe</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Khám răng định kỳ tại Nha khoa</span>
+                </li>
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">19:30 – 21:30</span>
+                    <span class="px-2 py-0.5 rounded bg-area-family text-on-area-family font-label text-label-md">Mối quan hệ</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Ăn tối Giáng sinh cùng gia đình</span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="h-full bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col gap-3">
+              <header class="flex items-center justify-between pb-2 border-b border-light-outline">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Thứ sáu, 25/12</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">3 mục</span>
+              </header>
+              <ul class="flex flex-col gap-2.5">
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">10:00</span>
+                    <span class="px-2 py-0.5 rounded bg-area-finance text-on-area-finance font-label text-label-md">Tài chính</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Tổng hợp ngân sách chi tiêu tháng 12</span>
+                </li>
+                <li class="p-3 rounded bg-light-warning-container border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-warning-container tabular-nums">17:00</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-warning-container">Review tuần</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Tổng kết tuần và dọn dẹp Inbox</span>
+                </li>
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">20:00 – 22:00</span>
+                    <span class="px-2 py-0.5 rounded bg-area-personal text-on-area-personal font-label text-label-md">Giải trí &amp; trải nghiệm</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Xem phim cuối tuần tại rạp</span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="h-full bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col gap-3">
+              <header class="flex items-center justify-between pb-2 border-b border-light-outline">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Thứ bảy, 26/12</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">3 mục</span>
+              </header>
+              <ul class="flex flex-col gap-2.5">
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">09:00 – 11:00</span>
+                    <span class="px-2 py-0.5 rounded bg-area-home text-on-area-home font-label text-label-md">Nhà cửa</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Tổng vệ sinh nhà cửa &amp; thay lõi lọc nước</span>
+                </li>
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">14:30 – 16:30</span>
+                    <span class="px-2 py-0.5 rounded bg-area-learning text-on-area-learning font-label text-label-md">Học tập</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Hoàn thành bài tập khóa TypeScript nâng cao</span>
+                </li>
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">18:30</span>
+                    <span class="px-2 py-0.5 rounded bg-area-family text-on-area-family font-label text-label-md">Mối quan hệ</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Gặp gỡ cà phê cùng nhóm bạn đại học</span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="h-full bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col gap-3">
+              <header class="flex items-center justify-between pb-2 border-b border-light-outline">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Chủ nhật, 27/12</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">3 mục</span>
+              </header>
+              <ul class="flex flex-col gap-2.5">
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">07:00 – 08:30</span>
+                    <span class="px-2 py-0.5 rounded bg-area-health text-on-area-health font-label text-label-md">Sức khỏe</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Đạp xe sáng cuối tuần hồ Tây</span>
+                </li>
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">15:00</span>
+                    <span class="px-2 py-0.5 rounded bg-area-home text-on-area-home font-label text-label-md">Nhà cửa</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Đi siêu thị mua thực phẩm cho tuần mới</span>
+                </li>
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">20:30</span>
+                    <span class="px-2 py-0.5 rounded bg-area-personal text-on-area-personal font-label text-label-md">Giải trí &amp; trải nghiệm</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Lên kế hoạch chuyến đi Đà Lạt đầu năm</span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="h-full bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col gap-3">
+              <header class="flex items-center justify-between pb-2 border-b border-light-outline">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Thứ hai, 28/12</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">3 mục</span>
+              </header>
+              <ul class="flex flex-col gap-2.5">
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">09:00 – 10:00</span>
+                    <span class="px-2 py-0.5 rounded bg-area-work text-on-area-work font-label text-label-md">Công việc</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Chốt OKR quý I năm 2027</span>
+                </li>
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">14:00</span>
+                    <span class="px-2 py-0.5 rounded bg-area-finance text-on-area-finance font-label text-label-md">Tài chính</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Thanh toán hóa đơn điện nước &amp; internet</span>
+                </li>
+                <li class="p-3 rounded bg-light-surface-container-low border border-light-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">19:30</span>
+                    <span class="px-2 py-0.5 rounded bg-area-learning text-on-area-learning font-label text-label-md">Học tập</span>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Luyện nói tiếng Anh 30 phút</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- Month View -->
+          <div id="cal-view-month" role="tabpanel" class="hidden bg-light-surface border border-light-outline rounded-lg overflow-hidden">
+            <div class="grid grid-cols-7 border-b border-light-outline bg-light-surface-container-low text-center">
+              <span class="py-2 font-label text-label-md text-light-on-surface-variant">T2</span>
+              <span class="py-2 font-label text-label-md text-light-on-surface-variant">T3</span>
+              <span class="py-2 font-label text-label-md text-light-on-surface-variant">T4</span>
+              <span class="py-2 font-label text-label-md text-light-on-surface-variant">T5</span>
+              <span class="py-2 font-label text-label-md text-light-on-surface-variant">T6</span>
+              <span class="py-2 font-label text-label-md text-light-on-surface-variant">T7</span>
+              <span class="py-2 font-label text-label-md text-light-on-surface-variant">CN</span>
+            </div>
+            <div class="grid grid-cols-7 divide-x divide-y divide-light-outline">
+              <div class="min-h-[96px] p-2 bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm">30</div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">01</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-work text-on-area-work font-body text-body-sm truncate">09:00 Sprint Q4</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">02</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-health text-on-area-health font-body text-body-sm truncate">18:00 Tập gym</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">03</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-learning text-on-area-learning font-body text-body-sm truncate">20:00 Học SQL</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">04</span>
+                <span class="px-1.5 py-0.5 rounded bg-light-warning-container text-light-on-warning-container font-body text-body-sm truncate">17:00 Review tuần</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">05</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-home text-on-area-home font-body text-body-sm truncate">09:30 Dọn kho</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">06</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-family text-on-area-family font-body text-body-sm truncate">11:30 Cơm gia đình</span>
+              </div>
+
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">07</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-finance text-on-area-finance font-body text-body-sm truncate">10:00 Lập ngân sách</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">08</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-work text-on-area-work font-body text-body-sm truncate">14:00 Review thiết kế</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">09</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">10</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-health text-on-area-health font-body text-body-sm truncate">17:30 Chạy bộ</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">11</span>
+                <span class="px-1.5 py-0.5 rounded bg-light-warning-container text-light-on-warning-container font-body text-body-sm truncate">17:00 Review tuần</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">12</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-personal text-on-area-personal font-body text-body-sm truncate">16:00 Triển lãm ảnh</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">13</span>
+              </div>
+
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">14</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-work text-on-area-work font-body text-body-sm truncate">09:30 Họp khách hàng</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">15</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-finance text-on-area-finance font-body text-body-sm truncate">15:00 Đóng bảo hiểm</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">16</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-learning text-on-area-learning font-body text-body-sm truncate">19:30 Workshop AI</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">17</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">18</span>
+                <span class="px-1.5 py-0.5 rounded bg-light-warning-container text-light-on-warning-container font-body text-body-sm truncate">17:00 Review tuần</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">19</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-family text-on-area-family font-body text-body-sm truncate">19:00 Sinh nhật bạn</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">20</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-home text-on-area-home font-body text-body-sm truncate">10:00 Bảo trì xe</span>
+              </div>
+
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">21</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-work text-on-area-work font-body text-body-sm truncate">09:00 Kick-off Q1</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">22</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-health text-on-area-health font-body text-body-sm truncate">18:00 Bơi lội</span>
+              </div>
+              <div class="min-h-[96px] p-2 bg-light-primary-container flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-primary font-medium">23 · Hôm nay</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-finance text-on-area-finance font-body text-body-sm truncate">09:30 Báo cáo thuế</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-work text-on-area-work font-body text-body-sm truncate">14:00 Đồng bộ Q1</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-health text-on-area-health font-body text-body-sm truncate">17:30 Chạy bộ 5km</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">24</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-work text-on-area-work font-body text-body-sm truncate">08:30 Họp cuối năm</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-health text-on-area-health font-body text-body-sm truncate">15:00 Khám răng</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-family text-on-area-family font-body text-body-sm truncate">19:30 Ăn tối GĐ</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">25</span>
+                <span class="px-1.5 py-0.5 rounded bg-light-warning-container text-light-on-warning-container font-body text-body-sm truncate">17:00 Review tuần</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-personal text-on-area-personal font-body text-body-sm truncate">20:00 Xem phim</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">26</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-home text-on-area-home font-body text-body-sm truncate">09:00 Vệ sinh nhà</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-learning text-on-area-learning font-body text-body-sm truncate">14:30 Học TS</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">27</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-health text-on-area-health font-body text-body-sm truncate">07:00 Đạp xe</span>
+              </div>
+
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">28</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-work text-on-area-work font-body text-body-sm truncate">09:00 Chốt OKR</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">29</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-finance text-on-area-finance font-body text-body-sm truncate">14:00 Chốt sổ T12</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">30</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-family text-on-area-family font-body text-body-sm truncate">18:30 Tiệc tất niên</span>
+              </div>
+              <div class="min-h-[96px] p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface">31</span>
+                <span class="px-1.5 py-0.5 rounded bg-area-personal text-on-area-personal font-body text-body-sm truncate">21:00 Đón năm mới</span>
+              </div>
+              <div class="min-h-[96px] p-2 bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm">01</div>
+              <div class="min-h-[96px] p-2 bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm">02</div>
+              <div class="min-h-[96px] p-2 bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm">03</div>
+            </div>
+          </div>
+
+          <!-- Agenda List View -->
+          <div id="cal-view-agenda" role="tabpanel" class="hidden bg-light-surface border border-light-outline rounded-lg divide-y divide-light-outline">
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-light-on-surface">Thứ tư, 23/12</h2>
+                <span class="px-2 py-0.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md">Hôm nay · 5 mục</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums w-28 shrink-0">09:30</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Gửi báo cáo thuế quý IV cho kế toán</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-finance text-on-area-finance font-label text-label-md shrink-0">Tài chính · Việc</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">14:00 – 15:00</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Đồng bộ kế hoạch Q1 cùng nhóm sản phẩm</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-work text-on-area-work font-label text-label-md shrink-0">Công việc · Sự kiện</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">17:30 – 18:15</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Chạy bộ 5km quanh công viên</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-health text-on-area-health font-label text-label-md shrink-0">Sức khỏe · Việc</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">19:00</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Gọi điện hỏi thăm sức khỏe bố mẹ</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-family text-on-area-family font-label text-label-md shrink-0">Mối quan hệ · Nhắc nhở</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">20:00</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Đọc 20 trang sách kiến trúc hệ thống</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-learning text-on-area-learning font-label text-label-md shrink-0">Học tập · Việc</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-light-on-surface">Thứ năm, 24/12</h2>
+                <span class="font-body text-body-sm text-light-on-surface-variant">4 mục</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">08:30 – 09:30</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Họp tổng kết cuối năm cùng ban lãnh đạo</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-work text-on-area-work font-label text-label-md shrink-0">Công việc · Sự kiện</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">10:30</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Chuẩn bị tài liệu họp sáng thứ Năm</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-work text-on-area-work font-label text-label-md shrink-0">Công việc · Việc</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">15:00 – 16:00</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Khám răng định kỳ tại Nha khoa</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-health text-on-area-health font-label text-label-md shrink-0">Sức khỏe · Sự kiện</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">19:30 – 21:30</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Ăn tối Giáng sinh cùng gia đình</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-family text-on-area-family font-label text-label-md shrink-0">Mối quan hệ · Sự kiện</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-light-on-surface">Thứ sáu, 25/12</h2>
+                <span class="font-body text-body-sm text-light-on-surface-variant">3 mục</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">10:00</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Tổng hợp ngân sách chi tiêu tháng 12</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-finance text-on-area-finance font-label text-label-md shrink-0">Tài chính · Việc</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">17:00</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Tổng kết tuần và dọn dẹp Inbox</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-light-warning-container text-light-on-warning-container font-label text-label-md shrink-0">Review tuần</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">20:00 – 22:00</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Xem phim cuối tuần tại rạp</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-personal text-on-area-personal font-label text-label-md shrink-0">Giải trí · Sự kiện</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-light-on-surface">Thứ bảy, 26/12</h2>
+                <span class="font-body text-body-sm text-light-on-surface-variant">3 mục</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">09:00 – 11:00</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Tổng vệ sinh nhà cửa &amp; thay lõi lọc nước</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-home text-on-area-home font-label text-label-md shrink-0">Nhà cửa · Việc</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">14:30 – 16:30</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Hoàn thành bài tập khóa TypeScript nâng cao</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-learning text-on-area-learning font-label text-label-md shrink-0">Học tập · Việc</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">18:30</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Gặp gỡ cà phê cùng nhóm bạn đại học</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-family text-on-area-family font-label text-label-md shrink-0">Mối quan hệ · Sự kiện</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-light-on-surface">Chủ nhật, 27/12</h2>
+                <span class="font-body text-body-sm text-light-on-surface-variant">3 mục</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">07:00 – 08:30</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Đạp xe sáng cuối tuần hồ Tây</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-health text-on-area-health font-label text-label-md shrink-0">Sức khỏe · Sự kiện</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">15:00</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Đi siêu thị mua thực phẩm cho tuần mới</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-home text-on-area-home font-label text-label-md shrink-0">Nhà cửa · Việc</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-28 shrink-0">20:30</span>
+                    <span class="font-body text-body-md text-light-on-surface truncate">Lên kế hoạch chuyến đi Đà Lạt đầu năm</span>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-area-personal text-on-area-personal font-label text-label-md shrink-0">Giải trí · Việc</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Điều hướng di động" class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-light-surface border-t border-light-outline px-2 py-1.5 flex items-center justify-around">
+      <a href="../overview/Overview.html" class="flex flex-col items-center justify-center min-w-[64px] min-h-11 rounded text-light-on-surface-variant"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">today</span><span data-design-text-token="label-md" class="font-label text-label-md">Tổng quan</span></a>
+      <a href="../inbox/Inbox.html" class="flex flex-col items-center justify-center min-w-[64px] min-h-11 rounded text-light-on-surface-variant"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">inbox</span><span data-design-text-token="label-md" class="font-label text-label-md">Inbox</span></a>
+      <a href="../tasks/Tasks.html" class="flex flex-col items-center justify-center min-w-[64px] min-h-11 rounded text-light-on-surface-variant"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_box</span><span data-design-text-token="label-md" class="font-label text-label-md">Việc</span></a>
+      <a href="../calendar/Calendar.html" aria-current="page" class="flex flex-col items-center justify-center min-w-[64px] min-h-11 rounded text-light-primary"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span><span data-design-text-token="label-md" class="font-label text-label-md">Lịch</span></a>
+    </nav>
+  </div>
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.cal-view-tab');
+      const views = {
+        week: document.getElementById('cal-view-week'),
+        month: document.getElementById('cal-view-month'),
+        agenda: document.getElementById('cal-view-agenda')
+      };
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.dataset.view;
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'cal-view-tab inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md'
+              : 'cal-view-tab inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-md text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md';
+          });
+          Object.keys(views).forEach(function (k) {
+            if (views[k]) views[k].classList.toggle('hidden', k !== target);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
